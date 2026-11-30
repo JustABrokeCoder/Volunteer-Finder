@@ -1,2 +1,27 @@
 # Volunteer-Finder
-Finding Volunteering events around Houston for Teens
+
+Finding volunteering events around Houston for teens.
+
+The site is a single page, `index.html`. Open it in a browser, or visit the GitHub Pages link once Pages is turned on.
+
+## What it does
+
+- Lists Houston volunteer opportunities that accept high schoolers.
+- Filters by age, cause, timing, and "no parent needed". Saved listings stay in your browser.
+- Links to searches on Eventbrite, Instagram, Facebook, X, Volunteer Houston, Idealist, VolunteerMatch, JustServe, TeenLife, DoSomething and Generation Serve.
+
+## Adding or fixing a listing
+
+Listings live in the `LISTINGS` list near the bottom of `index.html`. Copy an existing entry and change it:
+
+- `minAge` / `maxAge`: youngest and oldest age allowed.
+- `parentUnder`: must bring a parent if younger than this (use `0` if never).
+- `when`: any of `"year"`, `"summer"`, `"school"`, `"oneday"`.
+- `official: true` if the details came from the organization's own site. Otherwise set `srcName` and `srcUrl` to say where they came from.
+
+Always check ages and dates on the organization's own page before adding them.
+
+## Ideas for later
+
+- Pull upcoming events automatically from chosen Eventbrite organizers (needs a free Eventbrite private token).
+- A "share an event" box so people can submit Instagram or Facebook posts they find.
