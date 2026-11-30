@@ -53,6 +53,14 @@ aside { display: grid; gap: 20px; }
 select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home-form { display: flex; gap: 6px; }
+.home-form input { flex: 1; min-width: 0; font: inherit; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.setbtn { font: inherit; font-weight: 600; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.home-status { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.home-status button { font: inherit; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; }
+.dist { font-family: var(--display); font-weight: 600; color: var(--accent); white-space: nowrap; }
+.loc { font-size: 13px; }
+.loc a { color: var(--ink); }
 .chip { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
@@ -122,6 +130,31 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
           <option value="">Any age</option>
           <option value="13">13</option><option value="14">14</option><option value="15">15</option>
           <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <h2><label for="home">My address or ZIP</label></h2>
+        <form id="home-form" class="home-form">
+          <input id="home" type="text" placeholder="e.g. 77030" autocomplete="postal-code">
+          <button type="submit" class="setbtn">Set</button>
+        </form>
+        <div class="home-status" id="home-status" aria-live="polite"></div>
+      </div>
+      <div class="fgroup">
+        <h2><label for="sort">Sort</label></h2>
+        <select id="sort">
+          <option value="">Default order</option>
+          <option value="near">Closest first</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <h2><label for="maxdist">Distance</label></h2>
+        <select id="maxdist">
+          <option value="">Any distance</option>
+          <option value="5">Within 5 miles</option>
+          <option value="10">Within 10 miles</option>
+          <option value="25">Within 25 miles</option>
+          <option value="50">Within 50 miles</option>
         </select>
       </div>
       <div class="fgroup">
@@ -435,6 +468,85 @@ let activeCauses = new Set();
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem("tsh-saved") || "[]")); } catch (e) {}
 function persist() { try { localStorage.setItem("tsh-saved", JSON.stringify([...saved])); } catch (e) {} }
+// Street addresses with approximate map coordinates (good to within about a mile).
+// Listings without a fixed place (online, rotating sites) have no entry.
+const PLACES = {
+  "hfb": ["535 Portwall St, Houston, TX 77029", 29.780, -95.290],
+  "hfb-heroes": ["535 Portwall St, Houston, TX 77029", 29.780, -95.290],
+  "habitat": ["3750 N McCarty St, Houston, TX 77029", 29.790, -95.295],
+  "zoo": ["6200 Hermann Park Dr, Houston, TX 77030", 29.7146, -95.3909],
+  "cmh": ["1500 Binz St, Houston, TX 77004", 29.7230, -95.3850],
+  "sciteen": ["13016 University Blvd, Sugar Land, TX 77479", 29.580, -95.640],
+  "parks": ["2020 Hermann Dr, Houston, TX 77004", 29.7230, -95.3800],
+  "cap": ["17555 Katy Fwy, Houston, TX 77094", 29.784, -95.645],
+  "spca": ["7007 Old Katy Rd, Houston, TX 77024", 29.787, -95.470],
+  "arboretum": ["4501 Woodway Dr, Houston, TX 77024", 29.765, -95.452],
+  "edith": ["440 Wilchester Blvd, Houston, TX 77079", 29.772, -95.556],
+  "moody": ["1 Hope Blvd, Galveston, TX 77554", 29.273, -94.854],
+  "turtle": ["Galveston Island State Park, 14901 FM 3005, Galveston, TX 77554", 29.196, -94.959],
+  "interfaith": ["4242 Interfaith Way, The Woodlands, TX 77381", 30.165, -95.465],
+  "memhermann": ["6411 Fannin St, Houston, TX 77030", 29.7135, -95.3965],
+  "methodist": ["18300 Houston Methodist Dr, Nassau Bay, TX 77058", 29.547, -95.092],
+  "hpl": ["Central Library, 500 McKinney St, Houston, TX 77002", 29.7598, -95.3693],
+  "hpl-tac": ["Central Library, 500 McKinney St, Houston, TX 77002", 29.7598, -95.3693],
+  "methodist-tmc": ["6565 Fannin St, Houston, TX 77030", 29.7106, -95.3990],
+  "youth-amb": ["901 Bagby St, Houston, TX 77002", 29.7604, -95.3698],
+  "myc": ["City Hall, 901 Bagby St, Houston, TX 77002", 29.7604, -95.3698],
+  "bbp": ["Buffalo Bayou Park, Allen Pkwy, Houston, TX", 29.762, -95.388],
+  "starofhope": ["6897 Ardmore St, Houston, TX 77054", 29.695, -95.387],
+  "mam": ["1625 Blalock Rd, Houston, TX 77080", 29.800, -95.528],
+  "nam": ["15555 Kuykendahl Rd, Houston, TX 77090", 29.997, -95.495],
+  "marathon": ["George R. Brown Convention Center, 1001 Avenida de las Americas, Houston, TX 77010", 29.7522, -95.3592],
+  "rodeo-jr": ["NRG Park, Houston, TX 77054", 29.6847, -95.4107],
+  "artcar": ["Downtown Houston, TX", 29.758, -95.365],
+  "lantern": ["City Place, 1250 Lake Plaza Dr, Spring, TX 77389", 30.065, -95.440],
+  "july4": ["Eleanor Tinsley Park, Allen Pkwy, Houston, TX", 29.7625, -95.3780],
+  "parade": ["Downtown Houston, TX", 29.758, -95.365],
+  "runpark": ["Hermann Park, Houston, TX 77030", 29.7180, -95.3890],
+  "barc": ["3200 Carr St, Houston, TX 77026", 29.786, -95.346],
+};
+let home = null;
+try { home = JSON.parse(localStorage.getItem("tsh-home") || "null"); } catch (e) {}
+function miles(a, b, c, d) {
+  const R = 3958.8, r = x => x * Math.PI / 180;
+  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function distOf(l) {
+  const pl = PLACES[l.id];
+  return (home && pl) ? miles(home.lat, home.lng, pl[1], pl[2]) : null;
+}
+function showHome() {
+  if (home) {
+    $("home").value = home.input;
+    $("home-status").innerHTML = `Measuring from ${esc(home.label)}. <button type="button" id="home-clear">Clear</button>`;
+  } else {
+    $("home-status").textContent = "Add your address or ZIP to see how far away each place is.";
+  }
+}
+$("home-status").addEventListener("click", e => {
+  if (e.target.id !== "home-clear") return;
+  home = null; $("home").value = "";
+  try { localStorage.removeItem("tsh-home"); } catch (err) {}
+  showHome(); render();
+});
+$("home-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = $("home").value.trim(); if (!input) return;
+  $("home-status").textContent = "Looking up your location…";
+  try {
+    const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(/^\d{5}$/.test(input) ? input + ", Texas" : input);
+    const res = await fetch(url, { headers: { "Accept": "application/json" } });
+    const data = await res.json();
+    if (!data.length) { $("home-status").textContent = "Couldn't find that address. Try your ZIP code."; return; }
+    home = { input, lat: +data[0].lat, lng: +data[0].lon, label: data[0].display_name.split(",").slice(0, 2).join(",") };
+    try { localStorage.setItem("tsh-home", JSON.stringify(home)); } catch (err) {}
+    showHome(); render();
+  } catch (err) {
+    $("home-status").textContent = "Couldn't reach the map service. Check your connection and try again.";
+  }
+});
+
 
 $("causes").innerHTML = CAUSES.map(c => `<button type="button" class="chip" aria-pressed="false" data-c="${c}">${c}</button>`).join("");
 $("causes").addEventListener("click", e => {
@@ -444,9 +556,9 @@ $("causes").addEventListener("click", e => {
   b.setAttribute("aria-pressed", activeCauses.has(c));
   render();
 });
-["q","age","when","solo","saved"].forEach(id => $(id).addEventListener("input", render));
+["q","age","when","solo","saved","sort","maxdist"].forEach(id => $(id).addEventListener("input", render));
 $("reset").addEventListener("click", () => {
-  $("q").value = ""; $("age").value = ""; $("when").value = ""; $("solo").checked = false; $("saved").checked = false;
+  $("q").value = ""; $("age").value = ""; $("sort").value = ""; $("maxdist").value = ""; $("when").value = ""; $("solo").checked = false; $("saved").checked = false;
   activeCauses.clear(); document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
   render();
 });
@@ -467,15 +579,20 @@ function render() {
   const when = $("when").value;
   const solo = $("solo").checked;
   const onlySaved = $("saved").checked;
-  const rows = LISTINGS.filter(l => {
+  const maxd = parseFloat($("maxdist").value);
+  let rows = LISTINGS.filter(l => {
     if (q && !`${l.org} ${l.title} ${l.desc} ${l.cause} ${l.area} ${l.note||""}`.toLowerCase().includes(q)) return false;
     if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
     if (activeCauses.size && !activeCauses.has(l.cause)) return false;
     if (when && !l.when.includes(when)) return false;
     if (solo) { const a = isNaN(age) ? 13 : age; if (l.ageUnknown || (l.parentUnder && a < l.parentUnder)) return false; }
     if (onlySaved && !saved.has(l.id)) return false;
+    if (!isNaN(maxd) && home) { const d = distOf(l); if (d === null || d > maxd) return false; }
     return true;
   });
+  if ($("sort").value === "near" && home) {
+    rows = rows.slice().sort((a, b) => (distOf(a) ?? 1e9) - (distOf(b) ?? 1e9));
+  }
   $("count").textContent = `${rows.length} of ${LISTINGS.length} opportunities`;
   if (!rows.length) { $("list").innerHTML = `<div class="empty">Nothing matches those filters. Try another cause or clear the filters.</div>`; return; }
   $("list").innerHTML = rows.map(l => {
@@ -483,17 +600,20 @@ function render() {
     const src = l.official ? `From the organization's own page` :
       `Details from <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${esc(l.srcName)}</a>. Confirm on the sign-up page.`;
     const isSaved = saved.has(l.id);
+    const pl = PLACES[l.id], d = distOf(l);
+    const loc = pl ? `<div class="loc">📍 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pl[0])}" target="_blank" rel="noopener">${esc(pl[0])}</a>${d !== null ? ` · <span class="dist">about ${d < 10 ? d.toFixed(1) : Math.round(d)} mi away</span>` : ""}</div>`
+      : `<div class="loc">📍 ${esc(l.area)}${home ? " · location varies" : ""}</div>`;
     return `<article class="card">
       <div class="card-top">
         <div><div class="org">${esc(l.org)}</div><h3>${esc(l.title)}</h3></div>
         <div class="age">${esc(ageLabel(l))}</div>
       </div>
       <p class="desc">${esc(l.desc)}</p>
+      ${loc}
       <div class="meta">
         <span><b>${esc(l.cause)}</b></span>
         ${l.date ? `<span><b>${esc(l.date)}</b></span>` : ""}
         <span>${l.when.map(w => WHEN[w]).join(" · ")}</span>
-        <span>${esc(l.area)}</span>
         <span>${esc(l.commit)}</span>
         <span>${parent}</span>
       </div>
@@ -551,6 +671,7 @@ $("sources").addEventListener("click", e => {
 });
 renderSources();
 
+showHome();
 render();
 </script>
 </body>
