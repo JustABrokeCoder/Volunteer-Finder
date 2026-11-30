@@ -100,6 +100,17 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .source a { white-space: nowrap; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; font-size: 13px; padding: 7px 12px; border-radius: 8px; }
 @media (max-width: 520px) { .source { grid-template-columns: auto 1fr; } .source a { grid-column: 2; justify-self: start; } }
 .toast { font-size: 13px; color: var(--accent); min-height: 1.2em; }
+.where { margin-top: 44px; }
+.where h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0 0 6px; }
+.where > p { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
+.where-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.tip { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tip-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.tip strong { font-weight: 600; }
+.tag { flex: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
+.tag.auto { background: var(--accent-soft); color: var(--accent); }
+.tip p { margin: 0; font-size: 14px; }
+.tip a { justify-self: start; font-size: 13px; font-weight: 600; color: var(--accent); }
 .elsewhere { margin-top: 44px; }
 .elsewhere h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0 0 6px; }
 .elsewhere > p { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
@@ -194,6 +205,27 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
     </div>
     <div class="toast" id="upd-toast" aria-live="polite"></div>
     <div class="sources" id="sources"></div>
+  </section>
+
+  <section class="where" id="where">
+    <h2>Where else to look</h2>
+    <p>Lots of events never reach the big volunteer websites. These are the less obvious places they get posted. "Comes to you" means you set it up once and get notified. "Check by hand" means checking every week or two.</p>
+    <div class="where-grid">
+      <div class="tip"><div class="tip-top"><strong>Google Alerts</strong><span class="tag auto">Comes to you</span></div><p>Get an email whenever a new page mentions teen volunteering in Houston. Set it once and it keeps looking for you.</p><p><em>Try: "volunteer" "Houston" teens OR "high school"</em></p><a href="https://www.google.com/alerts" target="_blank" rel="noopener">Set up an alert →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Race sign-up sites</strong><span class="tag">Check by hand</span></div><p>Small 5Ks and fun runs (like the Charlie Brown run) post volunteer shifts on RunSignup, not on volunteer websites.</p><a href="https://www.google.com/search?q=site%3Arunsignup.com%2FRace%2FVolunteer%2FTX+Houston" target="_blank" rel="noopener">Search RunSignup volunteer pages →</a></div>
+      <div class="tip"><div class="tip-top"><strong>SignUpGenius pages</strong><span class="tag">Check by hand</span></div><p>Schools, churches and nonprofits post volunteer slots here. Many are public.</p><a href="https://www.google.com/search?q=site%3Asignupgenius.com+Houston+volunteer" target="_blank" rel="noopener">Search SignUpGenius →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Festival volunteer forms</strong><span class="tag">Check by hand</span></div><p>Festivals collect volunteers through Eventeny, VolunteerLocal and Jotform. These rarely show up on volunteer sites.</p><a href="https://www.google.com/search?q=%28site%3Aeventeny.com+OR+site%3Avolunteerlocal.com%29+volunteer+Houston" target="_blank" rel="noopener">Search festival sign-ups →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Better Impact</strong><span class="tag">Check by hand</span></div><p>Many museums, hospitals and shelters run their volunteer programs on Better Impact.</p><a href="https://www.google.com/search?q=site%3Aapp.betterimpact.com+Houston+volunteer" target="_blank" rel="noopener">Search Better Impact →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Park conservancies</strong><span class="tag">Check by hand</span></div><p>Memorial Park, Hermann Park, Discovery Green and the bayou groups hold workdays all year.</p><a href="https://www.google.com/search?q=Houston+park+conservancy+volunteer+workday+teens" target="_blank" rel="noopener">Search park workdays →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Reddit r/houston</strong><span class="tag">Check by hand</span></div><p>People post last-minute volunteer calls and event help here.</p><a href="https://www.reddit.com/r/houston/search/?q=volunteer&amp;sort=new" target="_blank" rel="noopener">Search r/houston →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Meetup groups</strong><span class="tag">Check by hand</span></div><p>Volunteer and service groups post upcoming projects. Check the age rules.</p><a href="https://www.google.com/search?q=site%3Ameetup.com+Houston+volunteer" target="_blank" rel="noopener">Search Meetup →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Instagram notifications</strong><span class="tag auto">Comes to you</span></div><p>Follow the organizations you like and turn on post notifications. Your phone tells you when they post a volunteer call.</p><a href="https://www.instagram.com/explore/tags/houstonvolunteer/" target="_blank" rel="noopener">Browse #houstonvolunteer →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Eventbrite follows</strong><span class="tag auto">Comes to you</span></div><p>Follow organizers on Eventbrite and you get an email when they post a new event.</p><a href="https://www.eventbrite.com/d/tx--houston/volunteer/" target="_blank" rel="noopener">Find organizers →</a></div>
+      <div class="tip"><div class="tip-top"><strong>City council newsletters</strong><span class="tag auto">Comes to you</span></div><p>Each council member's newsletter lists cleanups, toy drives and neighborhood events. Find your district and subscribe.</p><a href="https://www.houstontx.gov/council/" target="_blank" rel="noopener">Find your council member →</a></div>
+      <div class="tip"><div class="tip-top"><strong>School clubs</strong><span class="tag">Check by hand</span></div><p>NHS, Key Club, Interact and Student Council sponsors get volunteer requests first. Ask to be on their list.</p></div>
+      <div class="tip"><div class="tip-top"><strong>Churches and temples</strong><span class="tag">Check by hand</span></div><p>Weekly bulletins and youth groups list food drives and service days, often open to anyone.</p></div>
+      <div class="tip"><div class="tip-top"><strong>Nextdoor and Facebook groups</strong><span class="tag">Check by hand</span></div><p>Neighborhood groups post local cleanups and drives. A parent's account may be needed.</p></div>
+    </div>
   </section>
 
   <section class="elsewhere">
