@@ -21,6 +21,12 @@ Listings live in the `LISTINGS` list near the bottom of `index.html`. Copy an ex
 
 Always check ages and dates on the organization's own page before adding them.
 
+## Distance from your address
+
+Type your address or ZIP into "My address or ZIP" and each card shows roughly how far away it is (straight-line miles). You can sort by "Closest first" or filter by distance. Your address is looked up once with OpenStreetMap's free search and saved in your browser only.
+
+Places live in the `PLACES` list in `index.html`: the listing's `id`, then its address, latitude and longitude. The coordinates are approximate. To add one, look the address up on a map and copy its coordinates.
+
 ## Get updates from organizations
 
 Near the bottom of the page is a checklist of organizations and volunteer sites to get updates from. Type your email once, and each "Copy email & open" button copies it and opens that site's sign-up page. Tick each one off when you're done. Your email and checkmarks are saved in your browser only. Add a site by adding an entry to the `SOURCES` list in `index.html`.
