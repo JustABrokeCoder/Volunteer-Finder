@@ -55,3 +55,7 @@ Near the bottom of the page is a checklist of organizations and volunteer sites 
 ## Past events tab
 
 Listings whose `until` date has passed move to the **Past events** tab instead of disappearing. The `PAST` array in `index.html` holds extra past events worth remembering (most repeat every year), each with a "where to look next time" note.
+
+## Keyword search tab
+
+The **Keyword search** tab lists holidays and seasons (the `HOLIDAYS` array in `index.html`), soonest first, with one-tap searches for each keyword plus "volunteer Houston" and the year. Holidays in the next 90 days are marked "Search now". Holidays whose date moves each year (Easter, Lunar New Year, Diwali and so on) have a `dates` list. Add the next years' dates when they run out. Your own keywords are saved in this browser.

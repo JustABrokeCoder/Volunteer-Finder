@@ -139,6 +139,15 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .tip strong { font-weight: 600; }
 .tag { flex: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
 .tag.auto { background: var(--accent-soft); color: var(--accent); }
+.kw-own { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.kw-own input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 16px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.kw-own .go { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.kw-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw-btns a { font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+.kw-btns a:hover { text-decoration: underline; }
+.tip .when { font-size: 13px; color: var(--muted); }
+.tip button.rm { justify-self: start; font: inherit; font-size: 12px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }
+#kw-mine .where-grid { margin-bottom: 12px; }
 .tip p { margin: 0; font-size: 14px; }
 .tip a { justify-self: start; font-size: 13px; font-weight: 600; color: var(--accent); }
 .elsewhere { margin-top: 44px; }
@@ -162,6 +171,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <a href="#find" data-tab="find">Find</a>
       <a href="#updates" data-tab="updates">Get updates</a>
       <a href="#where" data-tab="where">Where to look</a>
+      <a href="#keywords" data-tab="keywords">Keyword search</a>
       <a href="#sites" data-tab="sites">More sites</a>
       <a href="#past" data-tab="past">Past events</a>
     </nav>
@@ -310,6 +320,20 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
     <h2>Past events</h2>
     <p>Events whose date has passed move here instead of disappearing. Most of them come back every year around the same time, so use this as a reminder of what to watch for. Newest first.</p>
     <div class="list" id="past-list"></div>
+  </section>
+  </div>
+
+  <div class="panel" data-panel="keywords" hidden>
+  <section class="keywords">
+    <h2>Keyword search by holiday</h2>
+    <p>Most holiday and seasonal events look for volunteers 1 to 3 months ahead, so search for what's coming up next. Each button runs a search for that keyword plus "volunteer Houston" and the year. Holidays in the next 90 days are marked <b>Search now</b>.</p>
+    <div class="kw-own">
+      <label for="kw-input" class="sr">Your own keyword</label>
+      <input type="text" id="kw-input" placeholder="Your own keyword, e.g. diwali festival">
+      <button type="button" class="go" id="kw-add">Add</button>
+    </div>
+    <div id="kw-mine"></div>
+    <div class="where-grid" id="kw-list"></div>
   </section>
   </div>
 
@@ -624,11 +648,11 @@ const LISTINGS = [
     desc:"The region's biggest waterway cleanup, at bayous, parks and the bay. Pick a site near you and register for it.",
     commit:"One morning", url:"https://www.h-gac.com/trash-bash", official:true,
     note:"Usually the last Saturday in March. The 2027 date isn't posted yet." },
-  { id:"hotchoc", org:"Hot Chocolate Run Houston", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-01-30",
+  { id:"hotchoc", org:"Hot Chocolate Run Houston", title:"Race volunteer", minAge:14, parentUnder:0, until:"2027-01-30",
     cause:"Festivals & races", when:["oneday"], date:"Sat, Jan 30, 2027", area:"Downtown (Sam Houston Park)",
     desc:"Help at a big 5K, 10K and 15K that ends with hot chocolate and chocolate fondue. Volunteers hand out packets, staff water and chocolate stations, and work the finish.",
     commit:"One shift", url:"https://venturesendurance.enmotive.com/events/volunteer/2026-hot-chocolate-run-houston", official:true,
-    note:"The link says 2026 but it is the sign-up for the Jan 30, 2027 race. No volunteer age is listed." },
+    note:"The link says 2026 but it is the sign-up for the Jan 30, 2027 race. The American Cancer Society also recruits volunteers for it (14+, younger with an adult) through GivePulse: venturesendurancevolunteers.givepulse.com." },
   { id:"kolache", org:"Kolache Factory 5K/10K/Kids Dash", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-03-06",
     cause:"Festivals & races", when:["oneday"], date:"Sat, Mar 6, 2027", area:"Energy Corridor (Addicks Park & Ride)",
     desc:"Part of the Energy Corridor race series, same place as the Whataburger and Charlie Brown runs. Water stops, finish line, kids' dash and post-race food.",
@@ -644,6 +668,17 @@ const LISTINGS = [
     desc:"One of Houston's biggest Lunar New Year festivals, with performances, food and games. Volunteers help with booths, games, setup and crowds, and there's a volunteer social before and after.",
     commit:"One day", url:"https://ccchouston.app.neoncrm.com/forms/volunteer?opportunityId=121", official:true,
     note:"The volunteer application is open now. Questions go to events@ccchouston.org." },
+  { id:"cornerstone", org:"Cornerstone Family Resource Center", title:"Holiday food fair helper", minAge:12, parentUnder:0, until:"2026-12-05",
+    cause:"Hunger", when:["oneday"], date:"Sat, Dec 5, 2026, 10:30 AM–1:30 PM", area:"Southwest Houston (Alief)",
+    desc:"Help hand out food to families at an outdoor food fair. 20 volunteers needed. Teams of 2 to 12 are welcome.",
+    commit:"3 hours", url:"https://www.idealist.org/en/volunteer-opportunity/cee4b6147ea34b3785eb6592a69ac99f-food-fair-premier-on-woodfair-apartments-december-5-2026-cornerstone-family-resource-center-houston", official:false,
+    srcName:"Idealist", srcUrl:"https://www.idealist.org/",
+    note:"Sign up by emailing admin@cornerstonefrc.org by Dec 4. Canceled in bad weather." },
+  { id:"earthdaydg", org:"Discovery Green and Citizens' Environmental Coalition", title:"Earth Day festival volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-05-01",
+    cause:"Environment", when:["oneday"], date:"Late April 2027 (date not posted)", area:"Downtown (Discovery Green)",
+    desc:"Houston's big free Earth Day festival. Volunteers staff booths, recycling stations and kids' activities.",
+    commit:"One shift", url:"https://cechouston.org/earth-day-houston/", official:true,
+    note:"Last held Apr 25, 2026. To volunteer, email earthday@cechouston.org. Found with the \"earth day\" keyword search." },
 ];
 
 // Availability as of November 30, 2026. "open" = you can sign up now.
@@ -682,6 +717,8 @@ const STATUS = {
   "marathon": ["open", "", "2027-01-16"],
   "rodeo-jr": ["open", "", "2027-02-23"],
   "hotchoc": ["open", "", "2027-01-30"],
+  "cornerstone": ["open", "", "2026-12-05"],
+  "earthdaydg": ["later", "2027 date and volunteer shifts not posted yet. Usually late April.", "2027-04-24"],
   "kolache": ["later", "Volunteer shifts usually post a few weeks before the race.", "2027-03-06"],
   "peeps": ["open", "", "2027-03-27"],
   "ccclny": ["open", "", "2027-02-06"],
@@ -701,6 +738,8 @@ function persist() { try { localStorage.setItem("tsh-saved", JSON.stringify([...
 // Street addresses with approximate map coordinates (good to within about a mile).
 // Listings without a fixed place (online, rotating sites) have no entry.
 const PLACES = {
+  "cornerstone": ["10103 Lansdale Dr, Houston, TX 77036", 29.6930, -95.5560],
+  "earthdaydg": ["Discovery Green, 1500 McKinney St, Houston, TX 77010", 29.7533, -95.3597],
   "hotchoc": ["Sam Houston Park, 1000 Bagby St, Houston, TX 77002", 29.7600, -95.3700],
   "kolache": ["Addicks Park & Ride, Park Row Dr, Houston, TX 77079", 29.7840, -95.6250],
   "peeps": ["Addicks Park & Ride, Park Row Dr, Houston, TX 77079", 29.7840, -95.6250],
@@ -987,8 +1026,79 @@ function renderPast() {
     </article>`).join("") : `<div class="empty">No past events yet.</div>`;
 }
 
+// Keyword search: holidays and seasons, soonest first. "on" is MM-DD for fixed dates,
+// or a list of exact dates for holidays that move (add more years as needed).
+const HOLIDAYS = [
+  { name:"Christmas and holiday drives", on:"12-25", kws:["christmas","toy drive","holiday festival","christmas eve meal"] },
+  { name:"New Year's", on:"01-01", kws:["new year's eve","new year's day"] },
+  { name:"MLK Day of Service", dates:["2027-01-18","2028-01-17"], kws:["mlk day of service","martin luther king parade"] },
+  { name:"Lunar New Year and Tet", dates:["2027-02-06","2028-01-26"], kws:["lunar new year festival","tet festival","chinese new year"] },
+  { name:"Mardi Gras", dates:["2027-02-09","2028-02-29"], kws:["mardi gras","mardi gras galveston"] },
+  { name:"Rodeo season", dates:["2027-03-02","2028-02-29"], kws:["rodeo","trail ride","cook-off"] },
+  { name:"St. Patrick's Day", on:"03-17", kws:["st patrick's day parade","st patrick's 5k"] },
+  { name:"Easter", dates:["2027-03-28","2028-04-16"], kws:["easter egg hunt","easter festival"] },
+  { name:"Earth Day and cleanups", on:"04-22", kws:["earth day","trash bash","bayou cleanup","beach cleanup"] },
+  { name:"Cinco de Mayo", on:"05-05", kws:["cinco de mayo festival"] },
+  { name:"Memorial Day", dates:["2027-05-31","2028-05-29"], kws:["memorial day","flags for veterans"] },
+  { name:"Juneteenth", on:"06-19", kws:["juneteenth festival","juneteenth parade"] },
+  { name:"Fourth of July", on:"07-04", kws:["july 4th","freedom over texas","fireworks festival"] },
+  { name:"Back to school", on:"08-01", kws:["back to school drive","school supply giveaway"] },
+  { name:"Labor Day", dates:["2027-09-06","2028-09-04"], kws:["labor day 5k"] },
+  { name:"Fall festivals", on:"10-10", kws:["fall festival","church festival","korean festival","greek festival"] },
+  { name:"Diwali", dates:["2027-10-29","2028-10-17"], kws:["diwali festival","diwali mela"] },
+  { name:"Halloween", on:"10-31", kws:["haunted trail","trunk or treat","halloween festival"] },
+  { name:"Día de los Muertos", on:"11-01", kws:["dia de los muertos festival"] },
+  { name:"Veterans Day", on:"11-11", kws:["veterans day parade"] },
+  { name:"Lantern festivals", on:"11-15", kws:["water lantern festival","lantern festival"] },
+  { name:"Thanksgiving", dates:["2026-11-26","2027-11-25","2028-11-23"], kws:["thanksgiving parade","turkey trot","thanksgiving meal"] },
+];
+function nextDate(h, today) {
+  if (h.dates) return h.dates.find(d => d >= today) || null;
+  const y = +today.slice(0, 4), d = `${y}-${h.on}`;
+  return d >= today ? d : `${y + 1}-${h.on}`;
+}
+const KW_SITES = [
+  ["Google", (k, y) => `https://www.google.com/search?q=${encodeURIComponent(`${k} volunteer Houston ${y}`)}`],
+  ["Eventbrite", k => `https://www.eventbrite.com/d/tx--houston/${encodeURIComponent(k + " volunteer")}/`],
+  ["Facebook", k => `https://www.facebook.com/events/search/?q=${encodeURIComponent(k + " volunteer houston")}`],
+  ["Sign-up forms", (k, y) => `https://www.google.com/search?q=${encodeURIComponent(`${k} Houston ${y} (site:signupgenius.com OR site:volunteerlocal.com OR site:eventeny.com OR site:jotform.com OR site:runsignup.com)`)}`],
+];
+let myKeywords = [];
+try { myKeywords = JSON.parse(localStorage.getItem("tsh-keywords") || "[]"); } catch (e) {}
+const saveKeywords = () => { try { localStorage.setItem("tsh-keywords", JSON.stringify(myKeywords)); } catch (e) {} };
+function kwButtons(kws, year, allSites) {
+  return kws.map((k, i) => `<div class="kw-btns"><a href="${esc(KW_SITES[0][1](k, year))}" target="_blank" rel="noopener">${esc(k)}</a>${
+    (allSites || i === 0) ? KW_SITES.slice(1).map(([n, f]) => `<a href="${esc(f(k, year))}" target="_blank" rel="noopener">${n}</a>`).join("") : ""}</div>`).join("");
+}
+function renderKeywords() {
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+  $("kw-mine").innerHTML = myKeywords.length ? `<div class="where-grid">${myKeywords.map((k, i) => `<div class="tip">
+      <div class="tip-top"><strong>${esc(k)}</strong><span class="tag auto">Your keyword</span></div>
+      ${kwButtons([k], today.slice(0, 4), true)}
+      <button type="button" class="rm" data-i="${i}">Remove</button></div>`).join("")}</div>` : "";
+  $("kw-list").innerHTML = HOLIDAYS.map(h => ({ h, d: nextDate(h, today) })).filter(x => x.d)
+    .sort((a, b) => a.d.localeCompare(b.d)).map(({ h, d }) => `<div class="tip">
+      <div class="tip-top"><strong>${esc(h.name)}</strong>${d <= soon ? `<span class="tag auto">Search now</span>` : `<span class="tag">Later</span>`}</div>
+      <div class="when">Next: ${esc(fmt(d))}</div>
+      ${kwButtons(h.kws, d.slice(0, 4), false)}
+    </div>`).join("");
+}
+$("kw-add").addEventListener("click", () => {
+  const k = $("kw-input").value.trim();
+  if (k && !myKeywords.includes(k)) { myKeywords.unshift(k); saveKeywords(); }
+  $("kw-input").value = ""; renderKeywords();
+});
+$("kw-input").addEventListener("keydown", e => { if (e.key === "Enter") $("kw-add").click(); });
+$("kw-mine").addEventListener("click", e => {
+  const b = e.target.closest(".rm"); if (!b) return;
+  myKeywords.splice(+b.dataset.i, 1); saveKeywords(); renderKeywords();
+});
+renderKeywords();
+
 // Tabs: each section is its own page, picked by the link's #name.
-const TABS = ["find", "updates", "where", "sites", "past"];
+const TABS = ["find", "updates", "where", "keywords", "sites", "past"];
 function showTab() {
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "find";
   document.querySelectorAll("[data-panel]").forEach(el => el.hidden = el.dataset.panel !== t);
