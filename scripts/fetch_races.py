@@ -11,7 +11,10 @@ import json, os, sys, time, datetime, urllib.parse, urllib.request
 
 OUT = "auto-events.json"
 CACHE = "scripts/geocache.json"
-ZIP, RADIUS_MILES, DAYS_AHEAD = "77002", 40, 120
+ZIP, RADIUS_MILES, DAYS_AHEAD = "77002", 40, 150
+PER_PAGE, MAX_PAGES = 100, 15
+# Not real in-person events: virtual races, training programs, challenges.
+SKIP_WORDS = ("virtual", "training program", "any city", "challenge series", "training club")
 UA = "volunteer-finder-weekly/1.0 (github.com/JustABrokeCoder/Volunteer-Finder)"
 ENDPOINTS = ["https://runsignup.com/Rest/races", "https://api.runsignup.com/rest/races"]
 
@@ -45,10 +48,23 @@ def fetch_races():
     last_err = None
     for base in ENDPOINTS:
         try:
-            data = get_json(base + "?" + urllib.parse.urlencode(params))
-            if isinstance(data, dict) and "races" in data:
-                return data["races"]
-            last_err = f"unexpected response from {base}: {str(data)[:300]}"
+            races, seen = [], set()
+            for page in range(1, MAX_PAGES + 1):
+                params.update(page=page, results_per_page=PER_PAGE)
+                data = get_json(base + "?" + urllib.parse.urlencode(params))
+                if not (isinstance(data, dict) and "races" in data):
+                    raise RuntimeError(f"unexpected response: {str(data)[:300]}")
+                batch = data["races"] or []
+                for item in batch:
+                    r = item.get("race", item) if isinstance(item, dict) else {}
+                    key = r.get("race_id") or r.get("url")
+                    if key not in seen:
+                        seen.add(key)
+                        races.append(item)
+                if len(batch) < PER_PAGE:
+                    break
+                time.sleep(1)
+            return races
         except Exception as e:  # network or HTTP error
             last_err = f"{base}: {e}"
     raise RuntimeError(last_err)
@@ -88,14 +104,23 @@ def main():
     cache = load(CACHE, {})
     budget = [40]
     races = []
+    today = datetime.date.today()
+    last_day = today + datetime.timedelta(days=DAYS_AHEAD)
     for item in raw:
         r = item.get("race", item) if isinstance(item, dict) else {}
         d = parse_date(r.get("next_date") or r.get("start_date") or "")
         url = r.get("url") or ""
         if not d or not url:
             continue
+        if d < today or d > last_day:
+            continue  # ongoing/multi-date listings whose next date is outside the window
+        name_l = (r.get("name") or "").lower()
+        if any(w in name_l for w in SKIP_WORDS) or r.get("is_draft_race") == "T":
+            continue
         addr = r.get("address") or {}
         city = addr.get("city") or ""
+        if city.lower().replace(" ", "") in ("anycity", "virtual"):
+            continue
         street_parts = [addr.get("street"), city, addr.get("state"), addr.get("zipcode")]
         address = ", ".join(p for p in street_parts if p)
         entry = {
