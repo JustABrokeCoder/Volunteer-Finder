@@ -1,0 +1,30 @@
+name: Weekly race search
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # every Monday, 6 AM Houston time (7 AM during daylight saving)
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search RunSignup for upcoming Houston races
+        env:
+          RUNSIGNUP_API_KEY: ${{ secrets.RUNSIGNUP_API_KEY }}
+          RUNSIGNUP_API_SECRET: ${{ secrets.RUNSIGNUP_API_SECRET }}
+        run: python scripts/fetch_races.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto-events.json scripts/geocache.json
+          git diff --cached --quiet || git commit -m "Weekly race search: update auto-events.json"
+          git push

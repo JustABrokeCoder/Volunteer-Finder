@@ -101,6 +101,12 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .fcount { font-size: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 8px; }
 .status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); justify-self: start; }
 .status.later { background: var(--warn-soft); color: var(--warn); }
+.daterow { display: flex; gap: 6px; align-items: center; }
+.daterow input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.daterow span { font-size: 12px; color: var(--muted); }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.quick button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.check.small { font-size: 13px; }
 .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin-top: 16px; }
 .pager button { font: inherit; font-size: 14px; min-width: 38px; padding: 7px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
 .pager button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -173,6 +179,20 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
           <option value="later">Opening later</option>
           <option value="all">Everything</option>
         </select>
+      </div>
+      <div class="fgroup">
+        <h2>Dates</h2>
+        <div class="daterow">
+          <label for="from" class="sr">From</label><input type="date" id="from" aria-label="From date">
+          <span>to</span>
+          <label for="to" class="sr">To</label><input type="date" id="to" aria-label="To date">
+        </div>
+        <div class="quick" id="quick">
+          <button type="button" data-q="week">Next 7 days</button>
+          <button type="button" data-q="month">Next 30 days</button>
+          <button type="button" data-q="march">Through March</button>
+        </div>
+        <label class="check small"><input type="checkbox" id="ongoing" checked> Include ongoing programs</label>
       </div>
       <div class="fgroup">
         <h2><label for="age">My age</label></h2>
@@ -566,6 +586,31 @@ const LISTINGS = [
     desc:"Help at a 5K, 10K and half marathon the day after Christmas. Volunteer through the Team Glo form linked on the race page.",
     commit:"One morning", url:"https://runsignup.com/Race/TX/Houston/AMerryChristmasRun5K10KHOUSTON1226", official:true,
     note:"No volunteer age is listed. Runners under 18 need a guardian." },
+  { id:"bayoucityclassic", org:"Bayou City Classic 10K & 5K", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-03-06",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Mar 6, 2027 (packet pick-up Feb 27–Mar 5)", area:"Downtown (Hermann Square)",
+    desc:"Hand out packets and shirts, staff water stations, start/finish, medals and post-race food at a downtown 10K and 5K.",
+    commit:"One shift", url:"https://runscore.runsignup.com/Race/Volunteer/TX/Houston/BayouCityClassic10k", official:true,
+    note:"5K tear-down is 15+. Other roles don't list an age." },
+  { id:"rodeostampede", org:"Rodeo Stampede Houston", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-03-06",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Mar 6, 2027", area:"South Houston (Kingdom Building Center)",
+    desc:"Water station, finish line helper, packet pick-up, course monitor, or even the Bigfoot mascot. There's also a volunteer-then-run 5K.",
+    commit:"One morning", url:"https://runsignup.com/Race/Volunteer/TX/Cypress/RodeoStampedeHouston", official:true,
+    note:"No minimum age is listed." },
+  { id:"poppys", org:"Poppy's Run for Life", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-04-04",
+    cause:"Festivals & races", when:["oneday"], date:"Sun, Apr 4, 2027 (packet pick-up the week before)", area:"Fifth Ward (Hennessy Park)",
+    desc:"Cheer, run food and water stations, help with check-in and parking, or work the post-race party.",
+    commit:"One shift", url:"https://runsignup.com/Race/Volunteer/TX/Houston/PoppysRunforLife", official:true,
+    note:"Packet pick-up shift dates on the page conflict (March vs April). Check before signing up." },
+  { id:"mlk2027", org:"City of Houston", title:"MLK Week of Service", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-01-25",
+    cause:"Community", when:["oneday"], date:"Week of Jan 18, 2027 (MLK Day)", area:"Across Houston",
+    desc:"The city's Volunteer Initiatives Program organizes service projects around MLK Day. Projects are posted through Houston Serves.",
+    commit:"One day", url:"https://houstontx.gov/volunteer/index.html", official:true,
+    note:"2027 projects aren't posted yet. Check back in early January." },
+  { id:"trashbash", org:"Trash Bash", title:"Waterway cleanup day", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Environment", when:["oneday"], date:"Late March 2027 (date not announced)", area:"About 14 sites around Houston",
+    desc:"The region's biggest waterway cleanup, at bayous, parks and the bay. Pick a site near you and register for it.",
+    commit:"One morning", url:"https://www.h-gac.com/trash-bash", official:true,
+    note:"Usually the last Saturday in March. The 2027 date isn't posted yet." },
 ];
 
 // Availability as of November 30, 2026. "open" = you can sign up now.
@@ -590,6 +635,11 @@ const STATUS = {
   "parade": ["later", "Sign-up usually opens in fall 2027.", "2027-11-25"],
   "runpark": ["later", "Next race November 2027.", "2027-11-13"],
   "charliebrown": ["open", "", "2026-12-03"],
+  "bayoucityclassic": ["open", "", "2027-03-06"],
+  "rodeostampede": ["open", "", "2027-03-06"],
+  "poppys": ["open", "", "2027-04-04"],
+  "mlk2027": ["later", "2027 projects post in early January.", "2027-01-18"],
+  "trashbash": ["later", "2027 date and site sign-ups not posted yet.", "2027-03-27"],
   "rudolph": ["open", "", "2026-12-12"],
   "candycane": ["open", "", "2026-12-12"],
   "merryxmas": ["open", "", "2026-12-26"],
@@ -650,6 +700,9 @@ const PLACES = {
   "rudolph": ["Bendwood Park, 12700 Kimberly Park, Houston, TX 77024", 29.778, -95.567],
   "candycane": ["Sugar Land, TX 77479", 29.585, -95.635],
   "merryxmas": ["Eleanor Tinsley Park, Allen Pkwy, Houston, TX", 29.7625, -95.3780],
+  "bayoucityclassic": ["Hermann Square, 901 Bagby St, Houston, TX 77002", 29.7604, -95.3698],
+  "rodeostampede": ["Kingdom Building Center, Houston, TX 77085", 29.625, -95.476],
+  "poppys": ["Hennessy Park, 1900 Lyons Ave, Houston, TX 77020", 29.769, -95.346],
   "barc": ["3200 Carr St, Houston, TX 77026", 29.786, -95.346],
 };
 let home = null;
@@ -703,10 +756,11 @@ $("causes").addEventListener("click", e => {
   b.setAttribute("aria-pressed", activeCauses.has(c));
   page = 1; render();
 });
-["q","age","when","solo","saved","sort","maxdist","avail","official","hasaddr"].forEach(id => $(id).addEventListener("input", () => { page = 1; render(); }));
+["q","age","when","solo","saved","sort","maxdist","avail","official","hasaddr","from","to","ongoing"].forEach(id => $(id).addEventListener("input", () => { page = 1; render(); }));
 $("reset").addEventListener("click", () => {
   $("q").value = ""; $("age").value = ""; $("sort").value = ""; $("maxdist").value = ""; $("when").value = ""; $("solo").checked = false; $("saved").checked = false;
   $("avail").value = "open"; $("official").checked = false; $("hasaddr").checked = false; page = 1;
+  $("from").value = ""; $("to").value = ""; $("ongoing").checked = true;
   activeCauses.clear(); document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
   render();
 });
@@ -735,6 +789,12 @@ function render() {
     if (avail !== "all" && statusOf(l) !== avail) return false;
     if ($("official").checked && !l.official) return false;
     if ($("hasaddr").checked && !PLACES[l.id]) return false;
+    const from = $("from").value, to = $("to").value;
+    if (from || to) {
+      const st = startOf(l);
+      if (!st) { if (!$("ongoing").checked) return false; }
+      else { if (from && st < from) return false; if (to && st > to) return false; }
+    }
     if (q && !`${l.org} ${l.title} ${l.desc} ${l.cause} ${l.area} ${l.note||""}`.toLowerCase().includes(q)) return false;
     if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
     if (activeCauses.size && !activeCauses.has(l.cause)) return false;
@@ -757,6 +817,7 @@ function render() {
   ["age","when","maxdist","sort"].forEach(id => { if ($(id).value) nf++; });
   if ($("avail").value !== "open") nf++;
   ["solo","saved","official","hasaddr"].forEach(id => { if ($(id).checked) nf++; });
+  if ($("from").value || $("to").value) nf++;
   nf += activeCauses.size;
   $("fcount").hidden = !nf; $("fcount").textContent = nf;
 
@@ -801,6 +862,17 @@ function render() {
     </article>`;
   }).join("");
 }
+$("quick").addEventListener("click", e => {
+  const b = e.target.closest("button[data-q]"); if (!b) return;
+  const iso = d => d.toISOString().slice(0, 10);
+  const now = new Date();
+  $("from").value = iso(now);
+  if (b.dataset.q === "week") $("to").value = iso(new Date(now.getTime() + 7 * 864e5));
+  if (b.dataset.q === "month") $("to").value = iso(new Date(now.getTime() + 30 * 864e5));
+  if (b.dataset.q === "march") $("to").value = (now.getMonth() > 2 ? now.getFullYear() + 1 : now.getFullYear()) + "-03-31";
+  if ($("avail").value === "open") $("avail").value = "all";
+  page = 1; render();
+});
 function renderPager(pages) {
   if (pages <= 1) { $("pager").innerHTML = ""; return; }
   let h = `<button type="button" data-p="${page - 1}" ${page === 1 ? "disabled" : ""}>‹ Prev</button>`;
@@ -813,6 +885,28 @@ $("pager").addEventListener("click", e => {
   page = +b.dataset.p; render();
   $("q").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
+// Races found by the weekly automatic search (auto-events.json, written by a GitHub Action).
+fetch("auto-events.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => {
+  if (!data || !Array.isArray(data.races)) return;
+  const known = LISTINGS.map(l => l.url.toLowerCase());
+  data.races.forEach(r => {
+    if (!r.id || !r.date || !r.url) return;
+    if (known.some(u => u.includes(String(r.slug || "").toLowerCase()) && r.slug)) return;
+    const id = "rs-" + r.id;
+    LISTINGS.push({
+      id, org: r.name, title: "Race volunteer (found automatically)", minAge: 0, ageUnknown: true, parentUnder: 0,
+      until: r.date, cause: "Festivals & races", when: ["oneday"], date: r.dateLabel || r.date, area: r.city || "Houston area",
+      desc: "Found by the weekly search of RunSignup. Not every race uses volunteers, so open its volunteer page to see if there are shifts.",
+      commit: "One shift", url: r.volunteerUrl || r.url, official: false,
+      srcName: "RunSignup weekly search" + (data.updated ? ` (${data.updated})` : ""), srcUrl: r.url,
+      note: "No age rules listed. Ask the race before signing up.",
+    });
+    STATUS[id] = ["open", "", r.date];
+    if (r.address && typeof r.lat === "number" && typeof r.lng === "number") PLACES[id] = [r.address, r.lat, r.lng];
+  });
+  render();
+}).catch(() => {});
 
 // Tabs: each section is its own page, picked by the link's #name.
 const TABS = ["find", "updates", "where", "sites"];
