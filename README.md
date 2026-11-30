@@ -51,3 +51,7 @@ Near the bottom of the page is a checklist of organizations and volunteer sites 
 
 - Pull upcoming events automatically from chosen Eventbrite organizers (needs a free Eventbrite private token).
 - A "share an event" box so people can submit Instagram or Facebook posts they find.
+
+## Past events tab
+
+Listings whose `until` date has passed move to the **Past events** tab instead of disappearing. The `PAST` array in `index.html` holds extra past events worth remembering (most repeat every year), each with a "where to look next time" note.

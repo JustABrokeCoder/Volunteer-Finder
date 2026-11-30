@@ -101,6 +101,8 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .fcount { font-size: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 8px; }
 .status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); justify-self: start; }
 .status.later { background: var(--warn-soft); color: var(--warn); }
+.status.past { background: var(--line); color: var(--muted); }
+.past > p { max-width: 70ch; }
 .daterow { display: flex; gap: 6px; align-items: center; }
 .daterow input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .daterow span { font-size: 12px; color: var(--muted); }
@@ -161,6 +163,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <a href="#updates" data-tab="updates">Get updates</a>
       <a href="#where" data-tab="where">Where to look</a>
       <a href="#sites" data-tab="sites">More sites</a>
+      <a href="#past" data-tab="past">Past events</a>
     </nav>
   </header>
 
@@ -292,12 +295,22 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <div class="tip"><div class="tip-top"><strong>Instagram notifications</strong><span class="tag auto">Comes to you</span></div><p>Follow the organizations you like and turn on post notifications. Your phone tells you when they post a volunteer call.</p><a href="https://www.instagram.com/explore/tags/houstonvolunteer/" target="_blank" rel="noopener">Browse #houstonvolunteer →</a></div>
       <div class="tip"><div class="tip-top"><strong>Eventbrite follows</strong><span class="tag auto">Comes to you</span></div><p>Follow organizers on Eventbrite and you get an email when they post a new event.</p><a href="https://www.eventbrite.com/d/tx--houston/volunteer/" target="_blank" rel="noopener">Find organizers →</a></div>
       <div class="tip"><div class="tip-top"><strong>City council newsletters</strong><span class="tag auto">Comes to you</span></div><p>Each council member's newsletter lists cleanups, toy drives and neighborhood events. Find your district and subscribe.</p><a href="https://www.houstontx.gov/council/" target="_blank" rel="noopener">Find your council member →</a></div>
+      <div class="tip"><div class="tip-top"><strong>District race series</strong><span class="tag">Check by hand</span></div><p>The Energy Corridor District hosts a race almost every month at Addicks Park &amp; Ride (Whataburger, Charlie Brown, Kolache Factory, Peeps). Other management districts do the same. Their event calendars list them early.</p><a href="https://energycorridor.org/events/" target="_blank" rel="noopener">Energy Corridor events →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Cultural centers and festivals</strong><span class="tag">Check by hand</span></div><p>Lunar New Year and Tet festivals (Chinese Community Center, Vietnamese community groups, MFAH), the Korean Festival and church fall festivals all need volunteers. Their forms open 1 to 3 months ahead.</p><a href="https://www.google.com/search?q=Houston+festival+volunteer+form+2027" target="_blank" rel="noopener">Search festival volunteer forms →</a></div>
       <div class="tip"><div class="tip-top"><strong>School clubs</strong><span class="tag">Check by hand</span></div><p>NHS, Key Club, Interact and Student Council sponsors get volunteer requests first. Ask to be on their list.</p></div>
       <div class="tip"><div class="tip-top"><strong>Churches and temples</strong><span class="tag">Check by hand</span></div><p>Weekly bulletins and youth groups list food drives and service days, often open to anyone.</p></div>
       <div class="tip"><div class="tip-top"><strong>Nextdoor and Facebook groups</strong><span class="tag">Check by hand</span></div><p>Neighborhood groups post local cleanups and drives. A parent's account may be needed.</p></div>
     </div>
   </section>
 
+  </div>
+
+  <div class="panel" data-panel="past" hidden>
+  <section class="past">
+    <h2>Past events</h2>
+    <p>Events whose date has passed move here instead of disappearing. Most of them come back every year around the same time, so use this as a reminder of what to watch for. Newest first.</p>
+    <div class="list" id="past-list"></div>
+  </section>
   </div>
 
   <div class="panel" data-panel="sites" hidden>
@@ -611,6 +624,26 @@ const LISTINGS = [
     desc:"The region's biggest waterway cleanup, at bayous, parks and the bay. Pick a site near you and register for it.",
     commit:"One morning", url:"https://www.h-gac.com/trash-bash", official:true,
     note:"Usually the last Saturday in March. The 2027 date isn't posted yet." },
+  { id:"hotchoc", org:"Hot Chocolate Run Houston", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-01-30",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Jan 30, 2027", area:"Downtown (Sam Houston Park)",
+    desc:"Help at a big 5K, 10K and 15K that ends with hot chocolate and chocolate fondue. Volunteers hand out packets, staff water and chocolate stations, and work the finish.",
+    commit:"One shift", url:"https://venturesendurance.enmotive.com/events/volunteer/2026-hot-chocolate-run-houston", official:true,
+    note:"The link says 2026 but it is the sign-up for the Jan 30, 2027 race. No volunteer age is listed." },
+  { id:"kolache", org:"Kolache Factory 5K/10K/Kids Dash", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-03-06",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Mar 6, 2027", area:"Energy Corridor (Addicks Park & Ride)",
+    desc:"Part of the Energy Corridor race series, same place as the Whataburger and Charlie Brown runs. Water stops, finish line, kids' dash and post-race food.",
+    commit:"One morning", url:"https://runsignup.com/Race/TX/Houston/KolacheChallenge5K", official:true,
+    note:"Volunteer shifts may not be posted yet. Look for a Volunteer tab on the race page." },
+  { id:"peeps", org:"Running with my Peeps 5K/10K", title:"Race volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-03-27",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Mar 27, 2027", area:"Energy Corridor (Addicks Park & Ride)",
+    desc:"Energy Corridor race series again, with a Peeps theme. Volunteers run water stops, cheer, and hand out medals and treats.",
+    commit:"One morning", url:"https://runsignup.com/peepsrun/volunteer", official:true,
+    note:"No volunteer age is listed. Check which shifts are posted." },
+  { id:"ccclny", org:"Chinese Community Center", title:"Lunar New Year Festival volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2027-02-28",
+    cause:"Festivals & races", when:["oneday"], date:"Around Lunar New Year (Feb 6, 2027). Exact date not posted yet.", area:"Southwest Houston (Chinatown)",
+    desc:"One of Houston's biggest Lunar New Year festivals, with performances, food and games. Volunteers help with booths, games, setup and crowds, and there's a volunteer social before and after.",
+    commit:"One day", url:"https://ccchouston.app.neoncrm.com/forms/volunteer?opportunityId=121", official:true,
+    note:"The volunteer application is open now. Questions go to events@ccchouston.org." },
 ];
 
 // Availability as of November 30, 2026. "open" = you can sign up now.
@@ -648,6 +681,10 @@ const STATUS = {
   "nam": ["open", "", "2026-12-01"],
   "marathon": ["open", "", "2027-01-16"],
   "rodeo-jr": ["open", "", "2027-02-23"],
+  "hotchoc": ["open", "", "2027-01-30"],
+  "kolache": ["later", "Volunteer shifts usually post a few weeks before the race.", "2027-03-06"],
+  "peeps": ["open", "", "2027-03-27"],
+  "ccclny": ["open", "", "2027-02-06"],
 };
 const statusOf = l => (STATUS[l.id] || ["open", ""])[0];
 const opensOf = l => (STATUS[l.id] || [])[1] || "";
@@ -664,6 +701,10 @@ function persist() { try { localStorage.setItem("tsh-saved", JSON.stringify([...
 // Street addresses with approximate map coordinates (good to within about a mile).
 // Listings without a fixed place (online, rotating sites) have no entry.
 const PLACES = {
+  "hotchoc": ["Sam Houston Park, 1000 Bagby St, Houston, TX 77002", 29.7600, -95.3700],
+  "kolache": ["Addicks Park & Ride, Park Row Dr, Houston, TX 77079", 29.7840, -95.6250],
+  "peeps": ["Addicks Park & Ride, Park Row Dr, Houston, TX 77079", 29.7840, -95.6250],
+  "ccclny": ["9800 Town Park Dr, Houston, TX 77036", 29.7050, -95.5470],
   "hfb": ["535 Portwall St, Houston, TX 77029", 29.780, -95.290],
   "hfb-heroes": ["535 Portwall St, Houston, TX 77029", 29.780, -95.290],
   "habitat": ["3750 N McCarty St, Houston, TX 77029", 29.790, -95.295],
@@ -776,6 +817,7 @@ const ageLabel = l => l.ageUnknown ? "Age: ask" : l.grades ? l.grades : (l.maxAg
 const WHEN = { year:"Year-round", summer:"Summer", school:"School year", oneday:"One-day events" };
 
 function render() {
+  renderPast();
   const q = $("q").value.trim().toLowerCase();
   const age = parseInt($("age").value, 10);
   const when = $("when").value;
@@ -908,8 +950,45 @@ fetch("auto-events.json", { cache: "no-store" }).then(r => r.ok ? r.json() : nul
   render();
 }).catch(() => {});
 
+// Past events: listings whose date has passed, plus events Mike has volunteered at before.
+// Most repeat every year, so each one says where to look for the next date.
+const PAST = [
+  { name:"Water Lantern Festival", date:"2026-11-21", place:"1250 Lake Plaza Dr, Spring, TX", url:"https://www.waterlanternfestival.com/", next:"Usually in the fall. Watch the festival's site for the 2027 Houston-area date." },
+  { name:"Whataburger Run 5K/10K", date:"2026-11-07", place:"Addicks Park & Ride", url:"https://energycorridor.org/events/", next:"Energy Corridor race series. Volunteer shifts post on the race's RunSignup page." },
+  { name:"Cor ad Cor Festival", date:"2026-10-25", place:"Co-Cathedral of the Sacred Heart, Downtown", url:"https://www.sacredhearthouston.org/", next:"Church festival. Ask the parish office or watch their bulletin in late summer." },
+  { name:"Willowlake Haunted Halloween Trail", date:"2026-10-24", place:"Willowlake Jogging Trail & Duck Pond", url:"https://www.google.com/search?q=Willowlake+Haunted+Halloween+Trail+Houston", next:"Neighborhood (HOA) event. Usually posted in neighborhood Facebook groups in early October." },
+  { name:"Korean Festival Houston", date:"2026-10-10", place:"1500 McKinney St, Houston, TX", url:"https://www.kfesthouston.com/volunteers", next:"Every October. The volunteer form usually opens in late summer." },
+  { name:"St. Max Fall Festival", date:"2026-10-01", shown:"early October 2026", place:"St. Maximilian Kolbe Catholic Community", url:"https://www.google.com/search?q=St+Maximilian+Kolbe+Catholic+Community+Houston+fall+festival", next:"Church fall festival. Watch the parish bulletin in September." },
+  { name:"Running with my Peeps 5K/10K", date:"2026-04-04", place:"Addicks Park & Ride", url:"https://runsignup.com/peepsrun/volunteer", next:"Every spring around Easter (Energy Corridor race series)." },
+  { name:"Kolache Factory Run", date:"2026-03-07", place:"Addicks Park & Ride", url:"https://runsignup.com/Race/TX/Houston/KolacheChallenge5K", next:"Every March (Energy Corridor race series)." },
+  { name:"MFAH Winter Festival", date:"2026-03-01", place:"Museum of Fine Arts, Houston", url:"https://www.mfah.org/calendar", next:"Free Lunar New Year festival each winter." },
+  { name:"Vietnamese Community Center's Tet Celebration", date:"2026-02-21", place:"13915 Bellaire Blvd, Houston, TX", url:"https://www.google.com/search?q=Vietnamese+Community+Center+Houston+Tet+volunteer", next:"Every Lunar New Year (late January or February)." },
+  { name:"Graceway Church Gardening", date:"2026-02-21", place:"Graceway Church HTX", url:"https://www.google.com/search?q=Graceway+Church+Houston+garden+volunteer", next:"Church garden workdays happen several times a year. Ask the church." },
+  { name:"TMT Tet Celebration & Watch Party", date:"2026-02-08", place:"TMT Insurance", url:"https://www.google.com/search?q=TMT+Insurance+Houston+Tet", next:"Lunar New Year event. Watch their social media in January." },
+  { name:"Hot Chocolate Run", date:"2026-01-31", place:"Sam Houston Park, Downtown", url:"https://venturesendurance.enmotive.com/events/volunteer/2026-hot-chocolate-run-houston", next:"Every late January or early February." },
+];
+function renderPast() {
+  const today = new Date().toISOString().slice(0, 10);
+  const items = LISTINGS.filter(l => l.until && today > l.until).map(l => ({
+    name: l.org, title: l.title, date: l.until, label: l.date || l.until,
+    place: PLACES[l.id] ? PLACES[l.id][0] : l.area, url: l.url,
+    next: l.id.startsWith("rs-") ? "Found by the weekly race search." : "Many events repeat every year. Check the page for the next date." }))
+    .concat(PAST.filter(p => p.date < today));
+  const seen = new Set();
+  const rows = items.filter(p => { const k = p.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
+  $("past-list").innerHTML = rows.length ? rows.map(p => `<article class="card">
+      <div class="card-top"><div>${p.title ? `<div class="org">${esc(p.name)}</div><h3>${esc(p.title)}</h3>` : `<h3>${esc(p.name)}</h3>`}</div></div>
+      <span class="status past">Ended · ${esc(p.shown || fmt(p.date))}</span>
+      <div class="loc">📍 ${esc(p.place)}</div>
+      <p class="desc">${esc(p.next)}</p>
+      <div class="actions"><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Check for next time</a></div>
+    </article>`).join("") : `<div class="empty">No past events yet.</div>`;
+}
+
 // Tabs: each section is its own page, picked by the link's #name.
-const TABS = ["find", "updates", "where", "sites"];
+const TABS = ["find", "updates", "where", "sites", "past"];
 function showTab() {
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "find";
   document.querySelectorAll("[data-panel]").forEach(el => el.hidden = el.dataset.panel !== t);
