@@ -16,6 +16,16 @@ The site has four tabs: Find, Get updates, Where to look, and More sites. Each t
 
 Every listing is either "Open now" or "Opens later". This is set in the `STATUS` list in `index.html`. A listing that isn't in `STATUS` counts as open now. To change one, add or edit its line: `"id": ["later", "When it opens", "YYYY-MM-DD"]`. The date is used by "Soonest date first". One-day events with an `until` date disappear after that day.
 
+## Weekly automatic race search
+
+Every Monday a GitHub Action (`.github/workflows/weekly-races.yml`) runs `scripts/fetch_races.py`. The script searches RunSignup for races within 40 miles of downtown Houston over the next 4 months and saves them to `auto-events.json`. The site shows them as "found automatically" listings that link to each race's volunteer page. They disappear after the race date.
+
+To run it right away, go to the **Actions** tab, pick **Weekly race search**, and click **Run workflow**. If RunSignup can't be reached, the script keeps the old file and the site still works. If RunSignup ever requires an API key, add `RUNSIGNUP_API_KEY` and `RUNSIGNUP_API_SECRET` under Settings → Secrets and variables → Actions.
+
+## Date filter
+
+The Dates filter shows listings whose date falls between From and To. Ongoing programs without a date stay visible unless you untick "Include ongoing programs".
+
 ## Adding or fixing a listing
 
 Listings live in the `LISTINGS` list near the bottom of `index.html`. Copy an existing entry and change it:
@@ -41,3 +51,7 @@ Near the bottom of the page is a checklist of organizations and volunteer sites 
 
 - Pull upcoming events automatically from chosen Eventbrite organizers (needs a free Eventbrite private token).
 - A "share an event" box so people can submit Instagram or Facebook posts they find.
+
+## Past events tab
+
+Listings whose `until` date has passed move to the **Past events** tab instead of disappearing. The `PAST` array in `index.html` holds extra past events worth remembering (most repeat every year), each with a "where to look next time" note.
