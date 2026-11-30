@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Find volunteer opportunities in Houston that accept high school students.">
+<title>Teen Serve Houston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a search bar up top, filter rail on the left (stacks on phones), listing cards on the right, "search elsewhere" links at the bottom. */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #13261f;
+  --muted: #557066;
+  --line: #d9e3df;
+  --accent: #0b7a5c;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff1ea;
+  --mark: #ffd84d;
+  --warn: #9a5b00;
+  --warn-soft: #fff1d6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1714; --surface: #16211d; --ink: #e5efeb; --muted: #93aba2; --line: #293832;
+  --accent: #3fc19a; --accent-ink: #062018; --accent-soft: #173a2f; --mark: #e6bd2a;
+  --warn: #f0b860; --warn-soft: #3a2b12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1714; --surface: #16211d; --ink: #e5efeb; --muted: #93aba2; --line: #293832;
+  --accent: #3fc19a; --accent-ink: #062018; --accent-soft: #173a2f; --mark: #e6bd2a;
+  --warn: #f0b860; --warn-soft: #3a2b12; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header h1 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em; }
+header h1 .hl { background: linear-gradient(transparent 58%, var(--mark) 58%); padding: 0 2px; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; }
+.search { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.search input { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.search input:focus, select:focus, button:focus-visible, a:focus-visible, input[type=checkbox]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; margin-top: 24px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+aside { display: grid; gap: 20px; }
+.fgroup h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+.check input { width: 17px; height: 17px; accent-color: var(--accent); }
+.reset { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; justify-self: start; }
+.count { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.list { display: grid; gap: 12px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.org { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 2px 0 0; line-height: 1.2; }
+.age { flex: none; font-family: var(--display); font-weight: 800; font-size: 15px; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.desc { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+.note { font-size: 13px; background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2px; }
+.go { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px; }
+.save { font: inherit; font-size: 13px; background: none; border: 1.5px solid var(--line); color: var(--ink); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.save[aria-pressed="true"] { border-color: var(--mark); background: var(--mark); color: #2a2200; }
+.src { font-size: 12px; color: var(--muted); }
+.src a { color: var(--muted); }
+.empty { padding: 28px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 12px; }
+.elsewhere { margin-top: 44px; }
+.elsewhere h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0 0 6px; }
+.elsewhere > p { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.links a { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.links a:hover { border-color: var(--accent); }
+.links strong { font-weight: 600; }
+.links span { font-size: 13px; color: var(--muted); }
+footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--accent); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Volunteer hours for <span class="hl">Houston high schoolers</span></h1>
+    <p>Programs and shifts that accept teens, gathered from the organizations' own pages. Pick your age to hide anything you're too young for, then sign up on the original site.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search: animals, food bank, museum, Katy…" aria-label="Search listings">
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Filters">
+      <div class="fgroup">
+        <h2><label for="age">My age</label></h2>
+        <select id="age">
+          <option value="">Any age</option>
+          <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+          <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <h2>Cause</h2>
+        <div class="chips" id="causes"></div>
+      </div>
+      <div class="fgroup">
+        <h2><label for="when">When</label></h2>
+        <select id="when">
+          <option value="">Anytime</option>
+          <option value="year">Year-round shifts</option>
+          <option value="summer">Summer programs</option>
+          <option value="school">During the school year</option>
+          <option value="oneday">One-day events</option>
+        </select>
+      </div>
+      <div class="fgroup" style="display:grid;gap:10px">
+        <label class="check"><input type="checkbox" id="solo"> No parent needed</label>
+        <label class="check"><input type="checkbox" id="saved"> Only my saved</label>
+        <button class="reset" id="reset" type="button">Clear filters</button>
+      </div>
+    </aside>
+
+    <main>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+
+  <section class="elsewhere">
+    <h2>Search social media and event sites</h2>
+    <p>Lots of one-day events only get posted on social media. These links open a search on each site in a new tab. Read the post carefully for age limits before you go.</p>
+    <div class="links">
+      <a href="https://www.eventbrite.com/d/tx--houston/volunteer/" target="_blank" rel="noopener"><strong>Eventbrite</strong><span>Volunteer events in Houston</span></a>
+      <a href="https://www.instagram.com/explore/tags/houstonvolunteer/" target="_blank" rel="noopener"><strong>Instagram</strong><span>#houstonvolunteer</span></a>
+      <a href="https://www.facebook.com/events/search/?q=volunteer%20houston%20teens" target="_blank" rel="noopener"><strong>Facebook Events</strong><span>"volunteer houston teens"</span></a>
+      <a href="https://x.com/search?q=houston%20volunteer%20teens&f=live" target="_blank" rel="noopener"><strong>X (Twitter)</strong><span>Latest "houston volunteer teens" posts</span></a>
+      <a href="https://volunteerhouston.org/volunteers/" target="_blank" rel="noopener"><strong>Volunteer Houston</strong><span>Filter by interest and ZIP code</span></a>
+      <a href="https://www.idealist.org/en/volunteer-in-south-houston-tx" target="_blank" rel="noopener"><strong>Idealist / VolunteerMatch</strong><span>Houston-area listings</span></a>
+      <a href="https://www.justserve.org/" target="_blank" rel="noopener"><strong>JustServe</strong><span>Enter a Houston ZIP code</span></a>
+      <a href="https://www.teenlife.com/category/volunteer/volunteer-opportunities-houston" target="_blank" rel="noopener"><strong>TeenLife</strong><span>Teen-only Houston listings</span></a>
+      <a href="https://www.dosomething.org/" target="_blank" rel="noopener"><strong>DoSomething</strong><span>Teen campaigns you can do from home</span></a>
+      <a href="https://www.volunteermatch.org/" target="_blank" rel="noopener"><strong>VolunteerMatch</strong><span>Search Houston, filter for teens</span></a>
+      <a href="https://calendar.generationserve.org" target="_blank" rel="noopener"><strong>Generation Serve</strong><span>Teen service day calendar</span></a>
+      <a href="https://www.uh.edu/csi/serveuh/volunteer-directory.php" target="_blank" rel="noopener"><strong>UH volunteer directory</strong><span>Big list of Houston nonprofits</span></a>
+    </div>
+  </section>
+
+  <footer>
+    Ages, dates and rules change, and some details here come from news articles or parent blogs rather than the organization itself (those cards say so). Always confirm on the sign-up page. Listings last checked November 29, 2026.
+  </footer>
+</div>
+
+<script>
+// Each listing: minAge = youngest allowed; parentUnder = must bring a parent/guardian if younger than this.
+const LISTINGS = [
+  { id:"hfb", org:"Houston Food Bank", title:"Warehouse volunteer shifts", minAge:6, parentUnder:16,
+    cause:"Hunger", when:["year"], area:"East Houston (Portwall St.)",
+    desc:"Sort and inspect food, repack groceries into family-size bags, and build home delivery kits. Shifts run daily.",
+    commit:"Single shifts", url:"https://www.houstonfoodbank.org/volunteer", official:true,
+    note:"Wear closed-toe shoes. Keegan Kitchen shifts are 16+." },
+  { id:"hfb-heroes", org:"Houston Food Bank", title:"Student Heroes leadership program", minAge:14, parentUnder:0,
+    cause:"Hunger", when:["school"], area:"18-county Houston area",
+    desc:"High schoolers lead and organize volunteer projects for a full year. You need 12 Food Bank volunteer hours before applying.",
+    commit:"50 hours per session", url:"https://www.houstonfoodbank.org/studentheroes/", official:true,
+    note:"Fall 2026 is underway. Check the page for spring 2027 application dates." },
+  { id:"habitat", org:"Houston Habitat for Humanity", title:"House builds, ReStore and garden days", minAge:16, parentUnder:0,
+    cause:"Housing", when:["year","oneday"], area:"North Houston and build sites",
+    desc:"Build houses and walls, help at the ReStore, or work in the Settegast Garden. Register through VolunteerHub and sign a waiver.",
+    commit:"Single days", url:"https://www.houstonhabitat.org/services/youth-programs/", official:true,
+    note:"Under 16? You can run a donation drive or make welcome baskets for new homeowners instead." },
+  { id:"zoo", org:"Houston Zoo", title:"Zoo Crew teen program", minAge:13, maxAge:17, parentUnder:0,
+    cause:"Animals", when:["summer"], area:"Hermann Park",
+    desc:"A conservation program where teens work with zoo staff and guests. Applications open in the spring.",
+    commit:"Four-week summer program", url:"https://www.houstonzoo.org/experiences/teens/", official:true,
+    note:"Watch for 2027 applications in spring. Questions: teenprograms@houstonzoo.org" },
+  { id:"cmh", org:"Children's Museum Houston", title:"Discovery Squad", minAge:14, maxAge:17, parentUnder:0,
+    cause:"Education", when:["summer","school"], area:"Museum District",
+    desc:"Teen volunteers run activities and help young kids explore exhibits.",
+    commit:"At least 75 hours", url:"https://www.cmhouston.org/community/get-involved", official:false,
+    srcName:"KPRC Click2Houston, June 2025", srcUrl:"https://www.click2houston.com/news/local/2025/06/06/how-houston-teens-can-volunteer-make-a-difference-this-summer" },
+  { id:"sciteen", org:"HMNS at Sugar Land", title:"SciTeen summer volunteers", minAge:14, maxAge:18, parentUnder:0, grades:"Grades 9–12",
+    cause:"Education", when:["summer"], area:"Sugar Land",
+    desc:"Help with science camps and museum programs at the Houston Museum of Natural Science's Sugar Land campus.",
+    commit:"At least 4 weeks", url:"https://sugarland.hmns.org/education/volunteer/", official:false,
+    srcName:"KPRC Click2Houston, June 2025", srcUrl:"https://www.click2houston.com/news/local/2025/06/06/how-houston-teens-can-volunteer-make-a-difference-this-summer" },
+  { id:"parks", org:"Houston Parks and Recreation", title:"Opening Doors teen mentor program", minAge:14, maxAge:17, parentUnder:0,
+    cause:"Mentoring", when:["summer"], area:"Judson Robinson Jr. Community Center",
+    desc:"An 8-week summer program where teens mentor younger kids. Requires a virtual interview and space is limited.",
+    commit:"8 weeks", url:"https://www.click2houston.com/news/local/2025/06/06/how-houston-teens-can-volunteer-make-a-difference-this-summer", official:false,
+    srcName:"KPRC Click2Houston, June 2025", srcUrl:"https://www.click2houston.com/news/local/2025/06/06/how-houston-teens-can-volunteer-make-a-difference-this-summer" },
+  { id:"bgc", org:"Boys & Girls Clubs of Greater Houston", title:"Remote Teen Club", minAge:13, parentUnder:0,
+    cause:"Mentoring", when:["summer"], area:"Online",
+    desc:"Online career exploration and leadership activities for teens.",
+    commit:"Varies", url:"https://teenlife.com/l/volunteer/boys-girls-clubs-of-greater-houston", official:false,
+    srcName:"KPRC Click2Houston, June 2025", srcUrl:"https://www.click2houston.com/news/local/2025/06/06/how-houston-teens-can-volunteer-make-a-difference-this-summer",
+    note:"Age range not listed. Check with the club." },
+  { id:"cap", org:"Citizens for Animal Protection", title:"Teen Service Days", minAge:14, maxAge:18, parentUnder:0,
+    cause:"Animals", when:["oneday"], area:"West Houston",
+    desc:"Teen-only days caring for shelter dogs.",
+    commit:"One day at a time", url:"https://www.cap4pets.org/support-us/volunteer", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/" },
+  { id:"spca", org:"Houston SPCA", title:"Animal care volunteer", minAge:16, parentUnder:0,
+    cause:"Animals", when:["year"], area:"Northwest Houston",
+    desc:"Help care for animals at the shelter.",
+    commit:"8 hours a month for 6 months", url:"https://www.houstonspca.org/get-involved/", official:false,
+    srcName:"Legacy Community Health TeenWell", srcUrl:"https://www.legacycommunityhealth.org/teenwell/your-life-your-future/volunteering-in-houston" },
+  { id:"genserve", org:"Generation Serve", title:"Teen service days calendar", minAge:13, parentUnder:0,
+    cause:"Community", when:["oneday"], area:"Across Houston",
+    desc:"A rotating calendar of service projects with partner nonprofits, planned for teens.",
+    commit:"One day at a time", url:"https://calendar.generationserve.org", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/",
+    note:"Age limits vary by project." },
+  { id:"arboretum", org:"Houston Arboretum & Nature Center", title:"Teen Trail Team", minAge:13, parentUnder:0,
+    cause:"Environment", when:["school","summer"], area:"Memorial Park",
+    desc:"Help maintain trails and greet visitors at the nature center. Apply through their website.",
+    commit:"Varies", url:"https://teenlife.com/l/volunteer/houston-arboretum-nature-center", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/",
+    note:"Minimum age not listed. Check before applying." },
+  { id:"edith", org:"Houston Audubon", title:"Edith L. Moore Nature Sanctuary", minAge:12, parentUnder:12,
+    cause:"Environment", when:["year"], area:"Memorial / West Houston",
+    desc:"Help care for a nature sanctuary in the city. Ages 12 and up can come without a parent.",
+    commit:"Varies", url:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/" },
+  { id:"katy", org:"Katy Prairie Conservancy", title:"Prairie workdays", minAge:10, parentUnder:16,
+    cause:"Environment", when:["oneday"], area:"Katy / Waller County",
+    desc:"Outdoor workdays planting and restoring native prairie.",
+    commit:"One day at a time", url:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/" },
+  { id:"moody", org:"Moody Gardens", title:"SAVY summer youth volunteers", minAge:14, maxAge:17, parentUnder:0,
+    cause:"Animals", when:["summer"], area:"Galveston",
+    desc:"Summer volunteer program at the aquarium, rainforest and attractions.",
+    commit:"Summer", url:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/",
+    note:"Applications usually open January through March." },
+  { id:"turtle", org:"Galveston Island State Park", title:"Turtle Patrol", minAge:13, parentUnder:18,
+    cause:"Environment", when:["summer"], area:"Galveston",
+    desc:"Walk the beach looking for sea turtle nests during nesting season. Families welcome.",
+    commit:"Seasonal (spring–summer)", url:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/" },
+  { id:"interfaith", org:"Interfaith of The Woodlands", title:"Community service volunteer", minAge:16, parentUnder:0,
+    cause:"Community", when:["year"], area:"The Woodlands",
+    desc:"Help with food pantry, senior and family programs.",
+    commit:"Varies", url:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/", official:false,
+    srcName:"Greater Houston Moms", srcUrl:"https://greaterhoustonmoms.com/kids-activities/volunteer-opportunities-for-kids-teens-in-houston/" },
+  { id:"memhermann", org:"Memorial Hermann TMC", title:"Junior volunteer program", minAge:14, parentUnder:0,
+    cause:"Health", when:["summer"], area:"Texas Medical Center",
+    desc:"Summer hospital volunteering for students interested in health careers.",
+    commit:"Summer", url:"https://www.teenlife.com/l/volunteer/memorial-hermann-texas-medical-center-junior-volunteer-program", official:false,
+    srcName:"TeenLife", srcUrl:"https://www.teenlife.com/l/volunteer/memorial-hermann-texas-medical-center-junior-volunteer-program",
+    note:"Minimum age not confirmed. Check the listing." },
+  { id:"methodist", org:"Houston Methodist St. John", title:"Summer student program", minAge:14, parentUnder:0,
+    cause:"Health", when:["summer"], area:"Clear Lake / Nassau Bay",
+    desc:"Summer volunteering in a hospital setting. Applications are usually due in spring.",
+    commit:"Summer", url:"https://houstonmethodist.org/giving/volunteer/volunteer-opportunities/st-john", official:true,
+    note:"Minimum age not confirmed. Check the page." },
+];
+
+const CAUSES = [...new Set(LISTINGS.map(l => l.cause))].sort();
+const $ = id => document.getElementById(id);
+let activeCauses = new Set();
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem("tsh-saved") || "[]")); } catch (e) {}
+function persist() { try { localStorage.setItem("tsh-saved", JSON.stringify([...saved])); } catch (e) {} }
+
+$("causes").innerHTML = CAUSES.map(c => `<button type="button" class="chip" aria-pressed="false" data-c="${c}">${c}</button>`).join("");
+$("causes").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const c = b.dataset.c;
+  activeCauses.has(c) ? activeCauses.delete(c) : activeCauses.add(c);
+  b.setAttribute("aria-pressed", activeCauses.has(c));
+  render();
+});
+["q","age","when","solo","saved"].forEach(id => $(id).addEventListener("input", render));
+$("reset").addEventListener("click", () => {
+  $("q").value = ""; $("age").value = ""; $("when").value = ""; $("solo").checked = false; $("saved").checked = false;
+  activeCauses.clear(); document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
+  render();
+});
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".save"); if (!b) return;
+  const id = b.dataset.id;
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  persist(); render();
+});
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ageLabel = l => l.grades ? l.grades : (l.maxAge ? `Ages ${l.minAge}–${l.maxAge}` : `${l.minAge}+`);
+const WHEN = { year:"Year-round", summer:"Summer", school:"School year", oneday:"One-day events" };
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const age = parseInt($("age").value, 10);
+  const when = $("when").value;
+  const solo = $("solo").checked;
+  const onlySaved = $("saved").checked;
+  const rows = LISTINGS.filter(l => {
+    if (q && !`${l.org} ${l.title} ${l.desc} ${l.cause} ${l.area} ${l.note||""}`.toLowerCase().includes(q)) return false;
+    if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
+    if (activeCauses.size && !activeCauses.has(l.cause)) return false;
+    if (when && !l.when.includes(when)) return false;
+    if (solo) { const a = isNaN(age) ? 13 : age; if (l.parentUnder && a < l.parentUnder) return false; }
+    if (onlySaved && !saved.has(l.id)) return false;
+    return true;
+  });
+  $("count").textContent = `${rows.length} of ${LISTINGS.length} opportunities`;
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">Nothing matches those filters. Try another cause or clear the filters.</div>`; return; }
+  $("list").innerHTML = rows.map(l => {
+    const parent = l.parentUnder ? `Under ${l.parentUnder}: bring a parent or guardian` : "No parent needed";
+    const src = l.official ? `From the organization's own page` :
+      `Details from <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${esc(l.srcName)}</a>. Confirm on the sign-up page.`;
+    const isSaved = saved.has(l.id);
+    return `<article class="card">
+      <div class="card-top">
+        <div><div class="org">${esc(l.org)}</div><h3>${esc(l.title)}</h3></div>
+        <div class="age">${esc(ageLabel(l))}</div>
+      </div>
+      <p class="desc">${esc(l.desc)}</p>
+      <div class="meta">
+        <span><b>${esc(l.cause)}</b></span>
+        <span>${l.when.map(w => WHEN[w]).join(" · ")}</span>
+        <span>${esc(l.area)}</span>
+        <span>${esc(l.commit)}</span>
+        <span>${parent}</span>
+      </div>
+      ${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}
+      <div class="actions">
+        <a class="go" href="${esc(l.url)}" target="_blank" rel="noopener">Sign up / details</a>
+        <button type="button" class="save" data-id="${l.id}" aria-pressed="${isSaved}">${isSaved ? "★ Saved" : "☆ Save"}</button>
+        <span class="src">${src}</span>
+      </div>
+    </article>`;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>
