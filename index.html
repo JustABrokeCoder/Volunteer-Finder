@@ -969,7 +969,7 @@ const PAST = [
 ];
 function renderPast() {
   const today = new Date().toISOString().slice(0, 10);
-  const items = LISTINGS.filter(l => l.until && today > l.until).map(l => ({
+  const items = LISTINGS.filter(l => l.until && today > l.until && !l.id.startsWith("rs-")).map(l => ({
     name: l.org, title: l.title, date: l.until, label: l.date || l.until,
     place: PLACES[l.id] ? PLACES[l.id][0] : l.area, url: l.url,
     next: l.id.startsWith("rs-") ? "Found by the weekly race search." : "Many events repeat every year. Check the page for the next date." }))

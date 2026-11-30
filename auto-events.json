@@ -3,102 +3,6 @@
  "source": "RunSignup",
  "races": [
   {
-   "id": "195034",
-   "name": "7 Summits Elevation Challenge",
-   "date": "2026-01-01",
-   "dateLabel": "Thu, Jan 1, 2026",
-   "city": "Any City - Any State",
-   "url": "https://runsignup.com/Race/CA/AnyCityAnyState/7SummitsChallenge",
-   "slug": "7SummitsChallenge",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/CA/AnyCityAnyState/7SummitsChallenge"
-  },
-  {
-   "id": "189956",
-   "name": "Virtual Houston Holiday Series",
-   "date": "2026-02-14",
-   "dateLabel": "Sat, Feb 14, 2026",
-   "city": "Cypress",
-   "url": "https://runsignup.com/Race/TX/Cypress/VirtualHoustonHolidaySeries",
-   "slug": "VirtualHoustonHolidaySeries",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/VirtualHoustonHolidaySeries"
-  },
-  {
-   "id": "189630",
-   "name": "Race Through Texas 1M, 5K, 10K, 13.1, 26.2",
-   "date": "2026-03-01",
-   "dateLabel": "Sun, Mar 1, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/RaceThroughTexasM5K10KNowOnly",
-   "slug": "RaceThroughTexasM5K10KNowOnly",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RaceThroughTexasM5K10KNowOnly"
-  },
-  {
-   "id": "14995",
-   "name": "Runner's High Club 2026-2027 Training Program",
-   "date": "2026-08-22",
-   "dateLabel": "Sat, Aug 22, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/RunnersHighClubTrainingprograms",
-   "slug": "RunnersHighClubTrainingprograms",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunnersHighClubTrainingprograms"
-  },
-  {
-   "id": "114810",
-   "name": "The Woodlands Galloway Training Program",
-   "date": "2026-08-29",
-   "dateLabel": "Sat, Aug 29, 2026",
-   "city": "The Woodlands",
-   "url": "https://runsignup.com/Race/TX/TheWoodlands/TheWoodlandsGallowayTrainingProgram",
-   "slug": "TheWoodlandsGallowayTrainingProgram",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TheWoodlands/TheWoodlandsGallowayTrainingProgram"
-  },
-  {
-   "id": "193489",
-   "name": "2nd Annual 1876 Foundation 5K & Kids 1K Family Fun Walk/Run",
-   "date": "2026-10-09",
-   "dateLabel": "Fri, Oct 9, 2026",
-   "city": "Humble",
-   "url": "https://runsignup.com/Race/TX/Humble/Foundation5KFamilyFunRunWalk",
-   "slug": "Foundation5KFamilyFunRunWalk",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Humble/Foundation5KFamilyFunRunWalk"
-  },
-  {
-   "id": "150712",
-   "name": "Wallball for Warfighters",
-   "date": "2026-10-28",
-   "dateLabel": "Wed, Oct 28, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/WallballForWarfighters",
-   "slug": "WallballForWarfighters",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/WallballForWarfighters"
-  },
-  {
-   "id": "154694",
-   "name": "Healthy Kids Running Series Fall 2026 - Cypress, TX",
-   "date": "2026-11-15",
-   "dateLabel": "Sun, Nov 15, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/HealthyKidsRunningSeriesCypressTX",
-   "slug": "HealthyKidsRunningSeriesCypressTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/HealthyKidsRunningSeriesCypressTX",
-   "address": "D. Bradley McWilliams YMCA at Cypress Creek, Houston, TX, 77070",
-   "lat": 29.9833934,
-   "lng": -95.5704076
-  },
-  {
-   "id": "189015",
-   "name": "Healthy Kids Running Series Fall 2026 - League City, TX",
-   "date": "2026-11-15",
-   "dateLabel": "Sun, Nov 15, 2026",
-   "city": "League City",
-   "url": "https://runsignup.com/Race/TX/LeagueCity/HealthyKidsRunningSeriesLeagueCityTX",
-   "slug": "HealthyKidsRunningSeriesLeagueCityTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/LeagueCity/HealthyKidsRunningSeriesLeagueCityTX",
-   "address": "Hometown Heroes Park, League City, TX, 77573",
-   "lat": 29.4925494,
-   "lng": -95.0707998
-  },
-  {
    "id": "159331",
    "name": "Brazos Bend 100",
    "date": "2026-12-05",
@@ -129,7 +33,10 @@
    "city": "Sugar Land",
    "url": "https://runsignup.com/Race/TX/SugarLand/RunHoustonSugarLand",
    "slug": "RunHoustonSugarLand",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/RunHoustonSugarLand"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/RunHoustonSugarLand",
+   "address": "1 Stadium Dr, Sugar Land, TX, 77498",
+   "lat": 29.6225797,
+   "lng": -95.6469601
   },
   {
    "id": "176807",
@@ -139,7 +46,10 @@
    "city": "Texas City",
    "url": "https://runsignup.com/Race/TX/TexasCity/TexasCityHalfMarathon",
    "slug": "TexasCityHalfMarathon",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TexasCity/TexasCityHalfMarathon"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TexasCity/TexasCityHalfMarathon",
+   "address": "800 Bay St N, Texas City, TX, 77590",
+   "lat": 29.392585,
+   "lng": -94.893356
   },
   {
    "id": "51877",
@@ -235,7 +145,10 @@
    "city": "Kingwood",
    "url": "https://runsignup.com/Race/TX/Kingwood/KingwoodChristmasCookieDash",
    "slug": "KingwoodChristmasCookieDash",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Kingwood/KingwoodChristmasCookieDash"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Kingwood/KingwoodChristmasCookieDash",
+   "address": "8 N Main St, Kingwood, TX, 77339",
+   "lat": 30.0483498,
+   "lng": -95.1852396
   },
   {
    "id": "219103",
@@ -245,7 +158,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/RandBCharityBrunchRun",
    "slug": "RandBCharityBrunchRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RandBCharityBrunchRun"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RandBCharityBrunchRun",
+   "address": "3333 W 11th St, Houston, TX, 77008",
+   "lat": 29.788857,
+   "lng": -95.4367282
   },
   {
    "id": "204848",
@@ -334,7 +250,10 @@
    "city": "Fulshear",
    "url": "https://runsignup.com/Race/TX/Fulshear/RunRunRudolphRun",
    "slug": "RunRunRudolphRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Fulshear/RunRunRudolphRun"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Fulshear/RunRunRudolphRun",
+   "address": "27500 Fulshear Bend Dr, Fulshear, TX, 77441",
+   "lat": 29.7077835,
+   "lng": -95.8700975
   },
   {
    "id": "204951",
@@ -400,7 +319,10 @@
    "city": "Tomball",
    "url": "https://runsignup.com/Race/TX/Tomball/NewYear5K10KMAtTomballTX",
    "slug": "NewYear5K10KMAtTomballTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/NewYear5K10KMAtTomballTX"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/NewYear5K10KMAtTomballTX",
+   "address": "9738 Hufsmith Road, Tomball, TX, 77375",
+   "lat": 30.0730988,
+   "lng": -95.5892268
   },
   {
    "id": "33293",
@@ -410,7 +332,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/RunHoustonSHRP",
    "slug": "RunHoustonSHRP",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunHoustonSHRP"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunHoustonSHRP",
+   "address": "7575 North Sam Houston Pkwy W, Houston, TX, 77064",
+   "lat": 29.9374201,
+   "lng": -95.5157168
   },
   {
    "id": "116950",
@@ -443,7 +368,10 @@
    "city": "Deer Park",
    "url": "https://runsignup.com/Race/TX/DeerPark/Dow03",
    "slug": "Dow03",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/Dow03"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/Dow03",
+   "address": "801 E P St, Deer Park, TX, 77536",
+   "lat": 29.684586,
+   "lng": -95.115843
   },
   {
    "id": "209353",
@@ -519,7 +447,10 @@
    "city": "Tomball",
    "url": "https://runsignup.com/Race/TX/Tomball/TheAmyKunemanFoundationMilesForMom5KRunWalk",
    "slug": "TheAmyKunemanFoundationMilesForMom5KRunWalk",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/TheAmyKunemanFoundationMilesForMom5KRunWalk"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/TheAmyKunemanFoundationMilesForMom5KRunWalk",
+   "address": "9738 Hufsmith Road, Tomball, TX, 77375",
+   "lat": 30.0730988,
+   "lng": -95.5892268
   },
   {
    "id": "210592",
@@ -549,7 +480,10 @@
    "city": "Tomball",
    "url": "https://runsignup.com/Race/TX/Tomball/Pirate5K10KMAtTomballTX",
    "slug": "Pirate5K10KMAtTomballTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/Pirate5K10KMAtTomballTX"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/Pirate5K10KMAtTomballTX",
+   "address": "9738 Hufsmith Road, Tomball, TX, 77375",
+   "lat": 30.0730988,
+   "lng": -95.5892268
   },
   {
    "id": "78074",
@@ -648,7 +582,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/StepsforStudents",
    "slug": "StepsforStudents",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/StepsforStudents"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/StepsforStudents",
+   "address": "1700 San Jacinto St, Houston, TX, 77002",
+   "lat": 29.750621,
+   "lng": -95.367488
   },
   {
    "id": "209855",
@@ -704,7 +641,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/RunOfPi",
    "slug": "RunOfPi",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunOfPi"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunOfPi",
+   "address": "1000 Naylor St, Houston, TX, 77002",
+   "lat": 29.7688913,
+   "lng": -95.3597825
   },
   {
    "id": "133991",
@@ -714,7 +654,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/TexMedRun",
    "slug": "TexMedRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/TexMedRun"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/TexMedRun",
+   "address": "1115 N MacGregor Way, Houston, TX, 77030",
+   "lat": 29.7081201,
+   "lng": -95.3919864
   },
   {
    "id": "191884",
@@ -744,7 +687,10 @@
    "city": "Deer Park",
    "url": "https://runsignup.com/Race/TX/DeerPark/Viking5K10KMDeerParkTX",
    "slug": "Viking5K10KMDeerParkTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/Viking5K10KMDeerParkTX"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/Viking5K10KMDeerParkTX",
+   "address": "801 E P St, Deer Park, TX, 77536",
+   "lat": 29.684586,
+   "lng": -95.115843
   },
   {
    "id": "183036",
@@ -797,7 +743,10 @@
    "city": "Sugar Land",
    "url": "https://runsignup.com/Race/TX/SugarLand/SpaceCityUltra",
    "slug": "SpaceCityUltra",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/SpaceCityUltra"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/SpaceCityUltra",
+   "address": "18427 Southwest Fwy, Sugar Land, TX, 77479",
+   "lat": 29.5873599,
+   "lng": -95.6375037
   },
   {
    "id": "72477",
@@ -873,7 +822,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/RodeoStampedeHouston",
    "slug": "RodeoStampedeHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RodeoStampedeHouston"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RodeoStampedeHouston",
+   "address": "6011 W Orem Dr, Houston, TX, 77085",
+   "lat": 29.6272143,
+   "lng": -95.4694672
   },
   {
    "id": "221431",
@@ -969,7 +921,10 @@
    "city": "Katy",
    "url": "https://runsignup.com/Race/TX/Katy/LuckyCharmHouston",
    "slug": "LuckyCharmHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/LuckyCharmHouston"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/LuckyCharmHouston",
+   "address": "1220 Grand W Blvd, Katy, TX, 77449",
+   "lat": 29.7889282,
+   "lng": -95.768389
   },
   {
    "id": "198260",
@@ -979,7 +934,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/PillowsJoyfulJourney5K",
    "slug": "PillowsJoyfulJourney5K",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/PillowsJoyfulJourney5K"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/PillowsJoyfulJourney5K",
+   "address": "7575 North Picnic Lane, Houston, TX, 77007",
+   "lat": 29.7670628,
+   "lng": -95.4478193
   },
   {
    "id": "141113",
@@ -1025,7 +983,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/MFMHouston",
    "slug": "MFMHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/MFMHouston"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/MFMHouston",
+   "address": "5300 Dryad Dr, Houston, TX, 77035",
+   "lat": 29.6458808,
+   "lng": -95.477632
   },
   {
    "id": "212762",
@@ -1111,7 +1072,10 @@
    "city": "The Woodlands",
    "url": "https://runsignup.com/Race/TX/TheWoodlands/TheAscent",
    "slug": "TheAscent",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TheWoodlands/TheAscent"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TheWoodlands/TheAscent",
+   "address": "6055 Creekside Forest Dr, The Woodlands, TX, 77389",
+   "lat": 30.1404923,
+   "lng": -95.5050434
   },
   {
    "id": "148192",
@@ -1122,6 +1086,298 @@
    "url": "https://runsignup.com/Race/TX/Houston/Peeps5K10K",
    "slug": "Peeps5K10K",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/Peeps5K10K"
+  },
+  {
+   "id": "40631",
+   "name": "Lake Houston BridgeFest 2027",
+   "date": "2027-04-03",
+   "dateLabel": "Sat, Apr 3, 2027",
+   "city": "Kingwood",
+   "url": "https://runsignup.com/Race/TX/Kingwood/LakeHoustonFamilyYMCABridgeFest",
+   "slug": "LakeHoustonFamilyYMCABridgeFest",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Kingwood/LakeHoustonFamilyYMCABridgeFest",
+   "address": "2420 W Lake Houston Parkway, Kingwood, TX, 77339",
+   "lat": 30.0576629,
+   "lng": -95.1869081
+  },
+  {
+   "id": "165953",
+   "name": "Midas FA 5K Race Against Childhood Obesity",
+   "date": "2027-04-03",
+   "dateLabel": "Sat, Apr 3, 2027",
+   "city": "Sugar Land",
+   "url": "https://runsignup.com/Race/TX/SugarLand/5KFunWalkandRunagainstObesity",
+   "slug": "5KFunWalkandRunagainstObesity",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/5KFunWalkandRunagainstObesity",
+   "address": "18427 Southwest Freeway, Sugar Land, TX, 77479",
+   "lat": 29.5691509,
+   "lng": -95.6669305
+  },
+  {
+   "id": "141935",
+   "name": "Project Joy and Hope Fun Run",
+   "date": "2027-04-03",
+   "dateLabel": "Sat, Apr 3, 2027",
+   "city": "Pasadena",
+   "url": "https://runsignup.com/Race/TX/Pasadena/JoyandHopeFunRun",
+   "slug": "JoyandHopeFunRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Pasadena/JoyandHopeFunRun",
+   "address": "7902 Fairmont Pkwy., Pasadena, TX, 77507",
+   "lat": 29.6504398,
+   "lng": -95.1125121
+  },
+  {
+   "id": "186707",
+   "name": "Run the Distance for Kylie - 5th Annual Event",
+   "date": "2027-04-03",
+   "dateLabel": "Sat, Apr 3, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunTheDistanceForKylie",
+   "slug": "RunTheDistanceForKylie",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunTheDistanceForKylie"
+  },
+  {
+   "id": "75744",
+   "name": "Art Car IPA 5K presented by UHD",
+   "date": "2027-04-04",
+   "dateLabel": "Sun, Apr 4, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/ArtCarIPA5K",
+   "slug": "ArtCarIPA5K",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ArtCarIPA5K",
+   "address": "2000 Lyons Avenue, Houston, TX, 77020",
+   "lat": 29.7711194,
+   "lng": -95.3484671
+  },
+  {
+   "id": "137247",
+   "name": "Poppy's Run For Life",
+   "date": "2027-04-04",
+   "dateLabel": "Sun, Apr 4, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/PoppysRunforLife",
+   "slug": "PoppysRunforLife",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/PoppysRunforLife",
+   "address": "2920 Riverby Rd., Houston, TX, 77020",
+   "lat": 29.7630094,
+   "lng": -95.3400846
+  },
+  {
+   "id": "177894",
+   "name": "Tour de Houston",
+   "date": "2027-04-04",
+   "dateLabel": "Sun, Apr 4, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/TourDeHoustonBikeRide",
+   "slug": "TourDeHoustonBikeRide",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/TourDeHoustonBikeRide"
+  },
+  {
+   "id": "55595",
+   "name": "AGPMA Run for the Goal 5K",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Webster",
+   "url": "https://runsignup.com/Race/TX/Webster/AGPMARunfortheGoal",
+   "slug": "AGPMARunfortheGoal",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Webster/AGPMARunfortheGoal",
+   "address": "2301 W. Nasa Parkway, Webster, TX, 77598",
+   "lat": 29.532017,
+   "lng": -95.1259036
+  },
+  {
+   "id": "189785",
+   "name": "Annual 5K Butterfly Run!",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Katy",
+   "url": "https://runsignup.com/Race/TX/Katy/AnnualButterflyRun",
+   "slug": "AnnualButterflyRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/AnnualButterflyRun",
+   "address": "28760 S Firethorne Rd, Katy, TX, 77494",
+   "lat": 29.7544623,
+   "lng": -95.8421408
+  },
+  {
+   "id": "158981",
+   "name": "Brazos Bend 50",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Needville",
+   "url": "https://runsignup.com/Race/TX/Needville/BrazosBend502",
+   "slug": "BrazosBend502",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Needville/BrazosBend502"
+  },
+  {
+   "id": "156875",
+   "name": "DoNot Stop Half Marathon/5K/10K - Houston",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/DonotStopSouthHouston",
+   "slug": "DonotStopSouthHouston",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/DonotStopSouthHouston"
+  },
+  {
+   "id": "184443",
+   "name": "green6.2",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/Green62",
+   "slug": "Green62",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/Green62",
+   "address": "800 Town & Country Blvd, Houston, TX, 77024",
+   "lat": 29.7802139,
+   "lng": -95.5603098
+  },
+  {
+   "id": "190036",
+   "name": "Race for the Dome",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RaceForTheDome",
+   "slug": "RaceForTheDome",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RaceForTheDome",
+   "address": "3 NRG Pkwy, Houston, TX, 77054",
+   "lat": 29.6866953,
+   "lng": -95.409858
+  },
+  {
+   "id": "215438",
+   "name": "Run for PB&J 5k/10k/13.1 HOUSTON",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunForPBJ5k10kHOUSTON0410",
+   "slug": "RunForPBJ5k10kHOUSTON0410",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunForPBJ5k10kHOUSTON0410"
+  },
+  {
+   "id": "211416",
+   "name": "Sloth Run 5K/10K/13.1 HOUSTON",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunForBagels5K10KHOUSTON",
+   "slug": "RunForBagels5K10KHOUSTON",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunForBagels5K10KHOUSTON"
+  },
+  {
+   "id": "122661",
+   "name": "XKLusive '06K Race/Walk",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Sugar Land",
+   "url": "https://runsignup.com/Race/TX/SugarLand/XKLusive06KRaceWalk",
+   "slug": "XKLusive06KRaceWalk",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/XKLusive06KRaceWalk",
+   "address": "18427 Southwest Freeway, Sugar Land, TX, 77479",
+   "lat": 29.5691509,
+   "lng": -95.6669305
+  },
+  {
+   "id": "197496",
+   "name": "Medal Madness 5K, 10K, & 13.1M at Deer Park, TX (16)",
+   "date": "2027-04-17",
+   "dateLabel": "Sat, Apr 17, 2027",
+   "city": "Deer Park",
+   "url": "https://runsignup.com/Race/TX/DeerPark/Pirate5K10KMDeerParkTX",
+   "slug": "Pirate5K10KMDeerParkTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/Pirate5K10KMDeerParkTX",
+   "address": "801 E P St, Deer Park, TX, 77536",
+   "lat": 29.684586,
+   "lng": -95.115843
+  },
+  {
+   "id": "202358",
+   "name": "Run Like A Warrior 5k -Houston Area 2027",
+   "date": "2027-04-17",
+   "dateLabel": "Sat, Apr 17, 2027",
+   "city": "Tomball",
+   "url": "https://runsignup.com/Race/TX/Tomball/RunLikeAWarrior5kHoustonArea",
+   "slug": "RunLikeAWarrior5kHoustonArea",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/RunLikeAWarrior5kHoustonArea",
+   "address": "15012 Brown Road, Tomball, TX, 77377",
+   "lat": 30.1004385,
+   "lng": -95.6519591
+  },
+  {
+   "id": "88815",
+   "name": "Sisters Network\u00ae Inc. 17th Annual Stop the Silence 5K Walk/Run April 17, 2027",
+   "date": "2027-04-17",
+   "dateLabel": "Sat, Apr 17, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/StoptheSilenceWalk",
+   "slug": "StoptheSilenceWalk",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/StoptheSilenceWalk"
+  },
+  {
+   "id": "204091",
+   "name": "Second Annual Kalayaan 5K Fun Run",
+   "date": "2027-04-18",
+   "dateLabel": "Sun, Apr 18, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/InauguralKalayaan5KFunRun",
+   "slug": "InauguralKalayaan5KFunRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/InauguralKalayaan5KFunRun"
+  },
+  {
+   "id": "170875",
+   "name": "Spring Fling - Houston",
+   "date": "2027-04-18",
+   "dateLabel": "Sun, Apr 18, 2027",
+   "city": "Sugar Land",
+   "url": "https://runsignup.com/Race/TX/SugarLand/SpringFlingHouston",
+   "slug": "SpringFlingHouston",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/SpringFlingHouston",
+   "address": "18427 SW Freeway, Sugar Land, TX, 77479",
+   "lat": 29.577621,
+   "lng": -95.6535285
+  },
+  {
+   "id": "211449",
+   "name": "Coffee Lovers Run HOUSTON",
+   "date": "2027-04-24",
+   "dateLabel": "Sat, Apr 24, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/CoffeeLoverRunHOUSTON0424",
+   "slug": "CoffeeLoverRunHOUSTON0424",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/CoffeeLoverRunHOUSTON0424"
+  },
+  {
+   "id": "173375",
+   "name": "PLAYTRI - IRONMAN TEXAS/WOODLANDS 140.6",
+   "date": "2027-04-24",
+   "dateLabel": "Sat, Apr 24, 2027",
+   "city": "The Woodlands",
+   "url": "https://runsignup.com/Race/TX/TheWoodlands/PLAYTRIIRONMANTEXASWOODLANDS",
+   "slug": "PLAYTRIIRONMANTEXASWOODLANDS",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TheWoodlands/PLAYTRIIRONMANTEXASWOODLANDS",
+   "address": "18 Waterway Ave, The Woodlands, TX, 77380",
+   "lat": 30.1569259,
+   "lng": -95.4589116
+  },
+  {
+   "id": "214305",
+   "name": "Run for Donuts HOUSTON",
+   "date": "2027-04-24",
+   "dateLabel": "Sat, Apr 24, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunForDonutHOUSTON0424",
+   "slug": "RunForDonutHOUSTON0424",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunForDonutHOUSTON0424"
+  },
+  {
+   "id": "180746",
+   "name": "Smilin' Rylen Run",
+   "date": "2027-04-24",
+   "dateLabel": "Sat, Apr 24, 2027",
+   "city": "Katy",
+   "url": "https://runsignup.com/Race/TX/Katy/SmilinRylenRun",
+   "slug": "SmilinRylenRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/SmilinRylenRun"
   }
  ]
 }
