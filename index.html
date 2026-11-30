@@ -52,6 +52,7 @@ aside { display: grid; gap: 20px; }
 .fgroup h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
 select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .chip { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
@@ -75,6 +76,22 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .src { font-size: 12px; color: var(--muted); }
 .src a { color: var(--muted); }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 12px; }
+.updates { margin-top: 40px; background: var(--accent-soft); border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
+.updates h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0; }
+.updates > p { margin: 0; max-width: 65ch; }
+.email-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.email-row input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 16px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.progress { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sources { display: grid; gap: 8px; }
+.source { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.source input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+.source .txt { min-width: 0; }
+.source strong { display: block; font-weight: 600; }
+.source span { font-size: 13px; color: var(--muted); }
+.source.done strong { text-decoration: line-through; color: var(--muted); }
+.source a { white-space: nowrap; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; font-size: 13px; padding: 7px 12px; border-radius: 8px; }
+@media (max-width: 520px) { .source { grid-template-columns: auto 1fr; } .source a { grid-column: 2; justify-self: start; } }
+.toast { font-size: 13px; color: var(--accent); min-height: 1.2em; }
 .elsewhere { margin-top: 44px; }
 .elsewhere h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0 0 6px; }
 .elsewhere > p { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
@@ -133,6 +150,18 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <div class="list" id="list"></div>
     </main>
   </div>
+
+  <section class="updates" id="updates">
+    <h2>Get updates from organizations</h2>
+    <p>Type your email once. Each button copies it and opens that organization's sign-up page, so you just paste it in and submit. Tick each one off as you go. Your email and checkmarks are saved in this browser only.</p>
+    <div class="email-row">
+      <label for="my-email" class="sr">Your email</label>
+      <input type="email" id="my-email" placeholder="your email" autocomplete="email">
+      <span class="progress" id="upd-progress"></span>
+    </div>
+    <div class="toast" id="upd-toast" aria-live="polite"></div>
+    <div class="sources" id="sources"></div>
+  </section>
 
   <section class="elsewhere">
     <h2>Search social media and event sites</h2>
@@ -422,6 +451,51 @@ function render() {
     </article>`;
   }).join("");
 }
+// "Get updates" checklist. Each entry says what to do on that site.
+const SOURCES = [
+  { id:"hfb", name:"Houston Food Bank", how:"Newsletter sign-up is at the bottom of their homepage.", url:"https://www.houstonfoodbank.org/" },
+  { id:"vh", name:"Volunteer Houston", how:"Make a free volunteer account to get matched to new opportunities.", url:"https://volunteerhouston.org/volunteers/" },
+  { id:"zoo", name:"Houston Zoo teen programs", how:"Email teenprograms@houstonzoo.org and ask to hear when Zoo Crew applications open.", url:"https://www.houstonzoo.org/experiences/teens/" },
+  { id:"arb", name:"Houston Arboretum", how:"Join their email list for the 2027 teen program applications.", url:"https://houstonarboretum.org/volunteer/teen-volunteers/" },
+  { id:"habitat", name:"Houston Habitat for Humanity", how:"Make a VolunteerHub account (16+ for build days).", url:"https://www.houstonhabitat.org/services/youth-programs/" },
+  { id:"hpl", name:"Houston Public Library teens", how:"Sign up for library emails and the youth volunteer program.", url:"https://houstonlibrary.org/teens" },
+  { id:"cmh", name:"Children's Museum Houston", how:"Join the email list for Discovery Squad openings.", url:"https://www.cmhouston.org/community/get-involved" },
+  { id:"methodist", name:"Houston Methodist Caring Teens", how:"Check for the summer 2027 application and sign up for updates.", url:"https://www.houstonmethodist.org/volunteer/volunteer-opportunities/texas-medical-center/caring-teens/" },
+  { id:"genserve", name:"Generation Serve", how:"Sign up for teen service day announcements.", url:"https://calendar.generationserve.org" },
+  { id:"eventbrite", name:"Eventbrite", how:"Make an account, then follow Houston volunteer organizers to get emails about their events.", url:"https://www.eventbrite.com/d/tx--houston/volunteer/" },
+  { id:"idealist", name:"Idealist / VolunteerMatch", how:"Make an account and save a Houston search to get email alerts.", url:"https://www.idealist.org/en/volunteer-in-south-houston-tx" },
+  { id:"justserve", name:"JustServe", how:"Make an account with your ZIP code to get project alerts.", url:"https://www.justserve.org/" },
+];
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem("tsh-done") || "[]")); } catch (e) {}
+try { $("my-email").value = localStorage.getItem("tsh-email") || ""; } catch (e) {}
+$("my-email").addEventListener("input", () => { try { localStorage.setItem("tsh-email", $("my-email").value.trim()); } catch (e) {} });
+function renderSources() {
+  $("sources").innerHTML = SOURCES.map(x => `<div class="source${doneSet.has(x.id) ? " done" : ""}">
+      <input type="checkbox" id="done-${x.id}" data-id="${x.id}" ${doneSet.has(x.id) ? "checked" : ""} aria-label="Signed up for ${esc(x.name)}">
+      <label class="txt" for="done-${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.how)}</span></label>
+      <a href="${esc(x.url)}" target="_blank" rel="noopener" data-copy="1">Copy email &amp; open</a>
+    </div>`).join("");
+  $("upd-progress").textContent = `${doneSet.size} of ${SOURCES.length} signed up`;
+}
+$("sources").addEventListener("change", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  e.target.checked ? doneSet.add(id) : doneSet.delete(id);
+  try { localStorage.setItem("tsh-done", JSON.stringify([...doneSet])); } catch (err) {}
+  renderSources();
+});
+$("sources").addEventListener("click", e => {
+  const a = e.target.closest("a[data-copy]"); if (!a) return;
+  const email = $("my-email").value.trim();
+  if (!email) { $("upd-toast").textContent = "Type your email above first, then the button will copy it for you."; return; }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(email).then(
+      () => { $("upd-toast").textContent = "Email copied. Paste it into the sign-up form on the page that just opened."; },
+      () => { $("upd-toast").textContent = "Couldn't copy automatically. Type your email into their form."; });
+  }
+});
+renderSources();
+
 render();
 </script>
 </body>

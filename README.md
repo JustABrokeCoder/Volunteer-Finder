@@ -21,6 +21,10 @@ Listings live in the `LISTINGS` list near the bottom of `index.html`. Copy an ex
 
 Always check ages and dates on the organization's own page before adding them.
 
+## Get updates from organizations
+
+Near the bottom of the page is a checklist of organizations and volunteer sites to get updates from. Type your email once, and each "Copy email & open" button copies it and opens that site's sign-up page. Tick each one off when you're done. Your email and checkmarks are saved in your browser only. Add a site by adding an entry to the `SOURCES` list in `index.html`.
+
 ## Ideas for later
 
 - Pull upcoming events automatically from chosen Eventbrite organizers (needs a free Eventbrite private token).
