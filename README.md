@@ -10,6 +10,12 @@ The site is a single page, `index.html`. Open it in a browser, or visit the GitH
 - Filters by age, cause, timing, and "no parent needed". Saved listings stay in your browser.
 - Links to searches on Eventbrite, Instagram, Facebook, X, Volunteer Houston, Idealist, VolunteerMatch, JustServe, TeenLife, DoSomething and Generation Serve.
 
+## Pages and availability
+
+The site has four tabs: Find, Get updates, Where to look, and More sites. Each tab has its own link (for example `#where`).
+
+Every listing is either "Open now" or "Opens later". This is set in the `STATUS` list in `index.html`. A listing that isn't in `STATUS` counts as open now. To change one, add or edit its line: `"id": ["later", "When it opens", "YYYY-MM-DD"]`. The date is used by "Soonest date first". One-day events with an `until` date disappear after that day.
+
 ## Adding or fixing a listing
 
 Listings live in the `LISTINGS` list near the bottom of `index.html`. Copy an existing entry and change it:

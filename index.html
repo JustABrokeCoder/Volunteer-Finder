@@ -46,9 +46,9 @@ header p { margin: 0; color: var(--muted); max-width: 62ch; }
 .search { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 .search input { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .search input:focus, select:focus, button:focus-visible, a:focus-visible, input[type=checkbox]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; margin-top: 24px; align-items: start; }
+.layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; margin-top: 18px; align-items: start; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
-aside { display: grid; gap: 20px; }
+aside { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); width: 100%; }
 .fgroup h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
 select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -83,6 +83,28 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .save[aria-pressed="true"] { border-color: var(--mark); background: var(--mark); color: #2a2200; }
 .src { font-size: 12px; color: var(--muted); }
 .src a { color: var(--muted); }
+.tabs { display: flex; gap: 4px; margin-top: 22px; border-bottom: 1.5px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs a { flex: none; padding: 10px 14px; font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1.5px; white-space: nowrap; }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs a:hover { color: var(--ink); }
+.panel { padding-top: 8px; }
+.panel > .updates, .panel > .where, .panel > .elsewhere { margin-top: 20px; }
+.filters-box { min-width: 0; }
+.filters-box summary { display: none; }
+@media (max-width: 760px) {
+  .filters-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; }
+  .filters-box summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-weight: 600; cursor: pointer; list-style: none; }
+  .filters-box summary::-webkit-details-marker { display: none; }
+  .filters-box[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .filters-box[open] aside { padding-bottom: 14px; }
+}
+.fcount { font-size: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 8px; }
+.status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); justify-self: start; }
+.status.later { background: var(--warn-soft); color: var(--warn); }
+.pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin-top: 16px; }
+.pager button { font: inherit; font-size: 14px; min-width: 38px; padding: 7px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.pager button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pager button:disabled { opacity: .4; cursor: default; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 12px; }
 .updates { margin-top: 40px; background: var(--accent-soft); border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
 .updates h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0; }
@@ -128,13 +150,30 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
   <header>
     <h1>Volunteer hours for <span class="hl">Houston high schoolers</span></h1>
     <p>Programs and shifts that accept teens, gathered from the organizations' own pages. Pick your age to hide anything you're too young for, then sign up on the original site.</p>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search: animals, food bank, museum, Katy…" aria-label="Search listings">
-    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#find" data-tab="find">Find</a>
+      <a href="#updates" data-tab="updates">Get updates</a>
+      <a href="#where" data-tab="where">Where to look</a>
+      <a href="#sites" data-tab="sites">More sites</a>
+    </nav>
   </header>
 
+  <div class="panel" data-panel="find">
+  <div class="search">
+    <input id="q" type="search" placeholder="Search: animals, food bank, museum, Katy…" aria-label="Search listings">
+  </div>
   <div class="layout">
+    <details class="filters-box" id="filters-box" open>
+    <summary>Filters <span class="fcount" id="fcount" hidden></span></summary>
     <aside aria-label="Filters">
+      <div class="fgroup">
+        <h2><label for="avail">Availability</label></h2>
+        <select id="avail">
+          <option value="open">Open now</option>
+          <option value="later">Opening later</option>
+          <option value="all">Everything</option>
+        </select>
+      </div>
       <div class="fgroup">
         <h2><label for="age">My age</label></h2>
         <select id="age">
@@ -156,6 +195,8 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
         <select id="sort">
           <option value="">Default order</option>
           <option value="near">Closest first</option>
+          <option value="soon">Soonest date first</option>
+          <option value="az">Organization A–Z</option>
         </select>
       </div>
       <div class="fgroup">
@@ -185,17 +226,23 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <div class="fgroup" style="display:grid;gap:10px">
         <label class="check"><input type="checkbox" id="solo"> No parent needed</label>
         <label class="check"><input type="checkbox" id="saved"> Only my saved</label>
+        <label class="check"><input type="checkbox" id="official"> Info from the organization only</label>
+        <label class="check"><input type="checkbox" id="hasaddr"> Has an address</label>
         <button class="reset" id="reset" type="button">Clear filters</button>
       </div>
     </aside>
+    </details>
 
     <main>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="list" id="list"></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
     </main>
   </div>
+  </div>
 
-  <section class="updates" id="updates">
+  <div class="panel" data-panel="updates" hidden>
+  <section class="updates">
     <h2>Get updates from organizations</h2>
     <p>Type your email once. Each button copies it and opens that organization's sign-up page, so you just paste it in and submit. Tick each one off as you go. Your email and checkmarks are saved in this browser only.</p>
     <div class="email-row">
@@ -207,7 +254,10 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
     <div class="sources" id="sources"></div>
   </section>
 
-  <section class="where" id="where">
+  </div>
+
+  <div class="panel" data-panel="where" hidden>
+  <section class="where">
     <h2>Where else to look</h2>
     <p>Lots of events never reach the big volunteer websites. These are the less obvious places they get posted. "Comes to you" means you set it up once and get notified. "Check by hand" means checking every week or two.</p>
     <div class="where-grid">
@@ -228,6 +278,9 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
     </div>
   </section>
 
+  </div>
+
+  <div class="panel" data-panel="sites" hidden>
   <section class="elsewhere">
     <h2>Search social media and event sites</h2>
     <p>Lots of one-day events only get posted on social media. These links open a search on each site in a new tab. Read the post carefully for age limits before you go.</p>
@@ -250,9 +303,10 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <a href="https://www.eventbrite.com/d/tx--houston/festival-volunteer/" target="_blank" rel="noopener"><strong>Festival volunteers</strong><span>Eventbrite festival search</span></a>
     </div>
   </section>
+  </div>
 
   <footer>
-    Ages, dates and rules change, and some details here come from news articles or parent blogs rather than the organization itself (those cards say so). Always confirm on the sign-up page. Listings last checked November 30, 2026. One-day events disappear after their date.
+    Ages, dates and rules change, and some details here come from news articles or parent blogs rather than the organization itself (those cards say so). Always confirm on the sign-up page. Listings last checked November 30, 2026. One-day events disappear after their date, and "Open now" only shows things you can sign up for today.
   </footer>
 </div>
 
@@ -514,6 +568,43 @@ const LISTINGS = [
     note:"No volunteer age is listed. Runners under 18 need a guardian." },
 ];
 
+// Availability as of November 30, 2026. "open" = you can sign up now.
+// "later" = not taking sign-ups yet; "opens" says when. "start" (YYYY-MM-DD) is used for "Soonest date first".
+const STATUS = {
+  "hfb-heroes": ["later", "Spring 2027 session. Check the page for application dates."],
+  "zoo": ["later", "Applications open spring 2027."],
+  "cmh": ["later", "Watch for the next Discovery Squad application."],
+  "sciteen": ["later", "Summer 2027. Interest forms usually open in spring.", "2027-06-01"],
+  "parks": ["later", "Summer 2027.", "2027-06-15"],
+  "bgc": ["later", "Summer 2027.", "2027-06-01"],
+  "arboretum": ["later", "Applications open March 22, 2027.", "2027-03-22"],
+  "moody": ["later", "Applications usually open January to March.", "2027-01-15"],
+  "turtle": ["later", "Next nesting season, spring 2027.", "2027-04-01"],
+  "memhermann": ["later", "Summer 2027 program.", "2027-06-01"],
+  "methodist": ["later", "Summer 2027 program.", "2027-06-01"],
+  "methodist-tmc": ["later", "Summer 2027 application not posted yet.", "2027-06-01"],
+  "easterseals": ["later", "Next term starts September 2027.", "2027-09-01"],
+  "artcar": ["later", "Volunteer sign-up for the April 10, 2027 parade isn't posted yet.", "2027-04-10"],
+  "lantern": ["later", "2027 date not announced yet.", "2027-10-01"],
+  "july4": ["later", "Sign-up usually opens in spring.", "2027-07-04"],
+  "parade": ["later", "Sign-up usually opens in fall 2027.", "2027-11-25"],
+  "runpark": ["later", "Next race November 2027.", "2027-11-13"],
+  "charliebrown": ["open", "", "2026-12-03"],
+  "rudolph": ["open", "", "2026-12-12"],
+  "candycane": ["open", "", "2026-12-12"],
+  "merryxmas": ["open", "", "2026-12-26"],
+  "oss": ["open", "", "2026-12-01"],
+  "jingle": ["open", "", "2026-12-01"],
+  "nam": ["open", "", "2026-12-01"],
+  "marathon": ["open", "", "2027-01-16"],
+  "rodeo-jr": ["open", "", "2027-02-23"],
+};
+const statusOf = l => (STATUS[l.id] || ["open", ""])[0];
+const opensOf = l => (STATUS[l.id] || [])[1] || "";
+const startOf = l => (STATUS[l.id] || [])[2] || "";
+const PER_PAGE = 10;
+let page = 1;
+
 const CAUSES = [...new Set(LISTINGS.map(l => l.cause))].sort();
 const $ = id => document.getElementById(id);
 let activeCauses = new Set();
@@ -610,11 +701,12 @@ $("causes").addEventListener("click", e => {
   const c = b.dataset.c;
   activeCauses.has(c) ? activeCauses.delete(c) : activeCauses.add(c);
   b.setAttribute("aria-pressed", activeCauses.has(c));
-  render();
+  page = 1; render();
 });
-["q","age","when","solo","saved","sort","maxdist"].forEach(id => $(id).addEventListener("input", render));
+["q","age","when","solo","saved","sort","maxdist","avail","official","hasaddr"].forEach(id => $(id).addEventListener("input", () => { page = 1; render(); }));
 $("reset").addEventListener("click", () => {
   $("q").value = ""; $("age").value = ""; $("sort").value = ""; $("maxdist").value = ""; $("when").value = ""; $("solo").checked = false; $("saved").checked = false;
+  $("avail").value = "open"; $("official").checked = false; $("hasaddr").checked = false; page = 1;
   activeCauses.clear(); document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
   render();
 });
@@ -637,8 +729,12 @@ function render() {
   const onlySaved = $("saved").checked;
   const maxd = parseFloat($("maxdist").value);
   const today = new Date().toISOString().slice(0, 10);
+  const avail = $("avail").value;
   let rows = LISTINGS.filter(l => {
     if (l.until && today > l.until) return false;
+    if (avail !== "all" && statusOf(l) !== avail) return false;
+    if ($("official").checked && !l.official) return false;
+    if ($("hasaddr").checked && !PLACES[l.id]) return false;
     if (q && !`${l.org} ${l.title} ${l.desc} ${l.cause} ${l.area} ${l.note||""}`.toLowerCase().includes(q)) return false;
     if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
     if (activeCauses.size && !activeCauses.has(l.cause)) return false;
@@ -648,12 +744,32 @@ function render() {
     if (!isNaN(maxd) && home) { const d = distOf(l); if (d === null || d > maxd) return false; }
     return true;
   });
-  if ($("sort").value === "near" && home) {
+  const sort = $("sort").value;
+  if (sort === "near" && home) {
     rows = rows.slice().sort((a, b) => (distOf(a) ?? 1e9) - (distOf(b) ?? 1e9));
+  } else if (sort === "soon") {
+    rows = rows.slice().sort((a, b) => (startOf(a) || "9999") .localeCompare(startOf(b) || "9999"));
+  } else if (sort === "az") {
+    rows = rows.slice().sort((a, b) => a.org.localeCompare(b.org));
   }
-  $("count").textContent = `${rows.length} of ${LISTINGS.length} opportunities`;
-  if (!rows.length) { $("list").innerHTML = `<div class="empty">Nothing matches those filters. Try another cause or clear the filters.</div>`; return; }
-  $("list").innerHTML = rows.map(l => {
+  // count active filters for the phone "Filters" button
+  let nf = 0;
+  ["age","when","maxdist","sort"].forEach(id => { if ($(id).value) nf++; });
+  if ($("avail").value !== "open") nf++;
+  ["solo","saved","official","hasaddr"].forEach(id => { if ($(id).checked) nf++; });
+  nf += activeCauses.size;
+  $("fcount").hidden = !nf; $("fcount").textContent = nf;
+
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  if (page > pages) page = pages;
+  const first = (page - 1) * PER_PAGE;
+  const label = avail === "open" ? "open now" : avail === "later" ? "opening later" : "in total";
+  $("count").textContent = rows.length
+    ? `${rows.length} opportunities ${label} · showing ${first + 1}–${Math.min(first + PER_PAGE, rows.length)}`
+    : "";
+  renderPager(pages);
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">Nothing matches those filters. Try "Everything" under Availability, another cause, or clear the filters.</div>`; return; }
+  $("list").innerHTML = rows.slice(first, first + PER_PAGE).map(l => {
     const parent = l.ageUnknown ? "Ask about age rules" : l.parentUnder ? `Under ${l.parentUnder}: bring a parent or guardian` : "No parent needed";
     const src = l.official ? `From the organization's own page` :
       `Details from <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${esc(l.srcName)}</a>. Confirm on the sign-up page.`;
@@ -666,6 +782,7 @@ function render() {
         <div><div class="org">${esc(l.org)}</div><h3>${esc(l.title)}</h3></div>
         <div class="age">${esc(ageLabel(l))}</div>
       </div>
+      ${statusOf(l) === "open" ? `<span class="status">Open now</span>` : `<span class="status later">Opens later · ${esc(opensOf(l))}</span>`}
       <p class="desc">${esc(l.desc)}</p>
       ${loc}
       <div class="meta">
@@ -684,6 +801,33 @@ function render() {
     </article>`;
   }).join("");
 }
+function renderPager(pages) {
+  if (pages <= 1) { $("pager").innerHTML = ""; return; }
+  let h = `<button type="button" data-p="${page - 1}" ${page === 1 ? "disabled" : ""}>‹ Prev</button>`;
+  for (let i = 1; i <= pages; i++) h += `<button type="button" data-p="${i}" ${i === page ? 'aria-current="page"' : ""}>${i}</button>`;
+  h += `<button type="button" data-p="${page + 1}" ${page === pages ? "disabled" : ""}>Next ›</button>`;
+  $("pager").innerHTML = h;
+}
+$("pager").addEventListener("click", e => {
+  const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
+  page = +b.dataset.p; render();
+  $("q").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Tabs: each section is its own page, picked by the link's #name.
+const TABS = ["find", "updates", "where", "sites"];
+function showTab() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "find";
+  document.querySelectorAll("[data-panel]").forEach(el => el.hidden = el.dataset.panel !== t);
+  document.querySelectorAll(".tabs a").forEach(a => {
+    if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", () => { showTab(); window.scrollTo(0, 0); });
+showTab();
+// On phones, start with the filters folded up.
+if (window.matchMedia("(max-width: 760px)").matches) $("filters-box").open = false;
+
 // "Get updates" checklist. Each entry says what to do on that site.
 const SOURCES = [
   { id:"hfb", name:"Houston Food Bank", how:"Newsletter sign-up is at the bottom of their homepage.", url:"https://www.houstonfoodbank.org/" },
