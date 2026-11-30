@@ -220,7 +220,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
   </section>
 
   <footer>
-    Ages, dates and rules change, and some details here come from news articles or parent blogs rather than the organization itself (those cards say so). Always confirm on the sign-up page. Listings last checked November 30, 2026.
+    Ages, dates and rules change, and some details here come from news articles or parent blogs rather than the organization itself (those cards say so). Always confirm on the sign-up page. Listings last checked November 30, 2026. One-day events disappear after their date.
   </footer>
 </div>
 
@@ -460,6 +460,26 @@ const LISTINGS = [
     commit:"Varies", url:"https://www.houstontx.gov/barc/volunteer.html", official:false,
     srcName:"Houston On The Cheap", srcUrl:"https://www.houstononthecheap.com/christmas-volunteer-opportunities-in-houston/",
     note:"Age rules aren't listed here. Check BARC's page." },
+  { id:"charliebrown", org:"A Charlie Brown Christmas 5K/10K", title:"Race packet pick-up and race day", minAge:0, ageUnknown:true, parentUnder:0, until:"2026-12-05",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Dec 5, 2026 (packet pick-up Dec 3–4)", area:"Energy Corridor",
+    desc:"Hand out race packets before the race. On race day, volunteers run water stops, give out medals and food, and staff kids' activities and cheer zones.",
+    commit:"One shift", url:"https://runsignup.com/Race/Volunteer/TX/Houston/houstonholiday5k", official:true,
+    note:"As of Nov 30, only packet pick-up shifts (Dec 3 and 4) had open spots. Race-day shifts were full. No volunteer age is listed." },
+  { id:"rudolph", org:"Rudolph Fun Run", title:"Race day volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2026-12-12",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Dec 12, 2026", area:"Memorial (Bendwood Park)",
+    desc:"Staff water stations, the finish line and the course, set out cones, or be one of Santa's helpers at a family 1K, 5K and 10K.",
+    commit:"One morning", url:"https://runsignup.com/Race/Volunteer/TX/Houston/RudolphFunRun", official:true,
+    note:"Several roles still needed volunteers as of Nov 30. No volunteer age is listed." },
+  { id:"candycane", org:"Candy Cane Course", title:"Race day volunteer", minAge:0, ageUnknown:true, parentUnder:0, until:"2026-12-12",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Dec 12, 2026", area:"Sugar Land",
+    desc:"Course monitor, finish line helper or course photographer at a holiday race.",
+    commit:"One morning", url:"https://runsignup.com/Race/Volunteer/TX/SugarLand/CandyCaneCourseHouston", official:true,
+    note:"Aid station, lead bike and photographer roles are 16+. The general race-day role doesn't list an age." },
+  { id:"merryxmas", org:"A Merry Christmas Run", title:"Race volunteer (Team Glo)", minAge:0, ageUnknown:true, parentUnder:0, until:"2026-12-26",
+    cause:"Festivals & races", when:["oneday"], date:"Sat, Dec 26, 2026", area:"Downtown (Eleanor Tinsley Park)",
+    desc:"Help at a 5K, 10K and half marathon the day after Christmas. Volunteer through the Team Glo form linked on the race page.",
+    commit:"One morning", url:"https://runsignup.com/Race/TX/Houston/AMerryChristmasRun5K10KHOUSTON1226", official:true,
+    note:"No volunteer age is listed. Runners under 18 need a guardian." },
 ];
 
 const CAUSES = [...new Set(LISTINGS.map(l => l.cause))].sort();
@@ -503,6 +523,10 @@ const PLACES = {
   "july4": ["Eleanor Tinsley Park, Allen Pkwy, Houston, TX", 29.7625, -95.3780],
   "parade": ["Downtown Houston, TX", 29.758, -95.365],
   "runpark": ["Hermann Park, Houston, TX 77030", 29.7180, -95.3890],
+  "charliebrown": ["Addicks Park and Ride, 14230 Katy Fwy, Houston, TX 77079", 29.784, -95.622],
+  "rudolph": ["Bendwood Park, 12700 Kimberly Park, Houston, TX 77024", 29.778, -95.567],
+  "candycane": ["Sugar Land, TX 77479", 29.585, -95.635],
+  "merryxmas": ["Eleanor Tinsley Park, Allen Pkwy, Houston, TX", 29.7625, -95.3780],
   "barc": ["3200 Carr St, Houston, TX 77026", 29.786, -95.346],
 };
 let home = null;
@@ -580,7 +604,9 @@ function render() {
   const solo = $("solo").checked;
   const onlySaved = $("saved").checked;
   const maxd = parseFloat($("maxdist").value);
+  const today = new Date().toISOString().slice(0, 10);
   let rows = LISTINGS.filter(l => {
+    if (l.until && today > l.until) return false;
     if (q && !`${l.org} ${l.title} ${l.desc} ${l.cause} ${l.area} ${l.note||""}`.toLowerCase().includes(q)) return false;
     if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
     if (activeCauses.size && !activeCauses.has(l.cause)) return false;
