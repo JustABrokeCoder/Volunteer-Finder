@@ -181,6 +181,8 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <a href="https://www.uh.edu/csi/serveuh/volunteer-directory.php" target="_blank" rel="noopener"><strong>UH volunteer directory</strong><span>Big list of Houston nonprofits</span></a>
       <a href="https://houstonlibrary.org/teens" target="_blank" rel="noopener"><strong>Houston Public Library</strong><span>Teen programs and events</span></a>
       <a href="https://engage.pointsoflight.org/" target="_blank" rel="noopener"><strong>Points of Light Engage</strong><span>Search projects by ZIP code</span></a>
+      <a href="https://www.houstononthecheap.com/christmas-volunteer-opportunities-in-houston/" target="_blank" rel="noopener"><strong>Holiday volunteering</strong><span>Houston On The Cheap's list</span></a>
+      <a href="https://www.eventbrite.com/d/tx--houston/festival-volunteer/" target="_blank" rel="noopener"><strong>Festival volunteers</strong><span>Eventbrite festival search</span></a>
     </div>
   </section>
 
@@ -373,6 +375,58 @@ const LISTINGS = [
     commit:"Holiday season", url:"https://namonline.org/season_of_blessings", official:false,
     srcName:"Mommy Poppins, 2022", srcUrl:"https://mommypoppins.com/houston-kids/christmashanukkah/holiday-volunteering-opportunities-for-houston-families",
     note:"Details are from 2022. Confirm 2026 dates." },
+  { id:"marathon", org:"Chevron Houston Marathon", title:"Race weekend volunteer", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"Jan 16–17, 2027", area:"Downtown (George R. Brown)",
+    desc:"Hand out water at aid stations, cheer at the finish line, or help at the race expo. Volunteer sign-up for 2027 is open.",
+    commit:"One shift", url:"https://houstonmarathoncommittee.volunteerlocal.com/volunteer/?id=114375", official:true,
+    note:"The page doesn't list a minimum age. Check the sign-up form before registering." },
+  { id:"rodeo-jr", org:"Houston Livestock Show and Rodeo", title:"Junior Rodeo Committee", minAge:17, maxAge:20, parentUnder:0,
+    cause:"Festivals & races", when:["school"], date:"Rodeo runs late Feb–March 2027", area:"NRG Park",
+    desc:"The only Rodeo committee open to people under 21. You must be at least 17 by January 31. Join as a member, then request the committee.",
+    commit:"Committee membership (dues may apply)", url:"https://www.rodeohouston.com/Volunteers/", official:true,
+    note:"All other Rodeo volunteer roles are 21+." },
+  { id:"artcar", org:"Houston Art Car Parade", title:"Parade day volunteer", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"April 10, 2027", area:"Downtown",
+    desc:"Sell T-shirts, run drink booths and help haul supplies at the 40th Art Car Parade.",
+    commit:"One shift", url:"https://www.thehoustonartcarparade.com/participate", official:true,
+    note:"To apply, email volunteer@orangeshow.org. Age isn't listed, so ask." },
+  { id:"lantern", org:"Water Lantern Festival", title:"Festival volunteer", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"Next Houston-area festival likely fall 2027", area:"Spring (City Place)",
+    desc:"Help set up, check in guests and hand out lanterns. The 2026 Houston-area festival was November 20–22 at City Place in Spring.",
+    commit:"One evening", url:"https://www.waterlanternfestival.com/volunteer.php", official:true,
+    note:"Contact them through the volunteer page and ask about the 2027 date and age rules." },
+  { id:"july4", org:"City of Houston", title:"Freedom Over Texas (July 4th)", minAge:16, parentUnder:18,
+    cause:"Festivals & races", when:["summer","oneday"], date:"July 4 (2027 sign-up not open yet)", area:"Downtown (Eleanor Tinsley Park)",
+    desc:"Greet guests, sell tickets and scan gates at Houston's big Fourth of July festival.",
+    commit:"One shift", url:"https://www.houstontx.gov/july4/volunteer2026.html", official:true,
+    note:"Under 18 needs a waiver signed by a parent. This is the 2026 page; check back in spring for 2027." },
+  { id:"parade", org:"City of Houston", title:"H-E-B Thanksgiving Day Parade", minAge:16, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"Thanksgiving morning (Nov 25, 2027)", area:"Downtown",
+    desc:"Help run the parade route and support floats and balloons. Parade marshals must be 18+.",
+    commit:"One morning", url:"https://311.houstontx.gov/thanksgivingparade/volunteer.html", official:true,
+    note:"This page is for the 2025 parade. Sign-up for 2027 usually opens in the fall." },
+  { id:"runpark", org:"Run in the Park", title:"Race volunteer", minAge:13, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"Every November (2026 race was Nov 14)", area:"Hermann Park",
+    desc:"Hand out medals, prepare the park and cheer on runners. Packet pickup and registration roles are 18+.",
+    commit:"One morning", url:"https://runsignup.com/Race/Volunteer/TX/Houston/RUNINTHEPARK", official:true },
+  { id:"oss", org:"Operation Stocking Stuffer", title:"Holiday toy drive", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"December 2026", area:"Houston",
+    desc:"Collect, sort and wrap toys for kids in need during the holidays.",
+    commit:"Holiday season", url:"https://www.osstoydrive.com/", official:false,
+    srcName:"Houston On The Cheap", srcUrl:"https://www.houstononthecheap.com/christmas-volunteer-opportunities-in-houston/",
+    note:"Age rules aren't listed. Check before signing up." },
+  { id:"jingle", org:"Christian Community Service Center", title:"Jingle Bell Express", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Festivals & races", when:["oneday"], date:"December 2026", area:"Houston",
+    desc:"Help families pick out holiday gifts and toys at a free holiday store.",
+    commit:"Holiday season", url:"https://ccschouston.org/jingle-bell-express/", official:false,
+    srcName:"Houston On The Cheap", srcUrl:"https://www.houstononthecheap.com/christmas-volunteer-opportunities-in-houston/",
+    note:"Age rules aren't listed. Check before signing up." },
+  { id:"barc", org:"BARC Animal Shelter", title:"Shelter volunteer", minAge:0, ageUnknown:true, parentUnder:0,
+    cause:"Animals", when:["year"], area:"Near Northside",
+    desc:"Help care for dogs and cats at the City of Houston's animal shelter.",
+    commit:"Varies", url:"https://www.houstontx.gov/barc/volunteer.html", official:false,
+    srcName:"Houston On The Cheap", srcUrl:"https://www.houstononthecheap.com/christmas-volunteer-opportunities-in-houston/",
+    note:"Age rules aren't listed here. Check BARC's page." },
 ];
 
 const CAUSES = [...new Set(LISTINGS.map(l => l.cause))].sort();
@@ -404,7 +458,7 @@ $("list").addEventListener("click", e => {
 });
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ageLabel = l => l.grades ? l.grades : (l.maxAge ? `Ages ${l.minAge}–${l.maxAge}` : `${l.minAge}+`);
+const ageLabel = l => l.ageUnknown ? "Age: ask" : l.grades ? l.grades : (l.maxAge ? `Ages ${l.minAge}–${l.maxAge}` : `${l.minAge}+`);
 const WHEN = { year:"Year-round", summer:"Summer", school:"School year", oneday:"One-day events" };
 
 function render() {
@@ -418,14 +472,14 @@ function render() {
     if (!isNaN(age) && (age < l.minAge || (l.maxAge && age > l.maxAge))) return false;
     if (activeCauses.size && !activeCauses.has(l.cause)) return false;
     if (when && !l.when.includes(when)) return false;
-    if (solo) { const a = isNaN(age) ? 13 : age; if (l.parentUnder && a < l.parentUnder) return false; }
+    if (solo) { const a = isNaN(age) ? 13 : age; if (l.ageUnknown || (l.parentUnder && a < l.parentUnder)) return false; }
     if (onlySaved && !saved.has(l.id)) return false;
     return true;
   });
   $("count").textContent = `${rows.length} of ${LISTINGS.length} opportunities`;
   if (!rows.length) { $("list").innerHTML = `<div class="empty">Nothing matches those filters. Try another cause or clear the filters.</div>`; return; }
   $("list").innerHTML = rows.map(l => {
-    const parent = l.parentUnder ? `Under ${l.parentUnder}: bring a parent or guardian` : "No parent needed";
+    const parent = l.ageUnknown ? "Ask about age rules" : l.parentUnder ? `Under ${l.parentUnder}: bring a parent or guardian` : "No parent needed";
     const src = l.official ? `From the organization's own page` :
       `Details from <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${esc(l.srcName)}</a>. Confirm on the sign-up page.`;
     const isSaved = saved.has(l.id);
@@ -437,6 +491,7 @@ function render() {
       <p class="desc">${esc(l.desc)}</p>
       <div class="meta">
         <span><b>${esc(l.cause)}</b></span>
+        ${l.date ? `<span><b>${esc(l.date)}</b></span>` : ""}
         <span>${l.when.map(w => WHEN[w]).join(" · ")}</span>
         <span>${esc(l.area)}</span>
         <span>${esc(l.commit)}</span>
