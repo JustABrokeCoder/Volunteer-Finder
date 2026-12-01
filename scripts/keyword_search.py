@@ -15,6 +15,23 @@ FEEDS_FILE = "scripts/alert-feeds.txt"
 DAYS_AHEAD, PER_GROUP, MAX_AGE_DAYS = 120, 10, 120
 UA = "Mozilla/5.0 (compatible; volunteer-finder-weekly/1.0)"
 ATOM = "{http://www.w3.org/2005/Atom}"
+AREA = ("houston", "galveston", "katy", "sugar land", "pearland", "cypress", "the woodlands", "spring, tx",
+        "humble", "baytown", "pasadena", "kingwood", "conroe", "league city", "friendswood", "tomball",
+        "missouri city", "fort bend", "harris county", "clear lake", "bellaire", "richmond", "rosenberg", "khou",
+        "abc13", "click2houston", "kprc", "fox 26", "cw39", "community impact")
+JUNK = ("obituary", "obituaries", "funeral", "dignity memorial", "legacy.com")
+
+
+def relevant(item, kw):
+    """News feeds return lots of noise. Keep items about the Houston area that
+    mention the keyword or volunteering in the headline."""
+    t = item["title"].lower()
+    if any(j in t or j in item["source"].lower() for j in JUNK):
+        return False
+    words = [w for w in re.findall(r"[a-z']+", kw.lower()) if len(w) > 3]
+    kw_ok = any(w in t for w in words) or "volunt" in t
+    area_ok = any(a in (t + " " + item["source"].lower()) for a in AREA)
+    return kw_ok and area_ok
 
 
 def fetch(url):
@@ -96,7 +113,7 @@ def rss_items(xml_bytes, default_source):
 
 
 def search(kw):
-    q = f'"{kw}" volunteer Houston'
+    q = f'{kw} volunteer Houston'
     urls = [
         ("Google News", "https://news.google.com/rss/search?" + urllib.parse.urlencode(
             {"q": q + " when:60d", "hl": "en-US", "gl": "US", "ceid": "US:en"})),
@@ -105,7 +122,7 @@ def search(kw):
     found, ok = [], False
     for name, url in urls:
         try:
-            found += rss_items(fetch(url), name)
+            found += [i for i in rss_items(fetch(url), name) if relevant(i, kw)]
             ok = True
         except Exception as e:
             print(f"  {name} failed for {kw!r}: {e}")
