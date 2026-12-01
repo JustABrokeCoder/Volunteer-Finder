@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "source": "RunSignup",
  "races": [
   {
@@ -401,7 +401,10 @@
    "city": "Sugar Land",
    "url": "https://runsignup.com/Race/TX/SugarLand/ML5KSugarLand",
    "slug": "ML5KSugarLand",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/ML5KSugarLand"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/ML5KSugarLand",
+   "address": "18427 SW FWY, Sugar Land, TX, 77479",
+   "lat": 29.5802848,
+   "lng": -95.6493198
   },
   {
    "id": "170859",
@@ -667,7 +670,10 @@
    "city": "Deer Park",
    "url": "https://runsignup.com/Race/TX/DeerPark/TheWheelhouseReclaimRun5K",
    "slug": "TheWheelhouseReclaimRun5K",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/TheWheelhouseReclaimRun5K"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/DeerPark/TheWheelhouseReclaimRun5K",
+   "address": "1302 Center St, Deer Park, TX, 77536",
+   "lat": 29.6997549,
+   "lng": -95.123844
   },
   {
    "id": "141098",
@@ -766,7 +772,10 @@
    "city": "League City",
    "url": "https://runsignup.com/Race/TX/LeagueCity/TiesTennisShoes5K",
    "slug": "TiesTennisShoes5K",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/LeagueCity/TiesTennisShoes5K"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/LeagueCity/TiesTennisShoes5K",
+   "address": "1001 E League City Pkwy, League City, TX, 77573",
+   "lat": 29.5106478,
+   "lng": -95.0346818
   },
   {
    "id": "41781",
@@ -1016,7 +1025,10 @@
    "city": "Katy",
    "url": "https://runsignup.com/Race/TX/Katy/TheDryerTriathlon",
    "slug": "TheDryerTriathlon",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/TheDryerTriathlon"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/TheDryerTriathlon",
+   "address": "6331 Hwy. Blvd., Katy, TX, 77493",
+   "lat": 29.783063,
+   "lng": -95.8333504
   },
   {
    "id": "212783",
@@ -1170,7 +1182,10 @@
    "city": "Houston",
    "url": "https://runsignup.com/Race/TX/Houston/TourDeHoustonBikeRide",
    "slug": "TourDeHoustonBikeRide",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/TourDeHoustonBikeRide"
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/TourDeHoustonBikeRide",
+   "address": "1001 Avenida de las Americas, Houston, TX, 77010",
+   "lat": 29.7517932,
+   "lng": -95.3581139
   },
   {
    "id": "55595",
