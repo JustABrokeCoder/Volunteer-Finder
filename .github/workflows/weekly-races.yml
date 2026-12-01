@@ -21,10 +21,12 @@ jobs:
           RUNSIGNUP_API_KEY: ${{ secrets.RUNSIGNUP_API_KEY }}
           RUNSIGNUP_API_SECRET: ${{ secrets.RUNSIGNUP_API_SECRET }}
         run: python scripts/fetch_races.py
+      - name: Search news and Google Alerts for holiday volunteer keywords
+        run: python scripts/keyword_search.py
       - name: Save changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add auto-events.json scripts/geocache.json
-          git diff --cached --quiet || git commit -m "Weekly race search: update auto-events.json"
+          git add auto-events.json scripts/geocache.json keyword-finds.json
+          git diff --cached --quiet || git commit -m "Weekly search: update races and keyword finds"
           git push

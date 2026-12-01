@@ -1,0 +1,4 @@
+# Google Alerts RSS feeds, one per line. The weekly search reads these and shows
+# new matches on the Keyword search tab. Lines starting with # are ignored.
+# How to get one: google.com/alerts -> type a search -> Show options ->
+# "Deliver to: RSS feed" -> Create alert -> right-click the orange RSS icon -> Copy link.

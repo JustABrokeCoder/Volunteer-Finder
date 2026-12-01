@@ -148,6 +148,13 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .tip .when { font-size: 13px; color: var(--muted); }
 .tip button.rm { justify-self: start; font: inherit; font-size: 12px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }
 #kw-mine .where-grid { margin-bottom: 12px; }
+#kw-found { margin: 0 0 16px; display: grid; gap: 8px; }
+#kw-found h3 { font-size: 16px; margin: 4px 0; }
+#kw-found details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+#kw-found summary { cursor: pointer; font-weight: 600; }
+#kw-found ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+#kw-found li a { color: var(--accent); font-weight: 600; }
+#kw-found .src { font-size: 12px; color: var(--muted); }
 .tip p { margin: 0; font-size: 14px; }
 .tip a { justify-self: start; font-size: 13px; font-weight: 600; color: var(--accent); }
 .elsewhere { margin-top: 44px; }
@@ -327,6 +334,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
   <section class="keywords">
     <h2>Keyword search by holiday</h2>
     <p>Most holiday and seasonal events look for volunteers 1 to 3 months ahead, so search for what's coming up next. Each button runs a search for that keyword plus "volunteer Houston" and the year. Holidays in the next 90 days are marked <b>Search now</b>.</p>
+    <div id="kw-found"></div>
     <div class="kw-own">
       <label for="kw-input" class="sr">Your own keyword</label>
       <input type="text" id="kw-input" placeholder="Your own keyword, e.g. diwali festival">
@@ -1096,6 +1104,20 @@ $("kw-mine").addEventListener("click", e => {
   myKeywords.splice(+b.dataset.i, 1); saveKeywords(); renderKeywords();
 });
 renderKeywords();
+
+// Results of the weekly free keyword search (scripts/keyword_search.py).
+fetch("keyword-finds.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => {
+  if (!data || !data.updated) return;
+  const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month:"short", day:"numeric" }) : "";
+  const li = i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><br><span class="src">${esc(i.source || "")}${i.published ? " · " + esc(fmt(i.published)) : ""}</span>${i.snippet ? `<br><span class="src">${esc(i.snippet)}</span>` : ""}</li>`;
+  const groups = (data.groups || []).filter(g => g.items && g.items.length);
+  const alerts = data.alerts || [];
+  if (!groups.length && !alerts.length) return;
+  $("kw-found").innerHTML = `<h3>Found by this week's automatic search <span class="src">(updated ${esc(fmt(data.updated))})</span></h3>
+    <p class="src" style="margin:0">News and alert results for upcoming holidays. Not every result is a volunteer event, so open the ones that look promising.</p>
+    ${alerts.length ? `<details open><summary>Your Google Alerts · ${alerts.length}</summary><ul>${alerts.map(li).join("")}</ul></details>` : ""}
+    ${groups.map(g => `<details><summary>${esc(g.name)} (${esc(fmt(g.date))}) · ${g.items.length}</summary><ul>${g.items.map(li).join("")}</ul></details>`).join("")}`;
+}).catch(() => {});
 
 // Tabs: each section is its own page, picked by the link's #name.
 const TABS = ["find", "updates", "where", "keywords", "sites", "past"];
