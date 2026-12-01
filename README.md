@@ -59,3 +59,9 @@ Listings whose `until` date has passed move to the **Past events** tab instead o
 ## Keyword search tab
 
 The **Keyword search** tab lists holidays and seasons (the `HOLIDAYS` array in `index.html`), soonest first, with one-tap searches for each keyword plus "volunteer Houston" and the year. Holidays in the next 90 days are marked "Search now". Holidays whose date moves each year (Easter, Lunar New Year, Diwali and so on) have a `dates` list. Add the next years' dates when they run out. Your own keywords are saved in this browser.
+
+## Free weekly keyword search
+
+Every Monday the same GitHub Action also runs `scripts/keyword_search.py`. For each holiday in the next 120 days it searches Google News and Bing News for "<keyword> volunteer Houston". These are free RSS feeds and need no key. Results show at the top of the **Keyword search** tab.
+
+To add your own Google Alerts: go to google.com/alerts, type a search, click **Show options**, set **Deliver to** to **RSS feed**, then click **Create alert**. Right-click the orange RSS icon, copy the link, and paste it as a new line in `scripts/alert-feeds.txt`. You can edit that file on GitHub in the browser.
