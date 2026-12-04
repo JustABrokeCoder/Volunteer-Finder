@@ -19,7 +19,9 @@ AREA = ("houston", "galveston", "katy", "sugar land", "pearland", "cypress", "th
         "humble", "baytown", "pasadena", "kingwood", "conroe", "league city", "friendswood", "tomball",
         "missouri city", "fort bend", "harris county", "clear lake", "bellaire", "richmond", "rosenberg", "khou",
         "abc13", "click2houston", "kprc", "fox 26", "cw39", "community impact")
-JUNK = ("obituary", "obituaries", "funeral", "dignity memorial", "legacy.com")
+JUNK = ("obituary", "obituaries", "funeral", "dignity memorial", "legacy.com",
+        # crime and politics stories that happen to mention a keyword
+        "fbi", "raid", "arrest", "police", "shooting", "killed", "lawsuit", "campaign trail", "election", "indicted")
 
 
 def relevant(item, kw):
