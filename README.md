@@ -65,3 +65,7 @@ The **Keyword search** tab lists holidays and seasons (the `HOLIDAYS` array in `
 Every Monday the same GitHub Action also runs `scripts/keyword_search.py`. For each holiday in the next 120 days it searches Google News and Bing News for "<keyword> volunteer Houston". These are free RSS feeds and need no key. It also searches every week for the groups in `ALWAYS` (cultural centers, cultural festivals, church and neighborhood festivals), whatever the date. Results show at the top of the **Keyword search** tab.
 
 To add your own Google Alerts: go to google.com/alerts, type a search, click **Show options**, set **Deliver to** to **RSS feed**, then click **Create alert**. Right-click the orange RSS icon, copy the link, and paste it as a new line in `scripts/alert-feeds.txt`. You can edit that file on GitHub in the browser.
+
+## Exporting a list
+
+On the **Find** tab, tick **Select** on any event. You can also use **Select all matching** (every event that matches your current filters, on all pages) or **Select this page**. Then click **Export selected**. It downloads a CSV file that opens in Excel or Google Sheets, with these columns: Event name, Event date (when there is one), Sign up / link, Location. Rows are sorted by date.
