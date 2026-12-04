@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "source": "RunSignup",
  "races": [
   {
@@ -24,6 +24,16 @@
    "address": "1000 Bagby, Houston, TX, 77002",
    "lat": 29.760013,
    "lng": -95.370235
+  },
+  {
+   "id": "196983",
+   "name": "Oak Forest HOA Santa Run",
+   "date": "2026-12-05",
+   "dateLabel": "Sat, Dec 5, 2026",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/OakForestHOASantaRun",
+   "slug": "OakForestHOASantaRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/OakForestHOASantaRun"
   },
   {
    "id": "33280",
@@ -312,6 +322,19 @@
    "lng": -95.6669305
   },
   {
+   "id": "221545",
+   "name": "New Year 1 Miler",
+   "date": "2027-01-02",
+   "dateLabel": "Sat, Jan 2, 2027",
+   "city": "Mont Belvieu",
+   "url": "https://runsignup.com/Race/TX/MontBelvieu/NewYear1Miler",
+   "slug": "NewYear1Miler",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/MontBelvieu/NewYear1Miler",
+   "address": "9600 Eagle Dr, Mont Belvieu, TX, 77523",
+   "lat": 29.831656,
+   "lng": -94.847431
+  },
+  {
    "id": "214958",
    "name": "New Year 5K, 10K, & 13.1M at Tomball, TX (53/01)",
    "date": "2027-01-02",
@@ -359,6 +382,16 @@
    "url": "https://runsignup.com/Race/TX/Cypress/TimeTravelHalfMarathonand5k10kHouston",
    "slug": "TimeTravelHalfMarathonand5k10kHouston",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/TimeTravelHalfMarathonand5k10kHouston"
+  },
+  {
+   "id": "221774",
+   "name": "Medal Madness 5K, 10K & 13.1M at Cypress, TX (03)",
+   "date": "2027-01-16",
+   "dateLabel": "Sat, Jan 16, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/03CypressTX",
+   "slug": "03CypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/03CypressTX"
   },
   {
    "id": "187885",
@@ -420,6 +453,16 @@
    "lng": -95.6535285
   },
   {
+   "id": "221775",
+   "name": "Viking 5K, 10K & 13.1M at Cypress, TX (04)",
+   "date": "2027-01-23",
+   "dateLabel": "Sat, Jan 23, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/04CypressTX",
+   "slug": "04CypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/04CypressTX"
+  },
+  {
    "id": "209493",
    "name": "Coffee Lovers Run HOUSTON",
    "date": "2027-01-30",
@@ -441,6 +484,16 @@
    "address": "20171 Chasewood Park Dr, Houston, TX, 77070",
    "lat": 29.9892995,
    "lng": -95.5683146
+  },
+  {
+   "id": "221777",
+   "name": "Medal Madness 5K, 10K & 13.1M at Cypress, TX (05)",
+   "date": "2027-01-30",
+   "dateLabel": "Sat, Jan 30, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/05tCypressTX",
+   "slug": "05tCypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/05tCypressTX"
   },
   {
    "id": "216305",
@@ -543,6 +596,16 @@
    "url": "https://runsignup.com/Race/TX/SugarLand/ColdFrontHouston",
    "slug": "ColdFrontHouston",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/ColdFrontHouston"
+  },
+  {
+   "id": "221781",
+   "name": "Cupid's Chase 5K Houston",
+   "date": "2027-02-13",
+   "dateLabel": "Sat, Feb 13, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/CupidSChase5KHouston",
+   "slug": "CupidSChase5KHouston",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/CupidSChase5KHouston"
   },
   {
    "id": "204609",
@@ -686,6 +749,16 @@
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Tomball/TomballISDFunRun"
   },
   {
+   "id": "221780",
+   "name": "Viking 5K, 10K & 13.1M at Cypress, TX (08)",
+   "date": "2027-02-20",
+   "dateLabel": "Sat, Feb 20, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/08CypressTX",
+   "slug": "08CypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/08CypressTX"
+  },
+  {
    "id": "197494",
    "name": "Viking 5K, 10K, & 13.1M at Deer Park, TX (08)",
    "date": "2027-02-20",
@@ -722,6 +795,19 @@
    "lng": -95.368883
   },
   {
+   "id": "198910",
+   "name": "BHSC 5K Fun Run 2027",
+   "date": "2027-02-27",
+   "dateLabel": "Sat, Feb 27, 2027",
+   "city": "Sugar Land",
+   "url": "https://runsignup.com/Race/TX/SugarLand/BHSC5KFunRunTX",
+   "slug": "BHSC5KFunRunTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/BHSC5KFunRunTX",
+   "address": "1123 Burney Rd., Sugar Land, TX, 77498",
+   "lat": 29.6332834,
+   "lng": -95.6386233
+  },
+  {
    "id": "214124",
    "name": "Run For Mental Health HOUSTON",
    "date": "2027-02-27",
@@ -753,6 +839,16 @@
    "address": "18427 Southwest Fwy, Sugar Land, TX, 77479",
    "lat": 29.5873599,
    "lng": -95.6375037
+  },
+  {
+   "id": "221782",
+   "name": "Squirrel 5K, 10K & 13.1M at Cypress, TX (09)",
+   "date": "2027-02-27",
+   "dateLabel": "Sat, Feb 27, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/09CypressTX",
+   "slug": "09CypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/09CypressTX"
   },
   {
    "id": "72477",
@@ -801,6 +897,16 @@
    "lng": -95.6885734
   },
   {
+   "id": "221753",
+   "name": "Cookie Run 5K/10K/13.1 HOUSTON",
+   "date": "2027-03-06",
+   "dateLabel": "Sat, Mar 6, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/CookieRun5K10KHOUSTON0306",
+   "slug": "CookieRun5K10KHOUSTON0306",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/CookieRun5K10KHOUSTON0306"
+  },
+  {
    "id": "176670",
    "name": "Faith & Fitness 5K Run",
    "date": "2027-03-06",
@@ -812,6 +918,19 @@
    "address": "PENDING, Houston, TX, 77047",
    "lat": 29.7514818,
    "lng": -95.5545439
+  },
+  {
+   "id": "33294",
+   "name": "H-Town Half Marathon, 10K & 5K presented by Houston Methodist",
+   "date": "2027-03-06",
+   "dateLabel": "Sat, Mar 6, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunHoustonMMP",
+   "slug": "RunHoustonMMP",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunHoustonMMP",
+   "address": "2200 Texas Ave,, Houston, TX, 77003",
+   "lat": 29.753622,
+   "lng": -95.352147
   },
   {
    "id": "56911",
@@ -998,6 +1117,16 @@
    "lng": -95.477632
   },
   {
+   "id": "221783",
+   "name": "Squirrel 5K, 10K & 13.1M at Cypress, TX (12)",
+   "date": "2027-03-20",
+   "dateLabel": "Sat, Mar 20, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/Squirrel5K10KMAtCypressTX",
+   "slug": "Squirrel5K10KMAtCypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/Squirrel5K10KMAtCypressTX"
+  },
+  {
    "id": "212762",
    "name": "St. Paddy's Day Lucky Run 5K/10K/13.1 HOUSTON",
    "date": "2027-03-20",
@@ -1065,6 +1194,16 @@
    "address": "12300 University Blvd, Sugar Land, TX, 77479",
    "lat": 29.6056591,
    "lng": -95.647896
+  },
+  {
+   "id": "221784",
+   "name": "Medal Madness 5K, 10K & 13.1M at Cypress, TX (13)",
+   "date": "2027-03-27",
+   "dateLabel": "Sat, Mar 27, 2027",
+   "city": "Cypress",
+   "url": "https://runsignup.com/Race/TX/Cypress/13tCypressTX",
+   "slug": "13tCypressTX",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/13tCypressTX"
   },
   {
    "id": "214198",
@@ -1339,6 +1478,19 @@
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/InauguralKalayaan5KFunRun"
   },
   {
+   "id": "188010",
+   "name": "Space City Half Marathon, 10k, 5k, & Mile",
+   "date": "2027-04-18",
+   "dateLabel": "Sun, Apr 18, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/SpaceCityHalf",
+   "slug": "SpaceCityHalf",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/SpaceCityHalf",
+   "address": "2020 Mangum Rd, Houston, TX, 77092",
+   "lat": 29.8036577,
+   "lng": -95.4562303
+  },
+  {
    "id": "170875",
    "name": "Spring Fling - Houston",
    "date": "2027-04-18",
@@ -1393,6 +1545,65 @@
    "url": "https://runsignup.com/Race/TX/Katy/SmilinRylenRun",
    "slug": "SmilinRylenRun",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/SmilinRylenRun"
+  },
+  {
+   "id": "87549",
+   "name": "30th ANNUAL SPRINT FOR LIFE 5K Run/Walk",
+   "date": "2027-05-01",
+   "dateLabel": "Sat, May 1, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/ANNUALSPRINTFORLIFE",
+   "slug": "ANNUALSPRINTFORLIFE",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ANNUALSPRINTFORLIFE"
+  },
+  {
+   "id": "61086",
+   "name": "KLEIN ISD Education Foundation 5K & Fun Run",
+   "date": "2027-05-01",
+   "dateLabel": "Sat, May 1, 2027",
+   "city": "Spring",
+   "url": "https://runsignup.com/Race/TX/Spring/KleinISD5K",
+   "slug": "KleinISD5K",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Spring/KleinISD5K"
+  },
+  {
+   "id": "194533",
+   "name": "Running Through the Decades Half Marathon - Houston",
+   "date": "2027-05-01",
+   "dateLabel": "Sat, May 1, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunningThroughTheDecadesHalfMarathonHouston",
+   "slug": "RunningThroughTheDecadesHalfMarathonHouston",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunningThroughTheDecadesHalfMarathonHouston",
+   "address": "6011 W Orem Dr, Houston, TX, 77085",
+   "lat": 29.6272143,
+   "lng": -95.4694672
+  },
+  {
+   "id": "124606",
+   "name": "Z Krewe's High Rollin' 0.5K",
+   "date": "2027-05-01",
+   "dateLabel": "Sat, May 1, 2027",
+   "city": "Clear Lake Shores",
+   "url": "https://runsignup.com/Race/TX/ClearLakeShores/ZKrewepoint5K",
+   "slug": "ZKrewepoint5K",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/ClearLakeShores/ZKrewepoint5K",
+   "address": "902 Marina Bay Dr, Clear Lake Shores, TX, 77565",
+   "lat": 29.5411389,
+   "lng": -95.0309752
+  },
+  {
+   "id": "184444",
+   "name": "El Cinco Cinco",
+   "date": "2027-05-02",
+   "dateLabel": "Sun, May 2, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/ElCincoCinco",
+   "slug": "ElCincoCinco",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ElCincoCinco",
+   "address": "2032 Karbach Street, Houston, TX, 77092",
+   "lat": 29.8063812,
+   "lng": -95.4605283
   }
  ]
 }
