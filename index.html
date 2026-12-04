@@ -79,6 +79,12 @@ select { width: 100%; font: inherit; padding: 9px 10px; border: 1.5px solid var(
 .note { font-size: 13px; background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2px; }
 .go { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px; }
+.exportbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.exportbar button { font: inherit; font-size: 13px; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.exportbar .go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.exportbar .go:disabled { opacity: .5; cursor: default; }
+.pick { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+.pick input { width: 16px; height: 16px; accent-color: var(--accent); }
 .save { font: inherit; font-size: 13px; background: none; border: 1.5px solid var(--line); color: var(--ink); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
 .save[aria-pressed="true"] { border-color: var(--mark); background: var(--mark); color: #2a2200; }
 .src { font-size: 12px; color: var(--muted); }
@@ -275,6 +281,12 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
 
     <main>
       <p class="count" id="count" aria-live="polite"></p>
+      <div class="exportbar">
+        <button type="button" id="sel-all">Select all matching</button>
+        <button type="button" id="sel-page">Select this page</button>
+        <button type="button" id="sel-clear">Clear</button>
+        <button type="button" class="go" id="export" disabled>Export selected (0)</button>
+      </div>
       <div class="list" id="list"></div>
       <nav class="pager" id="pager" aria-label="Pages"></nav>
     </main>
@@ -736,6 +748,9 @@ const opensOf = l => (STATUS[l.id] || [])[1] || "";
 const startOf = l => (STATUS[l.id] || [])[2] || "";
 const PER_PAGE = 10;
 let page = 1;
+let currentRows = [];
+const picked = new Set();
+
 
 const CAUSES = [...new Set(LISTINGS.map(l => l.cause))].sort();
 const $ = id => document.getElementById(id);
@@ -910,6 +925,7 @@ function render() {
   nf += activeCauses.size;
   $("fcount").hidden = !nf; $("fcount").textContent = nf;
 
+  currentRows = rows;
   const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
   if (page > pages) page = pages;
   const first = (page - 1) * PER_PAGE;
@@ -945,6 +961,7 @@ function render() {
       ${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}
       <div class="actions">
         <a class="go" href="${esc(l.url)}" target="_blank" rel="noopener">Sign up / details</a>
+        <label class="pick"><input type="checkbox" class="sel" data-id="${l.id}"${picked.has(l.id) ? " checked" : ""}> Select</label>
         <button type="button" class="save" data-id="${l.id}" aria-pressed="${isSaved}">${isSaved ? "★ Saved" : "☆ Save"}</button>
         <span class="src">${src}</span>
       </div>
@@ -1128,6 +1145,40 @@ fetch("keyword-finds.json", { cache: "no-store" }).then(r => r.ok ? r.json() : n
     ${alerts.length ? `<details open><summary>Your Google Alerts · ${alerts.length}</summary><ul>${alerts.map(li).join("")}</ul></details>` : ""}
     ${groups.map(g => `<details><summary>${esc(g.name)}${g.date ? ` (${esc(fmt(g.date))})` : ""} · ${g.items.length}</summary><ul>${g.items.map(li).join("")}</ul></details>`).join("")}`;
 }).catch(() => {});
+
+// Export: pick events by hand or select all, then download a CSV (opens in Excel or Google Sheets).
+function updateExport() {
+  $("export").textContent = `Export selected (${picked.size})`;
+  $("export").disabled = !picked.size;
+}
+$("list").addEventListener("change", e => {
+  const c = e.target.closest(".sel"); if (!c) return;
+  c.checked ? picked.add(c.dataset.id) : picked.delete(c.dataset.id);
+  updateExport();
+});
+const syncChecks = () => document.querySelectorAll("#list .sel").forEach(c => c.checked = picked.has(c.dataset.id));
+$("sel-all").addEventListener("click", () => { currentRows.forEach(l => picked.add(l.id)); syncChecks(); updateExport(); });
+$("sel-page").addEventListener("click", () => { document.querySelectorAll("#list .sel").forEach(c => picked.add(c.dataset.id)); syncChecks(); updateExport(); });
+$("sel-clear").addEventListener("click", () => { picked.clear(); syncChecks(); updateExport(); });
+$("export").addEventListener("click", () => {
+  const byId = new Map(LISTINGS.map(l => [l.id, l]));
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
+  const rows = [...picked].map(id => byId.get(id)).filter(Boolean)
+    .sort((a, b) => (startOf(a) || "9999").localeCompare(startOf(b) || "9999"))
+    .map(l => [
+      l.title && !l.title.startsWith("Race volunteer (found") ? `${l.org}: ${l.title}` : l.org,
+      l.date || (startOf(l) ? fmt(startOf(l)) : ""),
+      l.url,
+      PLACES[l.id] ? PLACES[l.id][0] : (l.area || ""),
+    ]);
+  const cell = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const csv = "﻿" + [["Event name", "Event date", "Sign up / link", "Location"], ...rows].map(r => r.map(cell).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `volunteer-events-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 // Tabs: each section is its own page, picked by the link's #name.
 const TABS = ["find", "updates", "where", "keywords", "sites", "past"];
