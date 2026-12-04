@@ -313,7 +313,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); max-width: 70ch
       <div class="tip"><div class="tip-top"><strong>Eventbrite follows</strong><span class="tag auto">Comes to you</span></div><p>Follow organizers on Eventbrite and you get an email when they post a new event.</p><a href="https://www.eventbrite.com/d/tx--houston/volunteer/" target="_blank" rel="noopener">Find organizers →</a></div>
       <div class="tip"><div class="tip-top"><strong>City council newsletters</strong><span class="tag auto">Comes to you</span></div><p>Each council member's newsletter lists cleanups, toy drives and neighborhood events. Find your district and subscribe.</p><a href="https://www.houstontx.gov/council/" target="_blank" rel="noopener">Find your council member →</a></div>
       <div class="tip"><div class="tip-top"><strong>District race series</strong><span class="tag">Check by hand</span></div><p>The Energy Corridor District hosts a race almost every month at Addicks Park &amp; Ride (Whataburger, Charlie Brown, Kolache Factory, Peeps). Other management districts do the same. Their event calendars list them early.</p><a href="https://energycorridor.org/events/" target="_blank" rel="noopener">Energy Corridor events →</a></div>
-      <div class="tip"><div class="tip-top"><strong>Cultural centers and festivals</strong><span class="tag">Check by hand</span></div><p>Lunar New Year and Tet festivals (Chinese Community Center, Vietnamese community groups, MFAH), the Korean Festival and church fall festivals all need volunteers. Their forms open 1 to 3 months ahead.</p><a href="https://www.google.com/search?q=Houston+festival+volunteer+form+2027" target="_blank" rel="noopener">Search festival volunteer forms →</a></div>
+      <div class="tip"><div class="tip-top"><strong>Cultural centers and festivals</strong><span class="tag auto">Comes to you</span></div><p>Lunar New Year and Tet festivals (Chinese Community Center, Vietnamese community groups, MFAH), the Korean Festival and church fall festivals all need volunteers. Their forms open 1 to 3 months ahead. The weekly search now checks these automatically, and the results show on the Keyword search tab.</p><a href="#keywords">See this week's results →</a></div>
       <div class="tip"><div class="tip-top"><strong>School clubs</strong><span class="tag">Check by hand</span></div><p>NHS, Key Club, Interact and Student Council sponsors get volunteer requests first. Ask to be on their list.</p></div>
       <div class="tip"><div class="tip-top"><strong>Churches and temples</strong><span class="tag">Check by hand</span></div><p>Weekly bulletins and youth groups list food drives and service days, often open to anyone.</p></div>
       <div class="tip"><div class="tip-top"><strong>Nextdoor and Facebook groups</strong><span class="tag">Check by hand</span></div><p>Neighborhood groups post local cleanups and drives. A parent's account may be needed.</p></div>
@@ -1060,6 +1060,12 @@ const HOLIDAYS = [
   { name:"Lantern festivals", on:"11-15", kws:["water lantern festival","lantern festival"] },
   { name:"Thanksgiving", dates:["2026-11-26","2027-11-25","2028-11-23"], kws:["thanksgiving parade","turkey trot","thanksgiving meal"] },
 ];
+// Checked every week no matter the date: cultural centers and festivals that post volunteer calls year-round.
+const ALWAYS = [
+  { name:"Cultural centers", kws:["chinese community center","vietnamese community center","korean american society","india house","asia society texas","japanese festival"] },
+  { name:"Cultural festivals", kws:["cultural festival","heritage festival","greek festival","festival volunteers needed","international festival"] },
+  { name:"Church and neighborhood festivals", kws:["church festival","parish festival","hoa festival","community festival"] },
+];
 function nextDate(h, today) {
   if (h.dates) return h.dates.find(d => d >= today) || null;
   const y = +today.slice(0, 4), d = `${y}-${h.on}`;
@@ -1086,7 +1092,11 @@ function renderKeywords() {
       <div class="tip-top"><strong>${esc(k)}</strong><span class="tag auto">Your keyword</span></div>
       ${kwButtons([k], today.slice(0, 4), true)}
       <button type="button" class="rm" data-i="${i}">Remove</button></div>`).join("")}</div>` : "";
-  $("kw-list").innerHTML = HOLIDAYS.map(h => ({ h, d: nextDate(h, today) })).filter(x => x.d)
+  $("kw-list").innerHTML = ALWAYS.map(h => `<div class="tip">
+      <div class="tip-top"><strong>${esc(h.name)}</strong><span class="tag auto">Checked weekly</span></div>
+      <div class="when">Searched automatically every Monday</div>
+      ${kwButtons(h.kws, today.slice(0, 4), false)}
+    </div>`).join("") + HOLIDAYS.map(h => ({ h, d: nextDate(h, today) })).filter(x => x.d)
     .sort((a, b) => a.d.localeCompare(b.d)).map(({ h, d }) => `<div class="tip">
       <div class="tip-top"><strong>${esc(h.name)}</strong>${d <= soon ? `<span class="tag auto">Search now</span>` : `<span class="tag">Later</span>`}</div>
       <div class="when">Next: ${esc(fmt(d))}</div>
@@ -1116,7 +1126,7 @@ fetch("keyword-finds.json", { cache: "no-store" }).then(r => r.ok ? r.json() : n
   $("kw-found").innerHTML = `<h3>Found by this week's automatic search <span class="src">(updated ${esc(fmt(data.updated))})</span></h3>
     <p class="src" style="margin:0">News and alert results for upcoming holidays. Not every result is a volunteer event, so open the ones that look promising.</p>
     ${alerts.length ? `<details open><summary>Your Google Alerts · ${alerts.length}</summary><ul>${alerts.map(li).join("")}</ul></details>` : ""}
-    ${groups.map(g => `<details><summary>${esc(g.name)} (${esc(fmt(g.date))}) · ${g.items.length}</summary><ul>${g.items.map(li).join("")}</ul></details>`).join("")}`;
+    ${groups.map(g => `<details><summary>${esc(g.name)}${g.date ? ` (${esc(fmt(g.date))})` : ""} · ${g.items.length}</summary><ul>${g.items.map(li).join("")}</ul></details>`).join("")}`;
 }).catch(() => {});
 
 // Tabs: each section is its own page, picked by the link's #name.

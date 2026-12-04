@@ -19,7 +19,9 @@ AREA = ("houston", "galveston", "katy", "sugar land", "pearland", "cypress", "th
         "humble", "baytown", "pasadena", "kingwood", "conroe", "league city", "friendswood", "tomball",
         "missouri city", "fort bend", "harris county", "clear lake", "bellaire", "richmond", "rosenberg", "khou",
         "abc13", "click2houston", "kprc", "fox 26", "cw39", "community impact")
-JUNK = ("obituary", "obituaries", "funeral", "dignity memorial", "legacy.com")
+JUNK = ("obituary", "obituaries", "funeral", "dignity memorial", "legacy.com",
+        # crime and politics stories that happen to mention a keyword
+        "fbi", "raid", "arrest", "police", "shooting", "killed", "lawsuit", "campaign trail", "election", "indicted")
 
 
 def relevant(item, kw):
@@ -67,6 +69,20 @@ def holidays(today):
                 continue
             d = ds[0]
         out.append({"name": html.unescape(m.group(1)), "date": d, "kws": kws})
+    return out
+
+
+def always():
+    """Groups in index.html's ALWAYS list are searched every week, whatever the date."""
+    src = open("index.html", encoding="utf-8").read()
+    block = src[src.index("const ALWAYS = ["):]
+    block = block[:block.index("\n];")]
+    out = []
+    for line in block.splitlines():
+        m = re.search(r'name:"([^"]+)"', line)
+        k = re.search(r"kws:\[([^\]]*)\]", line)
+        if m and k:
+            out.append({"name": html.unescape(m.group(1)), "date": None, "kws": re.findall(r'"([^"]+)"', k.group(1))})
     return out
 
 
@@ -147,10 +163,10 @@ def keep(items, today, seen):
 def main():
     today = datetime.date.today()
     seen, groups, any_ok = set(), [], False
-    for h in holidays(today):
-        if (h["date"] - today).days > DAYS_AHEAD:
+    for h in always() + holidays(today):
+        if h["date"] and (h["date"] - today).days > DAYS_AHEAD:
             continue
-        print(f"{h['name']} ({h['date']})")
+        print(f"{h['name']} ({h['date'] or 'weekly'})")
         items = []
         for kw in h["kws"]:
             got, ok = search(kw)
@@ -158,7 +174,7 @@ def main():
             any_ok = any_ok or ok
         kept = keep(items, today, seen)[:PER_GROUP]
         print(f"  kept {len(kept)}")
-        groups.append({"name": h["name"], "date": h["date"].isoformat(), "items": kept})
+        groups.append({"name": h["name"], "date": h["date"].isoformat() if h["date"] else None, "items": kept})
 
     alerts = []
     try:
