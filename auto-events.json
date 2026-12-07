@@ -1,99 +1,7 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "source": "RunSignup",
  "races": [
-  {
-   "id": "159331",
-   "name": "Brazos Bend 100",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Needville",
-   "url": "https://runsignup.com/Race/TX/Needville/BrazosBend1002",
-   "slug": "BrazosBend1002",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Needville/BrazosBend1002"
-  },
-  {
-   "id": "145632",
-   "name": "Heart of the House 5K",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/HeartoftheHouse5K",
-   "slug": "HeartoftheHouse5K",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/HeartoftheHouse5K",
-   "address": "1000 Bagby, Houston, TX, 77002",
-   "lat": 29.760013,
-   "lng": -95.370235
-  },
-  {
-   "id": "196983",
-   "name": "Oak Forest HOA Santa Run",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/OakForestHOASantaRun",
-   "slug": "OakForestHOASantaRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/OakForestHOASantaRun"
-  },
-  {
-   "id": "33280",
-   "name": "Run Houston! Sugar Land Santa 5K & 10K presented by Houston Methodist",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Sugar Land",
-   "url": "https://runsignup.com/Race/TX/SugarLand/RunHoustonSugarLand",
-   "slug": "RunHoustonSugarLand",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/RunHoustonSugarLand",
-   "address": "1 Stadium Dr, Sugar Land, TX, 77498",
-   "lat": 29.6225797,
-   "lng": -95.6469601
-  },
-  {
-   "id": "176807",
-   "name": "Texas City Half Marathon, 10k, 5k, & Mile",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Texas City",
-   "url": "https://runsignup.com/Race/TX/TexasCity/TexasCityHalfMarathon",
-   "slug": "TexasCityHalfMarathon",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TexasCity/TexasCityHalfMarathon",
-   "address": "800 Bay St N, Texas City, TX, 77590",
-   "lat": 29.392585,
-   "lng": -94.893356
-  },
-  {
-   "id": "51877",
-   "name": "\u2018A CHARLIE BROWN CHRISTMAS 5K/10K\u2019 (Houston, TX)",
-   "date": "2026-12-05",
-   "dateLabel": "Sat, Dec 5, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/houstonholiday5k",
-   "slug": "houstonholiday5k",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/houstonholiday5k"
-  },
-  {
-   "id": "135614",
-   "name": "Art Car IPA 5K Social Run/Walk at Flying Saucer - DecemBEER",
-   "date": "2026-12-06",
-   "dateLabel": "Sun, Dec 6, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/ArtCarIPA5KSocialRunWalkatFlyingSaucerDecemBEER",
-   "slug": "ArtCarIPA5KSocialRunWalkatFlyingSaucerDecemBEER",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ArtCarIPA5KSocialRunWalkatFlyingSaucerDecemBEER",
-   "address": "705 Main Street, Houston, TX, 77002",
-   "lat": 29.7589677,
-   "lng": -95.3631083
-  },
-  {
-   "id": "169363",
-   "name": "Gingerbread Lane 5K & 10K Houston",
-   "date": "2026-12-06",
-   "dateLabel": "Sun, Dec 6, 2026",
-   "city": "Cypress",
-   "url": "https://runsignup.com/Race/TX/Cypress/GingerbreadLaneHouston",
-   "slug": "GingerbreadLaneHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Cypress/GingerbreadLaneHouston"
-  },
   {
    "id": "173434",
    "name": "KARC Holiday Party",
@@ -976,16 +884,6 @@
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/LaPorte/SanJacintoTexasIndependenceFunRun"
   },
   {
-   "id": "176463",
-   "name": "Shootout for Soldiers Houston, TX",
-   "date": "2027-03-06",
-   "dateLabel": "Sat, Mar 6, 2027",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/ShootoutForSoldiersHoustonTX",
-   "slug": "ShootoutForSoldiersHoustonTX",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ShootoutForSoldiersHoustonTX"
-  },
-  {
    "id": "80787",
    "name": "Art Car IPA 5K Social Run/Walk at Flying Saucer - March PLUS Super Early Packet Pick Up",
    "date": "2027-03-07",
@@ -1076,19 +974,6 @@
    "url": "https://runsignup.com/Race/TX/SugarLand/TimetoPaddy5k10kLucky131Houston",
    "slug": "TimetoPaddy5k10kLucky131Houston",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/TimetoPaddy5k10kLucky131Houston"
-  },
-  {
-   "id": "196774",
-   "name": "Houston Run for CDH",
-   "date": "2027-03-20",
-   "dateLabel": "Sat, Mar 20, 2027",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/HoustonRunForCDH",
-   "slug": "HoustonRunForCDH",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/HoustonRunForCDH",
-   "address": "6100 Main St, Houston, TX, 77005",
-   "lat": 29.7144295,
-   "lng": -95.4068418
   },
   {
    "id": "214466",
@@ -1512,6 +1397,19 @@
    "url": "https://runsignup.com/Race/TX/Houston/CoffeeLoverRunHOUSTON0424",
    "slug": "CoffeeLoverRunHOUSTON0424",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/CoffeeLoverRunHOUSTON0424"
+  },
+  {
+   "id": "221880",
+   "name": "Men Wellness Day 5k Walk & Run",
+   "date": "2027-04-24",
+   "dateLabel": "Sat, Apr 24, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/MenWellnessDay5kWalkRun",
+   "slug": "MenWellnessDay5kWalkRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/MenWellnessDay5kWalkRun",
+   "address": "3018 Emancipation Ave, Houston, TX, 77004",
+   "lat": 29.7356906,
+   "lng": -95.3648855
   },
   {
    "id": "173375",
