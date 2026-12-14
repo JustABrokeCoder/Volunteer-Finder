@@ -1,33 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "groups": [
   {
    "name": "Cultural centers",
    "date": null,
    "items": [
     {
-     "title": "Explore the Imaginative World of Artist Yoshitaka Amano at Asia Society Texas - KHOU",
-     "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQdXViSjRWODVuaTU2XzNxXy1xSEtWVXgxWEFOdk9YQ1V5ZjFfbkNMVHh1LU50TGM0aVlnUDlvTUlILWhzVHNKZzBZZERYV2FuaG11VE5VcmtLVGVnVFlSbEhYOEFnWmxsT05tMkF1cTNVQUI0LWV2cTVrbzgtOWpkd1B2X2h5aWZEMlk4cnhhUlAzc2ZlaDdUNjlRRmFuUThXN2pGNkF6Rzd5TDFFQ3gxeTJoeWtQUFlkSnlrZHd5NUZPel8yTFU1bm1jNkhhNk42Rm9HODNzQzNOdkJEWmRXaHN6ZjhMaHRTR1BMekNDaW9samQzWDg3UkhBOXh0RC1UUDktczJoUGRhNi16dlJQV2U1dXhlZ1ZITXlQN0M0d29UUXQ5LWc?oc=5",
-     "source": "KHOU",
-     "published": "2026-12-03"
-    },
-    {
-     "title": "A Houston great-grandfather born on a Louisiana plantation in 1931 spent decades without a birth certific - The Times of India",
-     "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPMVZpM19FNjJSRXpqVjJmYkJVU2VRU1Nfb0JWMDVMM1Z3TEp5TmFYVXNBMHR0bnI4Tk5ucjNhMGZ4b2wweGhBOGNFQkVLVkw0cEc3Q1NKT3pCWFJqOWxfV19HVEJPQVhxTWRUNGt6RFRhSlpMeUl1OFZCYVBpMGVsMFhvT1RvWkNHVWFBZERPdHRjZWIwRHpteVA0WVpZczFlSDkyeU1zQXNQcDFaVG4zRF84SDZsai00RXYwX0daRzIxOGtqTVo0VERkVUVvVHYxMHowWXkxSTdHOEIzZEJyVXZjUjdIQ1Y3SGhrNy1Cejgta1ZZSmFDbTJtdjFZb1FvX0xrcDlzOWtEQXlhZlJRS3plTVY2SzB0cXdGRXJDNGxPZ1VHSTg2U3laOFYzRFJiYjJqeWEydlEwX0pJUTVuNGtBVUt3WmlOWDZUM2poeS0tU3I2cDBfVU9Cb1Jzd1BCTnhpR3NOdU1Oc2hZVEpyYUlPaDg3NW5lRVZYNVRCRUVaV3BMRGFLSFVvNmxGd9IBkwNBVV95cUxPZTB4WjlmcnVOUGF3cGZsZi1WR1FnXzhnTHliNURrc2JDX3M4NEJTVXo3ZFdza0pfd0d5WkpRaGVHM2lnRHFwNkszaGRKZE9PNllJNDMzNFdzQ2o3RkliZ3RLSlQyNUdTLWlsLTI2NW5KM2VQUHdwdUdaLVlSbC1qS1JUTlRQbHEtX09KN05CcFV3Mi1zWkVQaVpTNjF4bzdURWtMeU44dWM4V3EzNHFPUDNfNHVtTTBpVktRbEZDOHAwcURhQXJkX2hCbXF5bFlfc19zYjdJS3REbUx3eUQwaHBoaWh3ZXctOGg4d19GbGFNcG9vWVpBWndJSGRJbkxEYTVxeC1oOWM0VXVxR2xwZUJ3NkphVFJMZnRaWW9FSVNxMEN5Zjk1cXFKSlk5X1pRQUlEb0hCOG1ZN0V3Y0RCR0MzTkZveVVDMU9rT3ctWFhyUjJ0NkZDYk9tOUh4STNhN3ZkTEJDd2QzNFJoRHlaSDRIU3FzY2N0S3VCZ1dNWDNYWnlzYUo3enlFTWJaWXB1dDh3?oc=5",
-     "source": "The Times of India",
-     "published": "2026-11-15"
-    },
-    {
      "title": "5,000 visitors at Houston Durgabari's Durga Puja celebration - The Times of India",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQlM2eG1iRE11cFctd044RDIzdzFtdUtMUTVwZnR4TFlsM3UxVVVNVGtNT0ozQnB3X29BTi1LWFBHemhfYi1aUGk2TmR1aC1kVXF2SlVLeWZCcGVQNEhUa3JPZDlUQW5kMzAwOEhJcEt1bFNsZ0RhODFPZG45VjAwX2dpYk5UNEc4cTdYUGxGSGdEbS1WNXgzUlltLXNoeXlkTjVmZnMwclVKdEJPZ3d1YldXLTZNMEw1cFZHWF85bU4wXzZMX1Z0YW9RRFNxQdIB0wFBVV95cUxNYzZueE5TYTR2dWpYTmREYjNKSVU0RHpHRVpCOHRqMGJ0UmlZVEx1aVlGTlVQWmdEdGQ3NUMtazcxY3NPakczV2FPMkRrOTlnLUxlRkdNSEVxaFlhVGdCMjU5U2JOellGZ21lRU5RWlRUQXdnb2xqT3hGRHJUTFQ0aVNVZ1lyVmZMSnc4dmZXX3RnbDk0MlctQmhmYjJCMTkxb0JxYlN6SW5xenJOTGJfRUxzYWxjTnJvSkpRdFFqWkZ5X2hVRnQwRmlRbURFclRHWDVV?oc=5",
      "source": "The Times of India",
      "published": "2026-10-21"
-    },
-    {
-     "title": "LOOK BACK Screening at Houston Cinema Arts Festival (HCAF) - Japan-America Society of Houston",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9MYlRtS0JRaG4xOC15b25xb0RxQVVEX09oYzZqcE1Rb0RFUkh6U3I4R2N2cC1ZSFRkeVg4cDBJTDE5dE5lakJXeG9WaElFMEZ1NVFDc19QVGd0NU1mY0t2UQ?oc=5",
-     "source": "Japan-America Society of Houston",
-     "published": "2026-10-09"
     },
     {
      "title": "Japan Festival Houston returns after last year's massive crowds. What to know for 2026",
@@ -42,16 +24,22 @@
    "date": null,
    "items": [
     {
-     "title": "11 volunteer and donation opportunities in the Lake Houston area - Community Impact Newspaper",
+     "title": "11 volunteer and donation opportunities in the Lake Houston area - Community Impact",
      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUnIxcTNaMGN3VUhnMzY1TFhlOThQYllrT2p4OFFkQ1lTV3ByZldfdjhucUozXzl4OUVsYlZoZ1RfUzUwQ21jdXN2RjRSNWlITlpYLUF1eEZVQ0tQLXBWWGowemJLREhWM25McW5GN3JmVGJRaTYyQ3pqRzFsanAwRm1seXhSb2RKbm9xQ21RdHFNWGFuMXVISWtINHk0LVdIRHFPcHF2Q3BpTEJacDZDUy13QVNXa2JjREpGMVhLTlh5ZTBlMWlj?oc=5",
-     "source": "Community Impact Newspaper",
+     "source": "Community Impact",
      "published": "2026-11-20"
     },
     {
-     "title": "Volunteer Guide: 10 volunteer opportunities in the Spring-Klein community - Community Impact Newspaper",
+     "title": "Volunteer Guide: 10 volunteer opportunities in the Spring-Klein community - Community Impact",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQllCTWxXblhjNV85QUlRaWdPMDUtME4wNWZLajFPZzNESVJKbGUyTzJZM3BxY2QxWXFBTEpwYTRoMHAyZjZaZjRBSmpzd0h4OWZaODVESmFnUTh1OGJVTVczdHVZai1BdFZPRVBsSmVBeXRXTFIxdDZiazhBMkxJYkdGMVBhUDFZNkltVWd4UTh5VGZZdFJxNXBSMm9LT0tyc2JEX2pDcU9Cal81blo1OVJwak1VR1ZtSUVRTHhkcm05UQ?oc=5",
-     "source": "Community Impact Newspaper",
+     "source": "Community Impact",
      "published": "2026-10-22"
+    },
+    {
+     "title": "Houston seniors celebrate Hispanic Heritage Month with cultural potluck & festival",
+     "url": "https://www.msn.com/en-us/society-culture-and-history/cultural-events/houston-seniors-celebrate-hispanic-heritage-month-with-cultural-potluck-festival/vi-AA2crQxH",
+     "source": "Bing News",
+     "published": "2026-09-17"
     },
     {
      "title": "Hispanic Heritage Month begins Sept. 15. Here's where to celebrate in Houston",
@@ -66,6 +54,18 @@
    "date": null,
    "items": [
     {
+     "title": "Houston volunteers build bikes for second graders who meet their reading goals - CW39 Houston",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9pVDhmaDB6empiWlJvd1poYjhpSTdURmhWMUpHWGF5QVBUblFpNXZJZ2VKdWdwTzJfcHNISFM3cnFydGU3aGFhOG00T2lnVWZUQWFTUElMMDlpenoxbjZISGNnOHpsX0ZNYTZSYkNQYkk1dGJx0gF6QVVfeXFMUGZHRkxSQWpXUzBaOU5SNnA3VlZrZTROWkZzVl9VRG5YSk0zTWJsWmpwdmdvRllHcFZ0TDY0dVJ3YjBBaUtNQTVLa1ZqRE1Zbk5XNjZGNlJMa2xkY21FSFBmdUdOVEUycmItaWZqZURqLUJ1S0NSMnN2X0E?oc=5",
+     "source": "CW39 Houston",
+     "published": "2026-12-12"
+    },
+    {
+     "title": "2027 Pride Houston Festival and Parade: June 26 date set for return of annual celebration downtown - ABC13 Houston",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR0FpYUd6MU4tMFhTbEtGU1g3S2lpekhrQXdaZ1pLT3Z4WjhObWdxSDQ3VFZvNm1mLXI3RWswV0FXT01JTFdzWjBPV09zamNiemd4amtYNlM0UDhJeWJMMjJnWmxYaHBRUzduSHVGQ3BuNklwTWVVT2RUOGlUaUd1VHdvUXVkNkkzVUYxWVpSeHcwLWlWNzRUZS1PbW90QzExb1lsU3Z0UjkwTTIwa29lNDhUdVRTWDFkYV9V0gHAAUFVX3lxTFBzTi1OMXB4UUpJZ2RfMnh3WmMtLWtvc2tOR1FqaFpTcENLMG9DeGN6djFqb0hfY05kV1JRRWxKTThhTll2bWdJa0VxVnhyN0lnNV9nOVlZM09QVmNyWmI4aGdSNHY1SGJMNTlzRlEtaEhRdnVPcmx4cFBBd0tORl9HaDFBWkRFM05TdzdrQlpWM0p2V3d6UkYzYkFjSVBpM3RMUEFlY2FaRkpnU1dqcXNmazBoQUVUdGhRbUdNWjNBWg?oc=5",
+     "source": "ABC13 Houston",
+     "published": "2026-11-23"
+    },
+    {
      "title": "Step Out Walk: Houston to Unite the Community in the Fight to End Diabetes - San Jacinto Times",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZEwzYlE5WEctcEppRTJtcUpQNEdhakpldEV2UlBPc1gxVDhZcHdvb0pTS1NLbHBpR0o5bzZESnRhd0R1N2ZWVlA4dkVaQjdjUmwzanBWZDU5MnR3WG1sZ0Z2alhmejhMbEN6U18tLUU4NnZRMXZvOFVpbzc5aTdneVBzY25GLVBfMkpwYU04dG1SeFJCQTl1U1d6THhmNXVINk5hR1M1ZHdDbUtVbHZKOVhXUS12S2JV?oc=5",
      "source": "San Jacinto Times",
@@ -78,9 +78,9 @@
      "published": "2026-11-13"
     },
     {
-     "title": "First United Methodist Church Missouri City hosts Fall Festival - Community Impact Newspaper",
+     "title": "First United Methodist Church Missouri City hosts Fall Festival - Community Impact",
      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPcDFJOVFrUE1EX3BCbHc0dkJqNktSdk5jWWtOV3B0aTdqcW85cmdXUlJYdHNraVBlNjBrbFVRT1BSLXc5S2wzbFlocS1iQUJDbGxsRmJOVzFQMEllRGk5OHN5TmVaN09raE1Gd2pGUmh1azlCb04xNzJyYVV6b1BpMmFIN05KUmFHYk5TaXVJa3hYQU92Rkx4TE5OZHVLY3lsQXlXLUVrbHhZcW9ITzk4TmRGbGQ1TVctY1JzYWNiLXd3T0NKMjJBNm1FSTJUZnpxTDhHSHFYcXlucUlYc084VExTZWpXY2FpVFk0?oc=5",
-     "source": "Community Impact Newspaper",
+     "source": "Community Impact",
      "published": "2026-11-08"
     },
     {
@@ -94,12 +94,6 @@
      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQ3FURVRjaXQ3ZlJnWVNvSXdWVUhQYjQ0NFZaSTZabVYxckVCQkV2cF9kcGRDYTVMQU11QjNPTVVfU2xPaExPWk9tX3h6N21BaTJFakNWS1d3dGMwbzI0OGFhQnRabEFKM0lR?oc=5",
      "source": "Woodlands Online",
      "published": "2026-10-23"
-    },
-    {
-     "title": "Houston Airport System to host first-ever Flavor Fest at IAH, HOU - Community Impact Newspaper",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOc0VCQlB1dm5iVkp5RzNFRjgydFVaNDg0WlBPeGZZOGEtREJVSGFrNkdLQ1lyVEg4bzU4eGtmVmpmNjVYLTNCNThUSUlXZVhsRElKRWpPQ0FwZ09Yb21fTEpOajlvWTAyT24tU01VUzFkY1A0MWlxYUt3LTJ3OW5lcEcwM2ZIREV4dlFTbWkzdGdjLUVibFV6X1VuanB6QXp4TW1fcFk5MkZtOTRZYlZtMnNYcDM3ZUNVUDJ5Rm1pY29LSTBjMUREYg?oc=5",
-     "source": "Community Impact Newspaper",
-     "published": "2026-10-20"
     }
    ]
   },
@@ -108,100 +102,81 @@
    "date": "2026-12-25",
    "items": [
     {
-     "title": "KHOU 11 celebrates 25 years of Secret Santa Toy Drive, helping bring Christmas joy to local children - KHOU",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQzE1ZHg1czJSVEljd2RtYnBJNi1CdFE2Qy0xdFlUYm9TYjlGSTNmUkRNS3RaWERyeG5kZWhoWThmeUg1Q05CRTl3b3VCbGJ4WndHT3VzSFlTemplVUV6RF9TS0hrME9WbmlTTWljM3VEeVFqb0I2YkN4TmxRSG9XWnNHSW9GeGhkR1RCQVRsbXhjcnk4YmljUW5xbGdGdVdLUU9SYVg3Z2RKTGY2Z3Z3dDF0czFHLVp2ellIRV9JLVRpUzVjVmo5S0pR?oc=5",
-     "source": "KHOU",
-     "published": "2026-12-06"
+     "title": "Super Santa Toy Drive set for Dec. 21 at George R. Brown Convention Center - CW39 Houston",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBSUWRBWk5xM3BfbklmVjdUbTRSZm1ZUlJZU3RYd1g3dTFtVkI5WHVEeVZlN0pFempWdmRfTVNxb1dXLU90VngtSTdhUDVIbjdPMjFESXNNQzd1bzV2QlJXakJ6NmNvbzlvSHpGSmRwWUlON1JWb0840gF3QVVfeXFMUFJRZEFaTnEzcF9uSWZWN1RtNFJmbVlSUllTdFh3WDd1MW1WQjlYdUR5VmU3SkV6alZ2ZF9NU3FvV1ctT3RWeC1JN2FQNUhuN08yMURJc01DN3VvNXZCUldqQno2Y29vOW9IekZKZHBZSU43UlZvTzg?oc=5",
+     "source": "CW39 Houston",
+     "published": "2026-12-12"
     },
     {
-     "title": "Share Your Holidays food drive: ABC13's annual event in partnership with Houston Food Bank needs phone bank volunteers - ABC13 Houston",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNWFNVEVKbGNSRF9jZGx4U0RSM0UyeVVxaDQ0b1RMa2pUT2IwT1Bod3FMdzZCQzJnbkVmenA2M016Y1hJaXlSNFhOYU40clZ5eFR5MVBDRDdGSzZROFJmUksyMFdhNnZDQWtHajh5LXBrSThVMERLMENVUjFOWE4tU1dIMXU0QmR4bUhHcUNPV2I1bnFuelVNR3NzNnRrTXY0dEZEdUpFYkFVTHVrZWJfUk95MWlpYlJGTFpJQldkWTBkM3FI0gHKAUFVX3lxTE9YUVc3RmxMRnZyb0daNmFkQnIxY24tZnFxQngyOUdjQlZwVHpQc2R4OU9IaW5yZ0dEYTFCekZPVzVKTGlvakpzY2I1X1hacUp5cFVqRGFMYk5uaHdnUFNmRnZxSE1vSl95SXNHajB5MjZUd2dvV25QenJfOTFianZPMV9GbkdMdWdGM1VvZEthUnNhM1pxRHpfbVh3QWFqSnctSDhyZ0hERE9SbUl5aTZnTlJHMVYzbkxKdXM2djdocWFTbE5QTm82emc?oc=5",
-     "source": "ABC13 Houston",
-     "published": "2026-12-04"
+     "title": "Classic cars deliver Christmas joy at KHOU 11\u2019s Secret Santa toy drive",
+     "url": "https://www.msn.com/en-us/autos/classics/classic-cars-deliver-christmas-joy-at-khou-11-s-secret-santa-toy-drive/vi-AA2jr09X",
+     "source": "Bing News",
+     "published": "2026-12-12"
     },
     {
-     "title": "Hundreds of free Christmas trees and holiday lights up for grabs in Texas through Saturday - FOX 26 Houston",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVThJWHFOY04za2R4b3liZ2tfZXNCdm8tZWFuTWFTWFNMd25GS1pZMnE5Z25nUXFpdGNSbl9VZ1VtVFFybUdFbWgzTHVSVG5NVWJrQTVoUWczdXFtVmZRXzFFdEszZUt3RVViWHZyV3dsZU9GZTJVYURfVl9Ec2d0VEpIWVlNLTNzXzNtWDZiWFNYSXhadG1BOHdsQlQwcldQWVhEejZFbVNndU5FNDh3?oc=5",
-     "source": "FOX 26 Houston",
-     "published": "2026-12-03"
+     "title": "Classic cars, two Santas and a surprise donation wrap up KHOU 11's 25th annual Secret Santa Toy Drive",
+     "url": "https://www.yahoo.com/news/videos/classic-cars-deliver-christmas-joy-002128767.html",
+     "source": "Bing News",
+     "published": "2026-12-12"
     },
     {
-     "title": "Baytown Firefighters Hold 46th Share Your Holidays Drive - Wisevoter",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOa21nZDAyOWFrSjJzbHlZUXI0cU1vTEkyY0ZwazRLdVNHandKUmZMcVZoUWJGRmkxT0NOQk9hTEYxNVVzWkxVQkdET21hTDBKeEkzRVBvX1ZpZ2NKWDUzVDB0b2MyWnBaeURhVFFLN3E5NFNiN2lCNl9VYnhwd3lsMWhaQkRkd2tNODJnN1NFT0lCM1EyeTBNbVNZa0F3SXJxMkNGdDExVQ?oc=5",
-     "source": "Wisevoter",
-     "published": "2026-12-03"
+     "title": "Be An Angel Houston Marks 40 Years of Christmas Gifts - Hoodline",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOXzVxRmM4U0dVUXlhc2JGVm83bU9PY3g1UGJkdHVQa0s3SUdxTW9FVWdDX1h6azJFMmFidFpodU1CV3czWVFCUzFCVGp4eXZteVowRVZYelM0ajBCR2lCc2NGaThfVzFTSV81bWlWdEFaMkdxaTIxTG41X0twNzcwRnJWSDRpVmZKQkxmM2lQS21OZ21BMllYTG9zdzVySGVodmRsTnpn?oc=5",
+     "source": "Hoodline",
+     "published": "2026-12-10"
     },
     {
-     "title": "Holiday Cheer Meets Horsepower: Economic Alliance Houston Port Region Hosts Christmas Open House - Houston Style Magazine",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWUFVZFljeVVoMnI5STItcUVpZGMya3pHeDNFckdYaWdKOWx2eURFZTNaTGwyR2tTRjREMWJ5U2VRV2g0ZzdYb2d3aFdJYmVxeWQ1cVZEWjJxdGJaS2VOMlZCWmtJVndtYllXcTRkT3d3WmVuaVlvT1QxNXNCRTBWOTgzZE01dFF1aDlqSXRhUVVpS3F4RV9Yd0dGUlJyM1E3TDNQdjBpdWxUY19KR19GQjlndGFoUmt5ekcwNjRyc2wtLUFWYVdzeEtpVW9RMS1mWjRGdVhR?oc=5",
-     "source": "Houston Style Magazine",
-     "published": "2026-11-30"
-    },
-    {
-     "title": "Volunteer Guide: 9 opportunities to serve in Bryan-College Station - Community Impact Newspaper",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORGhjWXY3RVlYejFzZEY5UjZCVkduSFAwdU12clZMVWYyd3VzVThNNkZWRHJWNU16aF9kMFhMRE5pVW1QR25MZlQ1VnEtSWsyYWxNNFpNVlNjUVZfZTNaaWl5allicEl5a1VwUDVaZDJhd3NzS3I3UmZzd0xQQXJmV2pzMG9yVnNMbGxTdk1NcXl3d3ZfWXlId29aazd1UzhRclBKdVM3YlhQNVdtb3BEUkV2X2lkTEZWU211WGY5WGZHalRk?oc=5",
-     "source": "Community Impact Newspaper",
-     "published": "2026-11-28"
-    },
-    {
-     "title": "\u2018We need a blessing\u2019: Houston family\u2019s Thanksgiving saved, Christmas remains uncertain amid Harris County food crisis - Click2Houston",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQcDlOWEM4Nmtua1ROeXBTZ3hmRXQ5dkdHT1Q0My1qbi00MDJNdTF4d2lWMG9JYXFjeFQ3MFZ5UElUNXV2LVF1b01XRElqT0R1MGxtTkdyeU5GalBJNEtBR29TVUphaUl2MjBOZzNqT3NjTFlZTU04T0J6TjY2YWhFY2lUeUJkV01DaFpZTkVvUDBaZURXcllxOWRNSExWbVlHNEdGbEd3WU8tRVJQYVI1ajFZdTVVMGUtMFN4dkc0YUhxczhRVVZQeVJQYzNPRmRFaS1KLTFBOWRYNF92VXlsanpzQUVXSFQtdHlBNl80LUxMclZqa21sNg?oc=5",
+     "title": "Want to make someone\u2019s Christmas a little brighter? You can volunteer just 15 minutes to text someone who\u2019s lonely - Click2Houston",
+     "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNNnhNaUdGN0U3YkdtOGYxOUZPMklDSTlyT2lMRG9LM2NjUlBaV1FoeG9Cek8td2IyXzVLLTdzZXBsbmtoNlBYbW1Ka05OQ1BpVXlwM2tYamlDWWstVWNqOFc4bUcwT0tFY3ZZTXhKd0VKUUdwM3BNUnl4azBwZkQtdzVnRmpsODh4VjItRTZlRkZ6cldNV1FFYjJldWloM055OWY3X05hNkt5SjY3SWRJaWNja3FyaV94VnE1V2RrbTZ2M09TaFBOSVZ3Q1Q5eWh2U3lnV1dib09LWXVEdGRiTGF4MWhsNGtKdFVBZVhZVjhHNmVyUmJz?oc=5",
      "source": "Click2Houston",
-     "published": "2026-11-27"
+     "published": "2026-12-09"
     },
     {
-     "title": "8 volunteer, donation opportunities in the New Caney, Porter area - Community Impact Newspaper",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRExyUDkyNDBINVU0aUg5QW9EcFVDeWxRTVk3Q0lyWWwzXy11X2ViUThkYk0yU0htdEJBSS1UajE0Qlh2UFRQRUNGX1d6ZDA1bm0tSURmY0VuUHIxVy1oUHZQUEZ1UVJodDFTbFB4cU41OUd0WmlZSTNndVViSy1UUmstQmFqQnBBOENDT0taQUI4MlZGRGZzTEZOTlREb2ZrVzlLbzNUelNUVmNqbk1rVWJweHp6bUtRMHE0?oc=5",
-     "source": "Community Impact Newspaper",
-     "published": "2026-11-26"
+     "title": "When groceries come first, what\u2019s left for Christmas? A Houston mom shares the math - Click2Houston",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdFlBbm4zWlRHTHVnYVpkaWRxY3ZKeTJrY25EVmxVelkxOUZVc3AtR2gtS1ZaalpWWFNCbkQ5aUY3QmV4QVZ2NWdndGM2c2M1QlluemEzd0hocmJManJGaWRUMjBtc0lrdFdta2NpVmVkSXdrTXBTanJDSldLcnlFUnV2bEtRRFlVSnNHYzU0U3hSWWxHM3J3QWtka2JjeGlMTTR0Z2Z5VDdDQ2JLRWtpRlBSYWlRWXRlaWRzS01HQXdrX2w5R082eXFNQVV3Zw?oc=5",
+     "source": "Click2Houston",
+     "published": "2026-12-09"
     },
     {
-     "title": "A guide to Houston\u2019s best neighborhood Christmas light displays - Houston Chronicle",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9kd0dCUTFNTW5yaHQxbVdHVm9EMlY2M1haRktuMnlIWDZBSFpBZGxDdHkzRXVrLTVHVENOMXF0Rk0zdUlVLVMzY3lFWU1NQ2pvSGNsX3RocFdPUnBLamdhUXRfVjNEdkpzcWw0UGt5QldyaVE1aU5r?oc=5",
-     "source": "Houston Chronicle",
-     "published": "2026-11-25"
+     "title": "\u2018Be An Angel\u2019 celebrates 40 years of bringing Christmas miracles to children across Texas - Click2Houston",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaHVsWlUzQW9UalN0azRIZFpFU2d2MUNpdTBhNkRPRG5OU3l0NlB3UTFoZktESFJfeGl4RW4yU0xvVmtuRXdOX3BseVVtRUtBTlhJcWd2ZFEzU2QwVVo0dnoyazJMcFRRZDBmTE16dFA0WUZxWDBteENQMGg3eXpNZlBRRzFMUFRKM0JTZ3NBcEZNN0lPS1FQVkQzQlVnNmRsWG1Zc205cjU0ZmUtU0NFZ1RBUWpPaGttN0JSNlFMRW5YS3hLYno5ODBjVWJnQTRyZUJqa0lDSU9LLTBob2pDa1l3?oc=5",
+     "source": "Click2Houston",
+     "published": "2026-12-09"
     },
     {
-     "title": "Give a little joy: 10 holiday toy drives across Greater Houston to support local children this Christmas - Community Impact Newspaper",
-     "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQTU5HcldMc0N0cmo1bGxwak12eFljY01KNW9qODZMaTkzOWJnVzdDODhkN29TNEZvcWJRR3l2X2JZd0o4Z0RnVExVODNZNkJWS2NXdDU2RWRvd1lHMjM0bGxZTHdXb2FGZEdGMWMxQS1vcXZnTGRQNzduY0QxVFpDMmRteUtodVV2QTZwUU0waGhMZDVqQjQ4c2RvME90N3ZTLXN3eFN1UmY0X1hsUHVGN3dnVjV0M2s2Y040NHBzOXpYQkZDMjBTLVhxZEVjdGZVbmZLOEdBLXh2STRuY2l3MkhmRnhEdkZMRGNBWE1lTHpWSElnbkw4?oc=5",
-     "source": "Community Impact Newspaper",
-     "published": "2026-11-25"
+     "title": "Houston Konkan Catholic Association celebrates Christmas with music, dance and fellowship - Daijiworld",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9VQ3VNbHN0cUFrZkJnSi1aend6a2dFaFQxUHVza2VGb3NNYjdjbGh0czVPaFR3Z3pYZzRFSVh4dkZsVnJwUnkxSFgxS0JPLUZRZXVmcFNDbzZ2UDFKVE81RFdQMVNxRWpRRk5yUGkwWV9XRTRrVTFv?oc=5",
+     "source": "Daijiworld",
+     "published": "2026-12-08"
+    },
+    {
+     "title": "KHOU 11 Secret Santa Toy Drive Celebrates 25 Years of Giving - KHOU",
+     "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNUXRTS2RpQW1lekFvRlZGVGlrRGZYSnB2X1lIV0VSazlPaTRrb0hDMFEzeTVqYlRodWl1TXdRdlNaZFBqYk5lb3lkZURLdjl0dExkU2lZbkZPSjJzNEFfZTB6TldZSzB5TV93M21NamJHdUpLWm0wekNFRERkUzJqMjU5a1ZfTVdLSUNraEZUZ1dvMXJVSVpFR01UZ2pfRXA4bzRYZ1BtRG9hOFJyREd5V3BuVUU4Nm5hTEJPX0RSTWxmeDJENVBUNElJSW10cWJzUFkzM1FpTHEwWENYZEpaTllKNndWN0VhLVRBZ3hjNHJIc0lYS1VUM19TWkZRNG1TMzlYOFltMzJhMDBPaFJJ?oc=5",
+     "source": "KHOU",
+     "published": "2026-12-08"
+    },
+    {
+     "title": "KHOU 11 celebrates 25 years of Secret Santa Toy Drive, helping bring Christmas joy to local children",
+     "url": "https://www.msn.com/en-us/news/other/khou-11-celebrates-25-years-of-secret-santa-toy-drive-helping-bring-christmas-joy-to-local-children/ar-AA2iWqsc",
+     "source": "Bing News",
+     "published": "2026-12-05"
     }
    ]
   },
   {
    "name": "New Year's",
    "date": "2027-01-01",
-   "items": [
-    {
-     "title": "Mizzou to play Baylor in Texas Bowl on New Year's Eve in Houston - The Pilot Independent",
-     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNNzU4TGNmczlzQzBRZndZTzB2Z00wOEY5dk5YaHQ1OGt3NThnaUc0andSNVB2VUoxRWIyZm1HRnhyTGZGR1dzSE53U1lmcU5DM2FoRFotdUpuUmFMNmFyNXo3eEJHWVdVaDBpNmNDb0dHQ3lCOXdpZnNyN1o2U2JWYUJjOTdBM2JtWEgxTUtZbHo5c09DcXFocEVrMTNHM3U0bjA2RzB5QWlQTVdMN3BYX2VKTWw0d002MW41dUZBN1lIQ2RhRHlUeFY0MVhHT0ViUnJLWTZEaGVSVl91SDUzV3Y2RjdXeXJ6bEs4MWVLS1NsZw?oc=5",
-     "source": "The Pilot Independent",
-     "published": "2026-12-06"
-    },
-    {
-     "title": "Texas lawmaker revives push to allow veterans, retired officers to volunteer as armed school security - Click2Houston",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNVWJaNDExOXVDak9xaGRDZm40WUJtV0dhdXI1V0dnOGZIX2NHQ1djODFRNEhRRWFwYnZBdXp0TVZxVnB3UGN4YmZXdGdFcUxpeWN0X1RLazlkVnkwVlVIMTlwWDZwUHNlYk00X3htWTFxRjZtc2tmdUtvaDlBcGIzU0tqZzJTQUlDVFUweHRTajJtcXN6dkVLU2tkV1RCTnZKTlFSMUZnZ0RNQmNhMkxZcEU0MVE4VWVWTU1NMFFYUEVBeE5LMExWclg4ejJwRmQ2NmpsZVNscE5NN0Z1R0dOVm1QS1FCNGJV?oc=5",
-     "source": "Click2Houston",
-     "published": "2026-12-01"
-    }
-   ]
+   "items": []
   },
   {
    "name": "MLK Day of Service",
    "date": "2027-01-18",
    "items": [
     {
-     "title": "Houston officials announce details of the city's second MLK Unity Parade",
-     "url": "https://communityimpact.com/heights-river-oaks-montrose/events/houston-officials-announce-details-of-the-city-s-second-mlk-unity-parade/",
+     "title": "Houston's MLK Unity Parade to return with Kandi Eastman, Ron Reynolds as grand marshals",
+     "url": "https://www.msn.com/en-us/news/other/houstons-mlk-unity-parade-to-return-with-kandi-eastman-ron-reynolds-as-grand-marshals/ar-AA2hOhqG",
      "source": "Bing News",
-     "published": "2026-11-25"
-    },
-    {
-     "title": "Houston Sets Jan. 18 Date For Second MLK Unity Parade Downtown",
-     "url": "https://hoodline.com/2026/11/houston-sets-jan-18-date-for-second-mlk-unity-parade-downtown/",
-     "source": "Bing News",
-     "published": "2026-11-24"
+     "published": "2026-11-19"
     }
    ]
   },
@@ -220,21 +195,21 @@
    "date": "2027-03-02",
    "items": [
     {
-     "title": "Exclusive: Houston Rodeo sets record with $34.3 million scholarship commitment - Houston Chronicle",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMFJtY0xCR3l3ZWU2dlFjZVE1ZzN0YVYtaFR1NUFfMVY5TkttYmNnSVVaNzlwWEc2d3ZmQ2pfQzl2VXF2U0ZPY2d2czB2Uk04bUp1U0FUeUNSWjNUTE12R0ZoX3kzbFZ6RXRFeW85Q3JMOVJMUTZnenRUdURCcUpMeUg1bW81Tk9UYnhlV1hZMGRaOGg5a2pGZ0FVRjlJaXROcFNVdQ?oc=5",
-     "source": "Houston Chronicle",
-     "published": "2026-12-01"
+     "title": "Houston Livestock Show and Rodeo",
+     "url": "https://www.fox26houston.com/tag/rodeo",
+     "source": "Bing News",
+     "published": "2026-12-09"
     },
     {
-     "title": "Exclusive: Houston Rodeo announces a record $34.3 million commitment to Texas scholarships and grants",
-     "url": "https://www.msn.com/en-us/money/general/exclusive-houston-rodeo-announces-a-record-34-3-million-commitment-to-texas-scholarships-and-grants/ar-AA2iD93g",
-     "source": "Bing News",
-     "published": "2026-12-01"
+     "title": "Houston Rodeo\u2019s investment in Texas students tops $700 million with historic commitment - Click2Houston",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaGRaRlMtcV9XVFVrSWhkOUJ6Q1ZSLUIxVlZZVW9mNDVTWVQyTHF4ZFdHSzBXZ1lPU3VndUpXdnpOd01WVnBROS1YTzBuX29rSHlseXM4ZzlCYm9YdmZiVmplVzVvQmFCZXJMZi1yR283R1JHOUhvaXozOGNvbXdBODFtc1NKd1dyQkU0R2pCZ1pHTU4xczMxZTItd2lieHNkOUNpWXQyUzc4b0V6Yk1XUzl5ODktbUV2ZzJVX0tEUDBnOWxQNE80VkRQQ19vM3NoN19kWA?oc=5",
+     "source": "Click2Houston",
+     "published": "2026-12-02"
     },
     {
-     "title": "Houston Livestock Show and Rodeo commits over $34 million to education",
-     "url": "https://www.msn.com/en-us/news/other/houston-livestock-show-and-rodeo-commits-over-34-million-to-education/ar-AA2iElXc",
-     "source": "Bing News",
+     "title": "Exclusive: Houston Rodeo announces a record $34.3 million commitment to Texas scholarships and grants - Yahoo",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYWwwUVhxd0VnYUJ6TVJTLUVKOWMwbFQ5bGpYMnZFMlV3Zlp2MEt3WHNOS3VYODZseDk4aUE0TkVwSlM2aDdpQmxxRzFQejZvYzJVR0kyZlN2YmhNOFpLdTU4eGIxSDdEMWZiWWZLSUM0cDdUV210STktYmJQUFQ1MG9rbmlwQ2JhV3VUUTRabHR0RHl2Q2xneTB3?oc=5",
+     "source": "Yahoo",
      "published": "2026-12-01"
     },
     {
@@ -248,24 +223,6 @@
      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQdFNUdWJIRnIzTWlIa1l3VEVZSkhrMnpsUVVmZzlfV1h2Tm4tcUVJcGtGa1VMZmFTN2lRU1Q2eDFVYnFoTnR6NXo2blExS1UyRzZpZU94WXZxVW1YWFdwcVg0Q051ZHMyQTJ3amExell3cFpweHZNV19NMUozT3dINHRHdEQ5eDVrVVBWV1g5dk0wdEpSMFlleGI2aXE1Y1ZPOTF6b1ZhWnhiVFZmeWNtNFR3bWkxQzE5ZFJPLTZGc0dsOVdXOTRmS2pPX2YyMTlPRVFwa01R?oc=5",
      "source": "KHOU",
      "published": "2026-11-17"
-    },
-    {
-     "title": "H-Town, get ready: RODEOHOUSTON just revealed its 2027 music and entertainer genre calendar - Click2Houston",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWUNGY1V3Zjd0YWRITVNmeFJ5UnpnNkxfaTlwZEtfZnc1R09GR2JNVndwMnZaaGVvdDBfTmw2dVNleFdzZm1ZYVBXN0wwZjhDcWRWS0xMcnZ3Ti1ZRXZYQXJIWmdkbXA0OHlnYlRKNV82NXp5MEpPekg0c2ZlSDJlUjlsRmpicE9qazBETXRwYVlfQ1BRa2tia3U1dGJMWms0ZGx6YTUzTFhaUjlMQkx2WkxZSHVTUzBTREZ3YVJ2cXByc1U5WEwtNXVRZmVhWFZWYnEyRENsX2VyQQ?oc=5",
-     "source": "Click2Houston",
-     "published": "2026-11-17"
-    },
-    {
-     "title": "Baytown Special Rodeo celebrates 25 years - Baytown Sun",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQN25adFVkTnJYX3hJd2hiTU5pdTVldHRwM2tOb1N4MFhaVzQwb1dRVzNCOUl4ZXYybXhuNnkyZ0M4bkktMlFwWFRoSHdjdFhueUM3OGlwbXNNTURBRUF6UjZGOG5HbzJZQkotYkJfc2hRRllCMl8wcDJsVVhLV0lTRVFETFdSM19jZ0xmLVktYTRLenhRZkIza01lNmNQOUN0MVZkdTBsdDduQ09aTW1uZnBYQ01UOTY3OXh6cg?oc=5",
-     "source": "Baytown Sun",
-     "published": "2026-10-12"
-    },
-    {
-     "title": "Houston Livestock Show and Rodeo",
-     "url": "https://www.fox26houston.com/tag/rodeo",
-     "source": "Bing News",
-     "published": "2026-09-17"
     }
    ]
   },

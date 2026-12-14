@@ -1,139 +1,7 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "source": "RunSignup",
  "races": [
-  {
-   "id": "173434",
-   "name": "KARC Holiday Party",
-   "date": "2026-12-10",
-   "dateLabel": "Thu, Dec 10, 2026",
-   "city": "Katy",
-   "url": "https://runsignup.com/Race/TX/Katy/KARCHolidayParty",
-   "slug": "KARCHolidayParty",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/KARCHolidayParty",
-   "address": "24503 Falcon Point Dr, Katy, TX, 77494",
-   "lat": 29.7663512,
-   "lng": -95.7906593
-  },
-  {
-   "id": "19633",
-   "name": "16th Annual Rudolph Fun Run",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/RudolphFunRun",
-   "slug": "RudolphFunRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RudolphFunRun"
-  },
-  {
-   "id": "136498",
-   "name": "2026 Jingle Bell Run - Houston, TX",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/JingleBellRunHouston",
-   "slug": "JingleBellRunHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/JingleBellRunHouston"
-  },
-  {
-   "id": "142836",
-   "name": "Candy Cane Course - Houston",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Sugar Land",
-   "url": "https://runsignup.com/Race/TX/SugarLand/CandyCaneCourseHouston",
-   "slug": "CandyCaneCourseHouston",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/CandyCaneCourseHouston"
-  },
-  {
-   "id": "200607",
-   "name": "Holiday 5K, 10K & 13.1M at Katy, TX (50)",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Katy",
-   "url": "https://runsignup.com/Race/TX/Katy/CypressTX50",
-   "slug": "CypressTX50",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Katy/CypressTX50"
-  },
-  {
-   "id": "170262",
-   "name": "Kingwood Christmas Cookie Dash",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Kingwood",
-   "url": "https://runsignup.com/Race/TX/Kingwood/KingwoodChristmasCookieDash",
-   "slug": "KingwoodChristmasCookieDash",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Kingwood/KingwoodChristmasCookieDash",
-   "address": "8 N Main St, Kingwood, TX, 77339",
-   "lat": 30.0483498,
-   "lng": -95.1852396
-  },
-  {
-   "id": "219103",
-   "name": "R&B Charity Brunch Run",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/RandBCharityBrunchRun",
-   "slug": "RandBCharityBrunchRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RandBCharityBrunchRun",
-   "address": "3333 W 11th St, Houston, TX, 77008",
-   "lat": 29.788857,
-   "lng": -95.4367282
-  },
-  {
-   "id": "204848",
-   "name": "Run for Breast Cancer 5K/10K/13.1 HOUSTON",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/RunForBreastCancer5K10KHOUSTON1212",
-   "slug": "RunForBreastCancer5K10KHOUSTON1212",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunForBreastCancer5K10KHOUSTON1212"
-  },
-  {
-   "id": "207977",
-   "name": "Sunrise Marathon 5K/10K/13.1 HOUSTON",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/SunriseMarathon5K10KHOUSTON1212",
-   "slug": "SunriseMarathon5K10KHOUSTON1212",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/SunriseMarathon5K10KHOUSTON1212"
-  },
-  {
-   "id": "211089",
-   "name": "The Highlands Reindeer Run",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Porter",
-   "url": "https://runsignup.com/Race/TX/Porter/TheHighlands5KFunRun",
-   "slug": "TheHighlands5KFunRun",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Porter/TheHighlands5KFunRun"
-  },
-  {
-   "id": "212084",
-   "name": "Winter Run Through the Preserve",
-   "date": "2026-12-12",
-   "dateLabel": "Sat, Dec 12, 2026",
-   "city": "Conroe",
-   "url": "https://runsignup.com/Race/TX/Conroe/WinterRunThroughThePreserve",
-   "slug": "WinterRunThroughThePreserve",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Conroe/WinterRunThroughThePreserve"
-  },
-  {
-   "id": "171353",
-   "name": "3rd Annual Coach Andy Stewart\u2019s 30K & 10K",
-   "date": "2026-12-13",
-   "dateLabel": "Sun, Dec 13, 2026",
-   "city": "Sugar Land",
-   "url": "https://runsignup.com/Race/TX/SugarLand/CoachAndy30K",
-   "slug": "CoachAndy30K",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/CoachAndy30K",
-   "address": "2245 Texas Drive, Sugar Land, TX, 77479",
-   "lat": 29.5967788,
-   "lng": -95.6200436
-  },
   {
    "id": "187884",
    "name": "Holiday 5K, 10K, & 13.1M at Deer Park, TX (51)",
@@ -590,9 +458,9 @@
    "date": "2027-02-20",
    "dateLabel": "Sat, Feb 20, 2027",
    "city": "Houston",
-   "url": "https://runsignup.com/Race/TX/Houston/JohnJEikenburgLawWeekFunRun8k",
-   "slug": "JohnJEikenburgLawWeekFunRun8k",
-   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/JohnJEikenburgLawWeekFunRun8k",
+   "url": "https://runsignup.com/Race/TX/Houston/JohnJEikenburgFunRun8k",
+   "slug": "JohnJEikenburgFunRun8k",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/JohnJEikenburgFunRun8k",
    "address": "Sam Houston Park, Houston, TX, 77002",
    "lat": 29.7596,
    "lng": -95.37077
@@ -823,9 +691,9 @@
    "url": "https://runsignup.com/Race/TX/Houston/FaithFitness5KRun",
    "slug": "FaithFitness5KRun",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/FaithFitness5KRun",
-   "address": "PENDING, Houston, TX, 77047",
-   "lat": 29.7514818,
-   "lng": -95.5545439
+   "address": "3452 Fellows Rd, Houston, TX, 77047",
+   "lat": 29.5886339,
+   "lng": -95.3716566
   },
   {
    "id": "33294",
@@ -1030,6 +898,19 @@
    "url": "https://runsignup.com/Race/TX/Houston/SunriseMarathon5K10KHOUSTON320",
    "slug": "SunriseMarathon5K10KHOUSTON320",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/SunriseMarathon5K10KHOUSTON320"
+  },
+  {
+   "id": "175061",
+   "name": "7th Annual Silver Heart Care Charity Run",
+   "date": "2027-03-21",
+   "dateLabel": "Sun, Mar 21, 2027",
+   "city": "Sugar Land",
+   "url": "https://runsignup.com/Race/TX/SugarLand/SHCCharityRun",
+   "slug": "SHCCharityRun",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/SugarLand/SHCCharityRun",
+   "address": "15300 University Blvd, Sugar Land, TX, 77479",
+   "lat": 29.5538372,
+   "lng": -95.6208357
   },
   {
    "id": "165778",
@@ -1238,6 +1119,19 @@
    "lng": -95.8421408
   },
   {
+   "id": "222122",
+   "name": "Autism Speaks' Houston 8K/5K/1K",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/autismspeaks8k5k1k",
+   "slug": "autismspeaks8k5k1k",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/autismspeaks8k5k1k",
+   "address": "2032 Karbach Street, Houston, TX, 77092",
+   "lat": 29.8063812,
+   "lng": -95.4605283
+  },
+  {
    "id": "158981",
    "name": "Brazos Bend 50",
    "date": "2027-04-10",
@@ -1246,6 +1140,19 @@
    "url": "https://runsignup.com/Race/TX/Needville/BrazosBend502",
    "slug": "BrazosBend502",
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Needville/BrazosBend502"
+  },
+  {
+   "id": "141071",
+   "name": "Daily News Press Run - Texas City",
+   "date": "2027-04-10",
+   "dateLabel": "Sat, Apr 10, 2027",
+   "city": "Texas City",
+   "url": "https://runsignup.com/Race/TX/TexasCity/DailyNewsPressRunTC",
+   "slug": "DailyNewsPressRunTC",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/TexasCity/DailyNewsPressRunTC",
+   "address": "800 Bay St N, Texas City, TX, 77590",
+   "lat": 29.392585,
+   "lng": -94.893356
   },
   {
    "id": "156875",
@@ -1315,6 +1222,16 @@
    "address": "18427 Southwest Freeway, Sugar Land, TX, 77479",
    "lat": 29.5691509,
    "lng": -95.6669305
+  },
+  {
+   "id": "122829",
+   "name": "Vintage Park Half Marathon",
+   "date": "2027-04-11",
+   "dateLabel": "Sun, Apr 11, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/VintagePark131",
+   "slug": "VintagePark131",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/VintagePark131"
   },
   {
    "id": "197496",
@@ -1455,6 +1372,16 @@
    "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/ANNUALSPRINTFORLIFE"
   },
   {
+   "id": "195180",
+   "name": "Astros Race to the Pennant",
+   "date": "2027-05-01",
+   "dateLabel": "Sat, May 1, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/AstrosRaceToThePennant",
+   "slug": "AstrosRaceToThePennant",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/AstrosRaceToThePennant"
+  },
+  {
    "id": "61086",
    "name": "KLEIN ISD Education Foundation 5K & Fun Run",
    "date": "2027-05-01",
@@ -1502,6 +1429,36 @@
    "address": "2032 Karbach Street, Houston, TX, 77092",
    "lat": 29.8063812,
    "lng": -95.4605283
+  },
+  {
+   "id": "221690",
+   "name": "Cinco De Mayo Run 5K/10K/13.1 HOUSTON",
+   "date": "2027-05-08",
+   "dateLabel": "Sat, May 8, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/CincoDeMayoRun5K10KHOUSTON",
+   "slug": "CincoDeMayoRun5K10KHOUSTON",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/CincoDeMayoRun5K10KHOUSTON"
+  },
+  {
+   "id": "214507",
+   "name": "Run for Chocolate 5k/10k/13.1 HOUSTON",
+   "date": "2027-05-08",
+   "dateLabel": "Sat, May 8, 2027",
+   "city": "Houston",
+   "url": "https://runsignup.com/Race/TX/Houston/RunForChocolate5k10kHOUSTON0508",
+   "slug": "RunForChocolate5k10kHOUSTON0508",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Houston/RunForChocolate5k10kHOUSTON0508"
+  },
+  {
+   "id": "194999",
+   "name": "The Race to Grand Oaks",
+   "date": "2027-05-08",
+   "dateLabel": "Sat, May 8, 2027",
+   "city": "Spring",
+   "url": "https://runsignup.com/Race/TX/Spring/TheRaceToGrandOaks",
+   "slug": "TheRaceToGrandOaks",
+   "volunteerUrl": "https://runsignup.com/Race/Volunteer/TX/Spring/TheRaceToGrandOaks"
   }
  ]
 }
